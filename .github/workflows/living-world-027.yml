@@ -1,21 +1,409 @@
-name: Living World 0.2.7 release check
+name: Living World 0.2.7 release
 on:
   push:
     branches: ['release/lw-0.2.7-game-12.8']
-permissions:
-  contents: read
+    paths: ['.github/workflows/living-world-027.yml']
+permissions: {}
+concurrency:
+  group: living-world-release-027
+  cancel-in-progress: false
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  release:
+    if: github.ref == 'refs/heads/release/lw-0.2.7-game-12.8'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
-      - name: Check the signed package manifest and source transfer
+      - name: Reassemble the six assets, check the draft and publish the verified files
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: python
         run: |
-          set -euo pipefail
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/99a34f6532b80149f70684237b0837f5a1ef2277" > base.json
-          echo '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4  base.json' | sha256sum -c -
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/e53ad107e97d7bafc91617067c05f31a7618b9fe" > first.part
-          test "$(git hash-object first.part)" = e53ad107e97d7bafc91617067c05f31a7618b9fe
-          echo "Verified release staging. No assets published."
+          import hashlib, http.client, json, os, pathlib, subprocess, time
+          from urllib.parse import quote
+          from concurrent.futures import ThreadPoolExecutor
+          
+          repo = 'hocusyourpocus/2009Scape-Living-World'
+          target = '07c4d9c0019e28db44302db4d52170a923a7b02b'
+          tag = 'lw-0.2.7-game-12.8'
+          if os.environ['GITHUB_REPOSITORY'].lower() != repo.lower():
+              raise RuntimeError('Unexpected repository')
+          base = 'repos/' + repo
+          files = {
+            "Living-World-0.2.7-Sources.zip": {
+              "size": 120965974,
+              "sha256": "f53d15e23e94b2daa29e3f1917077dd1e54694c1e1786eade5066bfe8508bfa7",
+              "pieces": [
+                "e53ad107e97d7bafc91617067c05f31a7618b9fe",
+                "a8f6fbd5ddf6ea77ad9637e14e7147d31d39771c",
+                "cfd6a314d6cc59a833f26e44a96e62eaabc4a573",
+                "c69b04e47b96e98c903d03e8dea4bfdbb2e5dfd8",
+                "632c0825822e72ec5a341979a2ec3f932576ba60",
+                "14db4b80520f42afcab6a5a11178d380b583111c",
+                "470d5f78460da2e8b8c5ee1dfb9dcbf0b11453ac",
+                "4d44111ae205f42fd7057fd638049837fbfd6259",
+                "2c93c8405ebb16a83d89a194beb629a6c012ea25",
+                "eada62fc11ce8ea86d28f5b4915d37354dd0e8a3",
+                "a9139f1c8247e5332a6014378c074a22fdb344c8",
+                "c43af714cfa67a29b1b9aaf4a5198aa5966c5371",
+                "6c377e83108b5d1d563171285db8979a5c8e1c63",
+                "c19d84470d4e1f3fae92e38719722d6d1549ab9c",
+                "b26531343f4ba0c99a4a1f6764cc9373abdf191a",
+                "15cab5b2724a8bd172fb10002c38caf90109d807",
+                "8b6c5e150919ce203d5c7613710779b87451b45b",
+                "9f1ec3056c2dfde3ebbb3b92eec3b5dee836cd8e",
+                "f33d95a1a1fcb00598464c0101ae48756f776645",
+                "a5acbfb5d205049458895f654636de4cf96eeccf",
+                "d66152e8adfb67d8d3ddf005bc5665ed42c8f389",
+                "bd46e1be2585fdcd8e2144220b01835f90fa04e3",
+                "a98e9671e0d58c49c62feccd36862937c6638a2c",
+                "73ecb6aa43c3b81e50f4c7f6084041da3a2269e4",
+                "765828c7baa800409010783669cf279629866c19",
+                "090c3c3218ed41997783675d1ba1d90511ff4092",
+                "41fa9b357e2231826fcffc9a997b9a54d5e7c430",
+                "de8e16efb5f058a513ae7ed0c3283789b7b9f348",
+                "91290d379febb9035fa54f81f31009354909d46e",
+                "253a1cab40c143edae1864d3afbab73ccc82b3fb",
+                "3ec68606fb1a3a6a5adf50fae2cea2c0d7232cf7",
+                "ed72c1cb5fcd68fe1a527d57e83dd1451acea54e",
+                "8a2715a8f9a85ca7d75aa1d768332ada56bbd6d0"
+              ]
+            },
+            "Living-World-Setup-0.2.7-x64.exe": {
+              "size": 46154752,
+              "sha256": "64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c",
+              "pieces": [
+                "cb410d6b51d6b7dcc2a4ce6d7d9ce50b742839ef",
+                "50bb26da4a7364032df8b506308736731679ab63",
+                "eeb398bad66cc417cfa1bba40113d279f542651f",
+                "d530f5d33ba5325296a98cfe390bf82709199bcd",
+                "1a440bd9c599f5ceb5d649ba4497e1fd559aeac6",
+                "666287381c80e48054b2b50d3e2fdebd83ca36d4",
+                "af6f1c1325d80d0b5ebb5bbe0d9bca2a07f75227",
+                "24b5cac6b4281e258943ca81084fb9078664af05",
+                "64aea0cb02124b07fd22751af92df8a8ec693fb2",
+                "6458bdd9f1e083399e1ee0f219e7c8232a80ad45",
+                "f435eacbc637908c7fb0e2194750a85634eaa26c",
+                "eda520931ffb932d48cec38b2c1bc1ff9ee35c27",
+                "0b79084a198204113ce8b5c2a25fc13c8c0eb87a"
+              ]
+            },
+            "SHA256SUMS.txt": {
+              "size": 422,
+              "sha256": "a7a0413ab7a57357305cd61c26e013680abfe4634ce0696dbdc2c89c627c39d2",
+              "pieces": [
+                "7817582b16c0c3201a49eb2c0a306bb87e06c1f5"
+              ]
+            },
+            "base.json": {
+              "size": 266,
+              "sha256": "3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4",
+              "pieces": [
+                "99a34f6532b80149f70684237b0837f5a1ef2277"
+              ]
+            },
+            "base.sig": {
+              "size": 384,
+              "sha256": "456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896",
+              "pieces": [
+                "7e102521dc03aae318bb85ab7a983f6447154a4e"
+              ]
+            },
+            "game.zip": {
+              "size": 121395144,
+              "sha256": "a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777",
+              "pieces": [
+                "ead0a2e59a514568c696df4786e3a63d630b613a",
+                "db07ee024008d75c7c8f30a3bec9b541048faf4d",
+                "e2ec93b7b2ca5f99d7aa1b968cb9ffa4f6c4e062",
+                "13d5844c36c3d4c1c8cb3d63fa325c488ade78f2",
+                "45aa5c1d9b91a0abb7e56a67f823410656a96467",
+                "f768a6ce9e2b2c4b5d776c3a59ae8168fe84e734",
+                "3489d551dd2550c133cd81df5d984b66a7a1cae8",
+                "effd74aad0ef2728f62b556ac144d20136aa5e9a",
+                "d3e8c667ec6caf2d3721702adb9aa44735e181ec",
+                "9da85baece4a24079cfd60493915b0cf367fbf5b",
+                "8fee33efa9ed69cddc7deb17d69a81601110c77c",
+                "de0db62d613a0c55ecaf2faafc3503fb72013fc3",
+                "058fc9f3d2ee8990202dd2fba94e266a82a77c69",
+                "4a49e6b3fdc5e8863a0904b75e197f518ee0e229",
+                "0031bdc5c180b16a0b5e37972fb02d7460c838f6",
+                "8088cea91d1d2535b3e787433939b017c2480ab4",
+                "34f7898571f5ceececdac58ff6678e921897b902",
+                "53f1f084de785c5504e1e01d392db2580e4b2416",
+                "3364cb3a4abcc4bb59e429113283071b4a8ca8ef",
+                "f580fb620baf378b486b3313a67ee98f77368ce4",
+                "7310761dc5495a3f48a75729eb759cdbb9a7178d",
+                "a956590d7f3b6f113b9153133c3d024e0017daae",
+                "fbc419f849fc0a26d21dba931721f1c49b6972d2",
+                "8c9c501add74542815b363328a30946b4e7a7471",
+                "64948d190485d328525d1f3bb0f3e40aea142538",
+                "f2892bb8fdc40858e78941bfc9de4e128a082f2f",
+                "ede793ab506a9b2b948ca860434a849f3ceaa016",
+                "1a78e658c37d59da276be11037dc9f877215f743",
+                "f07538a2cea83d8201d89c7d43e562d74a655ac2",
+                "652895c03b67fdf7f48aab58a4d73a78994e7b6e",
+                "6d8c3056a4d96277665cea8ff9c2f9fe5cb9746f",
+                "c9eefaf7406e7476e112f44206de9333befbefe7",
+                "081ad07d88786fc4535819071ddd249950b851be"
+              ]
+            }
+          }
+          notes = "[**Download Living World for Windows x64**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/Living-World-Setup-0.2.7-x64.exe)\n\nYou only need the EXE. Double-click it, confirm setup and wait for the launcher to prepare your first world. Select **Single Player → Start game** when setup finishes. Windows may ask you to verify the publisher because the EXE is unsigned. Check the file against the supplied SHA-256 list before running it.\n\nThe installer includes Java 11 and uses the matching signed download for Living World server V12.8, client V3 and six bundled plugins. A new PC needs internet access for the initial download. You can play the installed local world offline. No GitHub account, system Java or manual ZIP extraction is needed for installation.\n\nOn an existing PC, finish your session and close the launcher before setup. Back up your worlds first. Installation preserves registered worlds and their existing game versions. If a compatible game is found in the default location, you can import it or create a fresh one. Allow several minutes for the first server start.\n\n## Remembering HD and SD\n\nChoose **HD** and select **Yes** when prompted. On your next launch, the game automatically uses the last confirmed mode. Selecting **SD** saves that choice again. A declined or timed-out preview leaves the previous setting intact.\n\nThe preference follows your Windows user across worlds. Fixed and resizable HD are remembered separately. Exclusive fullscreen returns to the last confirmed windowed layout. If you have trouble starting HD, hold **S** while the game loads to recover in SD.\n\n## Installation and gameplay\n\n- Windows setup installs for the current user and opens the launcher.\n- Fresh setup downloads the exact matching release. Temporary connection failures trigger a retry. The launcher verifies signed metadata and the game archive before registering a new world.\n- Managed single-player sessions listen only on the local computer.\n- The game uses the existing Living World welcome, world management, optional bug-report preview and safe shutdown features.\n- New profiles allow up to 4 GiB for the local server and 1 GiB for the client. Existing settings remain in place.\n\n## Testing and limitations\n\nThe V3 client was exercised on Linux with a test-only software OpenGL configuration. Confirmed HD and SD both survived restarts. Declining the display preview and letting the countdown expire both restored the previous setting. Graphics tests also cover SD recovery and damaged settings. Native Windows installation, shortcut creation and GPU behavior still need testing on a clean PC. The Linux test configuration is excluded from the downloads. One test server exited under memory pressure during concurrent checks. A clean restart reached the SD login screen and shut down normally.\n\n## Known issues\n\nSome bots retry woodcutting actions that are no longer available. Occasional slow server ticks occurred during testing. A map data warning appeared during one HD preview. Please report any missing scenery with the location and graphics mode.\n\n## Help and project information\n\nIf setup cannot complete the download, reopen Single Player and choose **Download from GitHub**. Review your connection and available disk space before retrying. A failed installation should leave existing worlds unchanged.\n\nFor issues, include launcher, client and server versions and the steps to reproduce the problem. Review any attachment before posting it publicly. Keep account data, world files and raw logs private.\n\n[Report a bug](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=01-bug.yml) · [Project history](https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/CHANGELOG.md)\n\nLiving World is an independent project based on 2009Scape. Java notices are included in the installation. The separate launcher source download includes the matching Temurin sources and build scripts.\n"
+          
+          def gh(*args, body=None):
+              call = ['gh', 'api', *args]
+              if body is not None:
+                  call += ['--input', '-']
+              return subprocess.check_output(call, input=json.dumps(body).encode() if body is not None else None)
+          
+          def get(path):
+              for i in range(3):
+                  try:
+                      return json.loads(gh(base + '/' + path))
+                  except subprocess.CalledProcessError:
+                      if i == 2: raise
+                      time.sleep(3)
+          
+          def piece(oid):
+              for i in range(3):
+                  try:
+                      data = gh('-H', 'Accept: application/vnd.github.raw+json', base + '/git/blobs/' + oid)
+                      if hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest() != oid:
+                          raise ValueError('Unexpected object bytes')
+                      return data
+                  except subprocess.CalledProcessError:
+                      if i == 2: raise
+                      time.sleep(3)
+          
+          def check(entry):
+              expected = files[entry['name']]
+              if (entry['size'] != expected['size'] or entry['state'] != 'uploaded'
+                      or entry.get('digest') != 'sha256:' + expected['sha256']):
+                  raise RuntimeError('Asset integrity failed for ' + entry['name'])
+          
+          def validate(release, is_draft):
+              if (release['draft'] != is_draft or release['prerelease'] or release['tag_name'] != tag
+                      or release['target_commitish'] != target or len(release['assets']) != len(files)
+                      or set(a['name'] for a in release['assets']) != set(files)):
+                  raise RuntimeError('Unexpected release metadata or file list')
+              for entry in release['assets']:
+                  check(entry)
+          
+          def upload(rid, name):
+              binary = pathlib.Path(name)
+              headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                         'Content-Type': {'zip':'application/zip','txt':'text/plain','json':'application/json'}.get(binary.suffix[1:],'application/octet-stream'),
+                         'Content-Length': str(binary.stat().st_size),
+                         'User-Agent': 'Living-World-release'}
+              conn = http.client.HTTPSConnection('uploads.github.com', timeout=180)
+              try:
+                  with binary.open('rb') as body:
+                      conn.request('POST', f'/{base}/releases/{rid}/assets?name={quote(name)}', body=body, headers=headers)
+                      response = conn.getresponse()
+                      if response.status != 201:
+                          raise RuntimeError(f'Upload failed for {name}, HTTP {response.status}')
+                      asset = json.load(response)
+                      if asset['name'] != name: raise RuntimeError('Unexpected name')
+                      check(asset)
+              finally:
+                  conn.close()
+          
+          if get('branches/main')['commit']['sha'] not in ['481dd106d7b83328f983eab197c55f5a28368bd0',target]:
+              raise RuntimeError('Review changes to main first')
+          existing = [r for r in get('releases?per_page=100') if r['tag_name']==tag]
+          if existing:
+              raise RuntimeError('Release or draft already exists. Check the release before retrying.')
+          if get('git/matching-refs/tags/' + tag):
+              raise RuntimeError('Refusing to change an existing tag')
+          
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              for name, meta in files.items():
+                  with open(name, 'xb') as out:
+                      for buf in pool.map(piece, meta['pieces']):
+                          out.write(buf)
+                  path = pathlib.Path(name)
+                  with path.open('rb') as src:
+                      digest = hashlib.file_digest(src, 'sha256').hexdigest()
+                  if digest != meta['sha256'] or path.stat().st_size != meta['size']:
+                      raise RuntimeError('Integrity check failed for ' + name)
+                  print('Verified', name, digest, flush=True)
+          subprocess.run(['sha256sum','--check','SHA256SUMS.txt'],check=True)
+          
+          draft = json.loads(gh('-X','POST',base+'/releases',body={
+              'name':'Living World 0.2.7 for Windows x64 · Game V12.8',
+              'tag_name':tag,'target_commitish':target,'draft':True,'prerelease':False,'body':notes}))
+          if not draft['draft'] or draft['tag_name'] != tag or draft['target_commitish'] != target:
+              raise RuntimeError('Unexpected draft metadata')
+          rid = int(draft['id'])
+          for name in files:
+              upload(rid, name)
+              print('GitHub confirmed size and SHA-256 for', name, flush=True)
+          validate(get('releases/' + str(rid)), True)
+          published = json.loads(gh('-X', 'PATCH', base + '/releases/' + str(rid),
+                                      body={'draft':False, 'prerelease':False,'make_latest':'true'}))
+          validate(published, False)
+          print(published['html_url'], flush=True)
+  anonymous:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check anonymous HTTPS downloads against all six SHA-256 values
+        shell: python
+        run: |
+          import hashlib, json, pathlib, subprocess, time
+          api = 'https://api.github.com/repos/hocusyourpocus/2009Scape-Living-World/releases/tags/lw-0.2.7-game-12.8'
+          expected = {"Living-World-0.2.7-Sources.zip":{"size":120965974,"sha256":"f53d15e23e94b2daa29e3f1917077dd1e54694c1e1786eade5066bfe8508bfa7"},"Living-World-Setup-0.2.7-x64.exe":{"size":46154752,"sha256":"64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c"},"SHA256SUMS.txt":{"size":422,"sha256":"a7a0413ab7a57357305cd61c26e013680abfe4634ce0696dbdc2c89c627c39d2"},"base.json":{"size":266,"sha256":"3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4"},"base.sig":{"size":384,"sha256":"456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896"},"game.zip":{"size":121395144,"sha256":"a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777"}}
+          def download(url, filename):
+              subprocess.run(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https', '--retry', '3',
+                              '--connect-timeout', '15', '--max-time','180', '--output',filename,url], check=True)
+          for i in range(8):
+              try:
+                  download(api,'release.json')
+                  break
+              except subprocess.CalledProcessError:
+                  if i==7: raise
+                  time.sleep(5)
+          data=json.loads(pathlib.Path('release.json').read_text(encoding='utf-8'))
+          if data['draft'] or data['prerelease'] or data['tag_name']!='lw-0.2.7-game-12.8' or len(data['assets'])!=6:
+              raise RuntimeError('Incorrect public release')
+          for asset in data['assets']:
+              name=asset['name']
+              pin=expected.pop(name)
+              url='https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/'+name
+              if asset['browser_download_url'].lower()!=url.lower(): raise RuntimeError('Unexpected asset URL')
+              download(url,'public.bin')
+              with open('public.bin','rb') as src:
+                  if hashlib.file_digest(src, 'sha256').hexdigest()!=pin['sha256']: raise RuntimeError(name)
+              if pathlib.Path('public.bin').stat().st_size!=pin['size']: raise RuntimeError(name)
+              print('Public SHA-256 verified',name,flush=True)
+          if expected: raise RuntimeError('Missing downloads')
+  windows:
+    needs: release
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify fresh setup and the automatic game download
+        shell: pwsh
+        run: |
+          # Only for a disposable GitHub-hosted Windows runner. Use pwsh and no token.
+          # The sole UI confirmation targets the verified setup process and its OK/Cancel dialog.
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_OS -ne 'Windows' -or !$env:RUNNER_TEMP) {
+              throw 'Requires a fresh GitHub-hosted Windows runner.'
+          }
+          $timer = [Diagnostics.Stopwatch]::StartNew()
+          $base = Join-Path $env:LOCALAPPDATA 'LivingWorldLauncher'
+          $app = Join-Path $base 'app-0.2.7-github-f34f62570211'
+          $data = Join-Path $base 'data'
+          $state = Join-Path $data 'launcher.json'
+          $javaw = Join-Path $app 'runtime\bin\javaw.exe'
+          $desktop = [Environment]::GetFolderPath('Desktop')
+          if (!$desktop) { throw 'Windows user desktop not present.' }
+          $link = Join-Path $desktop 'Living World Launcher.lnk'
+          foreach ($path in @($base, $link, (Join-Path $env:USERPROFILE '2009scape\singleplayer\game'))) {
+              if (Test-Path -LiteralPath $path) { throw 'Requires a clean profile.' }
+          }
+          function Assert-Digest([string]$File, [string]$Hash) {
+              if (!(Test-Path -LiteralPath $File -PathType Leaf) -or
+                  (Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash -ne $Hash) {
+                  throw ('Unexpected release file: ' + [IO.Path]::GetFileName($File))
+              }
+          }
+          function Get-TestLauncher {
+              Get-Process -Name javaw -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $javaw }
+          }
+          # Only accept the first unowned setup dialog for our process, never an error dialog.
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class LivingWorldTest {
+              [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+              static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string title);
+              [DllImport("user32.dll")]
+              static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+              [DllImport("user32.dll")]
+              static extern IntPtr GetDlgItem(IntPtr h, int id);
+              [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+              static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+              public static bool AcceptSetup(uint processId) {
+                  IntPtr h = IntPtr.Zero;
+                  while ((h = FindWindowEx(IntPtr.Zero,h,"#32770","Living World Setup")) != IntPtr.Zero) {
+                      uint pid;
+                      GetWindowThreadProcessId(h, out pid);
+                      if (pid != processId) continue;
+                      IntPtr ok = GetDlgItem(h,1);
+                      if (ok == IntPtr.Zero || GetDlgItem(h,2) == IntPtr.Zero) return false;
+                      return PostMessage(h,0x0111,(IntPtr)1,ok); // WM_COMMAND, IDOK
+                  }
+                  return false;
+              }
+          }
+          '@
+          $dir = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP ('lw-' + [guid]::NewGuid()))
+          $exe = Join-Path $dir.FullName 'Living-World-Setup-0.2.7-x64.exe'
+          $url = 'https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/Living-World-Setup-0.2.7-x64.exe'
+          $setup = $null
+          try {
+              curl.exe --disable --silent --fail --retry 3 --retry-all-errors --retry-delay 4 --location --proto '=https' --proto-redir '=https' --max-time 45 --output $exe $url
+              if ($LASTEXITCODE -ne 0) { throw 'Anonymous installer download failed.' }
+              Assert-Digest $exe '64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c'
+              Write-Host 'PASS Anonymous public installer download and pinned SHA-256'
+              $setup = Start-Process -FilePath $exe -WorkingDirectory $dir.FullName -PassThru
+              $until = $timer.Elapsed.TotalSeconds + 18
+              while (![LivingWorldTest]::AcceptSetup($setup.Id)) {
+                  if ($setup.HasExited -or $timer.Elapsed.TotalSeconds -ge $until) {
+                      throw 'The Windows confirmation dialog was unavailable.'
+                  }
+                  Start-Sleep -Milliseconds 150
+              }
+              if (!$setup.WaitForExit(60000) -or $setup.ExitCode -ne 0) { throw 'Native Windows setup failed or stalled.' }
+              Assert-Digest (Join-Path $app 'LivingWorldLauncher.jar') 'aa7801f126b2c52fb8916a09caaf4ba6cc64fbfdf7c60c4759b72385b55681a9'
+              Assert-Digest $javaw '5ab4e38aea55ce896a8a816fa9b0911af3f1b22b7b1873e21718bae616b556b0'
+              Assert-Digest (Join-Path $app 'first-run\install.json') 'dab5c83feb3fbfe85645d9f84578e7cc6270e2b64146fe41cb0a0a5d41a7b8c5'
+              if (!(Test-Path -LiteralPath $link -PathType Leaf)) { throw 'Desktop shortcut missing.' }
+              $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+              if ($shortcut.TargetPath -ne $javaw -or $shortcut.WorkingDirectory -ne $app -or
+                  $shortcut.Arguments -ne ('-jar "' + $app + '\LivingWorldLauncher.jar"')) {
+                  throw 'Incorrect shortcut target or arguments.'
+              }
+              Write-Host 'PASS Native setup, bundled Java 11, pinned launcher and desktop shortcut'
+              while (!(Test-Path -LiteralPath $state -PathType Leaf)) {
+                  if ($timer.Elapsed.TotalSeconds -ge 210) { throw 'The launcher did not install a world before timeout.' }
+                  Start-Sleep -Milliseconds 750
+              }
+              $launcher = @(Get-TestLauncher)
+              if ($launcher.Count -ne 1) { throw 'Expected one launcher using the installed Java runtime.' }
+              $worlds = @((Get-Content -Raw -LiteralPath $state | ConvertFrom-Json).worlds)
+              if ($worlds.Count -ne 1) { throw 'Expected one new world.' }
+              $world = [IO.Path]::GetFullPath($worlds[0].path)
+              if ([IO.Path]::GetDirectoryName($world) -ne (Join-Path $data 'worlds')) { throw 'Unexpected world path.' }
+              Assert-Digest (Join-Path $world 'client.jar') '5ab31e770e65e22776ba5329398737a69e754d0fab5a220c30f1d9533d1930e7'
+              Assert-Digest (Join-Path $world 'server.jar') 'b2cc3581ace37724b2b7afdc6ea13d213e57ca71cc4018312cad492f1d473e19'
+              Assert-Digest (Join-Path $world 'data\cache\main_file_cache.dat2') 'b5431211b019b9403b4cfca933f4c9635c1d5278d3730995dced0d8672b1cc91'
+              foreach ($plugin in 'BasicInputQOL','EscClose','LoginTimer','MiniMenuQOL','RememberMyLogin','XPDropPlugin') {
+                  if (!(Test-Path -LiteralPath (Join-Path $world "plugins\$plugin\plugin.class") -PathType Leaf)) {
+                      throw 'A bundled plugin is missing.'
+                  }
+              }
+              if (@(Get-ChildItem -Force -LiteralPath (Join-Path $world 'data\players')).Count -ne 0) {
+                  throw 'The new world has unexpected player data.'
+              }
+              Write-Host 'PASS Automatic public first install, exact client, server, cache, six plugins and empty saves'
+              Start-Sleep -Seconds 2
+              $ui = $launcher[0]
+              $ui.Refresh()
+              if ($ui.MainWindowTitle -notlike 'Living World*Launcher 0.2.7' -or !$ui.CloseMainWindow() -or
+                  !$ui.WaitForExit(10000) -or $ui.ExitCode -ne 0) { throw 'Launcher did not close normally.' }
+              if (@(Get-ChildItem -Force -LiteralPath (Join-Path $data 'downloads')).Count -ne 0) {
+                  throw 'Temporary downloads remain.'
+              }
+              Write-Host 'PASS Launcher closed cleanly. No server or game session was started.'
+          } finally {
+              if ($null -ne $setup -and !$setup.HasExited) { $setup.Kill($true) }
+              Get-TestLauncher | Stop-Process -Force -ErrorAction SilentlyContinue
+              Remove-Item -LiteralPath $exe -Force -ErrorAction SilentlyContinue
+          }
