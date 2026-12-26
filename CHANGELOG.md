@@ -17,7 +17,6 @@ Living World began as a set of additions to a locally installed 2009Scape single
 | [Gameplay and server history](docs/GAMEPLAY-HISTORY.md) | Castle Wars, Living World, Wild Frontier, economy, quests, housing, skills, native activity work and experiments |
 | [Client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) | Source audit, client stability V1–V3, launcher 0.1–0.2.7, installation and branding fixes |
 | [Bug fixes, testing and outstanding issues](docs/TESTING-AND-KNOWN-ISSUES.md) | Reported defects, issue-by-issue status, headless and live validation, remaining release gates |
-| [Historical patch archive](patches/README.md) | Existing downloadable development archives and compatibility notes |
 
 Evidence comes from historical patch readmes, release validation reports, isolated native server/client tests, owner gameplay feedback and the [Testing repository](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue). The history records significant changes rather than every internal edit, individual test or intermediate prototype. Some early version details survive only in cumulative releases.
 
@@ -40,8 +39,8 @@ Evidence comes from historical patch readmes, release validation reports, isolat
 | V10–V10.3, Patch 01 | Direct player/bot trading, settlement safety, events and emotes, workshop and shopkeeper improvements, cosmetic stock | Packaged |
 | V10.4–V10.10 | Farm and worker fixes, teleports, house/dungeon fixes, restricted sales advertising, everyday supplies, money pouch, farm vendors, Summoning and skill merchants | Packaged; selected isolated tests |
 | V10.10 maintenance, region work and quest review | Specific reported issues, additional map-load checks, Bounty Hunter validation, missing quest inventory | Packaged or investigated; see [issue status](docs/TESTING-AND-KNOWN-ISSUES.md) |
-| Quest Completion V1–V3 | Optional completion-state and unlock changes for 78 unavailable quest entries, without recreating missing gameplay | Packaged; V3 in archive |
-| V11.1–V11.6 | 1,800 population target, persistent profiles, native gathering, local planning, context-sensitive chat and scheduler scaling | Packaged; in archive |
+| Quest Completion V1–V3 | Optional completion-state and unlock changes for 78 unavailable quest entries, without recreating missing gameplay | Included in V12.8 |
+| V11.1–V11.6 | 1,800 population target, persistent profiles, native gathering, local planning, context-sensitive chat and scheduler scaling | Included in V12.8 |
 | V12–V12.1 | Broader native skill curriculum and identity collision/diagnostic repairs | Packaged |
 | V12.2–V12.5 | Native Farming progression, patch coverage, crop services and level-99 announcements | Packaged; accelerated native progression checks |
 | V12.6–V12.8 | Additional native skill progression, constrained supply and combat, Construction and several more native minigame interactions | V12.8 is the game build paired with launcher 0.2.7 |
@@ -54,6 +53,6 @@ Version numbers refer to their own release streams. For example, Castle Wars V7,
 
 ## Where to go next
 
-Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for the Windows installer. Historical archives are not interchangeable with a complete installer. Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
+Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for the Windows installer. The installer already includes the earlier fixes. Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
 
 Living World retains applicable upstream attribution and licensing notices. No original game/cache archive, player account, save data, private log or release credentials are included in this history.

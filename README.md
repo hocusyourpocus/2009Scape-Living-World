@@ -30,7 +30,7 @@ Read the [project changelog](CHANGELOG.md) for milestones from the original loca
 
 ## Getting started
 
-For upgrades, installation help and graphics recovery, use the [installation guide](docs/INSTALLATION.md). Select **Stable** for signed game updates. The [patch archive](patches/README.md) is for older development builds.
+For upgrades, installation help and graphics recovery, use the [installation guide](docs/INSTALLATION.md). Select **Stable** for signed game updates. The current release includes the earlier fixes. No separate patch downloads are needed.
 
 ## Project repositories
 
