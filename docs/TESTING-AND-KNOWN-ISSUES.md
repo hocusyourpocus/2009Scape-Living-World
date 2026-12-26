@@ -114,3 +114,9 @@ The launcher checks published releases while online. A failed check leaves the i
 ### Revision 2
 
 A [Windows diagnostic](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51968955959) reproduced a false launcher update error after the desktop shortcut had already switched successfully. Revision 2 checks for a remaining temporary file before cleanup. The [revision 2 acceptance run](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51969343501) covers the real Windows shortcut change, runtime probe and return to the installed app, along with the upgrade and signed update tests on Java 11.
+
+The upgrade test compared **329 protected entries** after setup and again after shortcut relaunch. Both checks preserved the two existing worlds, their synthetic player state, a backup, registry records and HD graphics preference. The automatic update, transaction, launcher and installation suites passed 155 checks on the supplied Java 11 runtime.
+
+The [public revision 2 verification](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51969734455) downloaded and checked all nine assets anonymously. A clean Windows runner installed the EXE, downloaded V12.8 and client V3 with six plugins, then verified 104 protected entries across shortcut relaunch and activation. All 33 graphics preference checks passed. Start game reached the SD login screen and closed the launcher UI. Closing the game there completed native server shutdown. The client, server and supervisor exited with code 0, with no remaining installation-owned Java processes.
+
+Save comparisons used synthetic player records in actual V12.8 folders. This session did not sign into a character or test live in-world HD rendering. Signed test releases simulated future game changes. Recheck compatibility and gameplay for each new game build before distributing it.
