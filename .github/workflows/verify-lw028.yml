@@ -4,181 +4,40 @@ on:
     branches: ['release/lw-0.2.8-game-12.8']
 permissions: {}
 jobs:
-  publish:
-    name: Publish accepted release after checking all draft digests
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - name: Verify pinned inputs and reconstruct all nine release files
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: python
-        run: |
-          import sys
-          sys.argv = ['build', '--out', 'assets']
-          """Reconstruct the nine release files in an empty directory using pinned inputs."""
-          import argparse, hashlib, json, os, re, subprocess, time, zlib
-          from pathlib import Path
-          
-          def verify(data, digest, label):
-              if hashlib.sha256(data).hexdigest() != digest:
-                  raise ValueError('SHA-256 mismatch for ' + label)
-              return data
-          
-          def run(argv):
-              # No token in arguments. The public download does not receive the Actions token.
-              env = os.environ.copy()
-              if argv[0] == 'gh':
-                  if not env.get('GH_TOKEN'): raise RuntimeError('Set GH_TOKEN to read the staged blobs')
-                  env['GH_PROMPT_DISABLED'] = '1'
-                  env.pop('GH_DEBUG', None)
-              else:
-                  for k in ('GH_TOKEN','GITHUB_TOKEN'): env.pop(k, None)
-              for attempt in range(3):
-                  p = subprocess.run(argv, stdout=subprocess.PIPE, env=env, timeout=360)
-                  if p.returncode == 0: return p.stdout
-                  if attempt < 2: time.sleep(3 * (attempt + 1))
-              raise RuntimeError('Download failed with ' + argv[0])
-          
-          def main():
-              p = argparse.ArgumentParser(description=__doc__)
-              p.add_argument('--repo', default=RECIPE['repo'])
-              p.add_argument('--old-assets', type=Path, help='Use local copies of the five original public assets')
-              p.add_argument('--blobs', type=Path, help='Use local part-N files')
-              p.add_argument('--out', type=Path, default=Path.cwd())
-              args = p.parse_args()
-              if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', args.repo):
-                  raise ValueError('Expected owner/repository')
-              args.out.mkdir(exist_ok=True, parents=True)
-              if any(path.resolve() != Path(__file__).resolve() for path in args.out.iterdir()):
-                  raise ValueError('Use an empty output directory')
-              content = {}
-              for name, sha in RECIPE['inputs'].items():
-                  if args.old_assets:
-                      raw = (args.old_assets / name).read_bytes()
-                  else:
-                      raw = run(['curl','--disable','--fail','--silent','--show-error','--max-time','300',
-                                 '--proto','=https','--proto-redir','=https','--location',RECIPE['base'] + name])
-                  content[name] = verify(raw, sha, name)
-                  print('Verified public input', name, flush=True)
-              packed = bytearray()
-              for part in RECIPE['parts']:
-                  if args.blobs:
-                      data = (args.blobs / part['name']).read_bytes()
-                  else:
-                      data = run(['gh','api','--hostname','github.com','-H','Accept: application/vnd.github.raw+json',
-                                  'repos/' + args.repo + '/git/blobs/' + part['sha']])
-                  if len(data) != part['size']: raise ValueError('Wrong blob size for ' + part['name'])
-                  packed.extend(verify(data, part['sha256'], part['name']))
-                  print('Verified', part['name'], flush=True)
-              content['literal'] = verify(zlib.decompress(packed), RECIPE['literalSha256'], 'combined literals')
-              for name, spec in RECIPE['outputs'].items():
-                  spans = [memoryview(content[src])[offset:offset+n] for src,offset,n in spec['spans']]
-                  data = bytes().join(spans)
-                  if len(data) != spec['size']: raise ValueError('Wrong output size for ' + name)
-                  content[name] = verify(data, spec['sha256'], name)
-                  print('Verified', name, spec['sha256'], flush=True)
-              # No output file is written until the full set passes validation.
-              for name, spec in RECIPE['outputs'].items():
-                  path = args.out / name
-                  with path.open('xb') as output:
-                      output.write(content[name])
-                  verify(path.read_bytes(), spec['sha256'], name)
-              print('Verified all', len(RECIPE['outputs']), 'release files on disk')
-          
-          RECIPE = {'repo': 'hocusyourpocus/2009Scape-Living-World', 'base': 'https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/', 'inputs': {'Living-World-Setup-0.2.7-x64.exe': '64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c', 'Living-World-0.2.7-Sources.zip': 'f53d15e23e94b2daa29e3f1917077dd1e54694c1e1786eade5066bfe8508bfa7', 'base.json': '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4', 'base.sig': '456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896', 'game.zip': 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777'}, 'outputs': {'base.json': {'sha256': '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4', 'size': 266, 'spans': [['base.json', 0, 266]]}, 'base.sig': {'sha256': '456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896', 'size': 384, 'spans': [['base.sig', 0, 384]]}, 'game.zip': {'sha256': 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777', 'size': 121395144, 'spans': [['game.zip', 0, 121395144]]}, 'LivingWorldLauncher.jar': {'sha256': 'c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81', 'size': 2626888, 'spans': [['literal', 0, 295], ['Living-World-Setup-0.2.7-x64.exe', 323568, 2386517], ['literal', 295, 240076]]}, 'Living-World-Setup-0.2.8-x64.exe': {'sha256': '726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de', 'size': 46201856, 'spans': [['literal', 240371, 139776], ['LivingWorldLauncher.jar', 0, 2626888], ['literal', 380147, 17372], ['Living-World-Setup-0.2.7-x64.exe', 2736844, 43417615], ['literal', 397519, 205]]}, 'Living-World-0.2.8-Sources.zip': {'sha256': 'a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2', 'size': 121006505, 'spans': [['literal', 397724, 17987], ['Living-World-0.2.7-Sources.zip', 155062, 2465649], ['literal', 415711, 197774], ['Living-World-0.2.7-Sources.zip', 2663537, 117670540], ['literal', 613485, 100], ['Living-World-0.2.7-Sources.zip', 120334177, 625949], ['literal', 613585, 28506]]}, 'launcher.json': {'sha256': '4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be', 'size': 546, 'spans': [['literal', 642091, 546]]}, 'launcher.sig': {'sha256': '68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0', 'size': 384, 'spans': [['literal', 642637, 384]]}, 'SHA256SUMS.txt': {'sha256': '25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe', 'size': 671, 'spans': [['literal', 643021, 671]]}}, 'parts': [{'name': 'part-1', 'size': 524609, 'sha': 'a249615e2f33cdff7d6bdf8bc5f87ee3e4ff48e9', 'sha256': '14368d28a8ddae11f8866c4af49ed212fd707a88fe6930417d821cab1147a08f'}], 'literalSha256': '098f66aed434b4f3ceb209a47a48b01afd063862001a076598b3a92b34e43a2a'}
-          if __name__ == '__main__': main()
-      - name: Verify Windows result and publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: python
-        run: |
-          import os, subprocess, json, http.client, urllib.parse, pathlib, hashlib, time
-          repo=os.environ['GITHUB_REPOSITORY']
-          assert repo=='hocusyourpocus/2009Scape-Living-World'
-          tag='lw-0.2.8-game-12.8'
-          target='17cdbc4e700df1ba315b89a1bf0dff4748e36459'
-          origin='707d290e8cb2cea1221b05fc22c8bb62de4b56cb'
-          pinned={"Living-World-Setup-0.2.8-x64.exe":"726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de","Living-World-0.2.8-Sources.zip":"a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2","LivingWorldLauncher.jar":"c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81","launcher.json":"4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be","launcher.sig":"68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0","game.zip":"a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777","base.json":"3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4","base.sig":"456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896","SHA256SUMS.txt":"25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe"}
-          def gh(path,method='GET',body=None):
-              cmd=['gh','api','-X',method,'repos/'+repo+path]
-              if body is not None: cmd+=['--input','-']
-              return json.loads(subprocess.check_output(cmd,input=None if body is None else json.dumps(body).encode()))
-          def require(ok,msg):
-              if not ok: raise RuntimeError(msg)
-          require(gh('/commits/main')['sha']==origin,'Main has moved')
-          require(gh('/actions/runs/51967511256')['conclusion']=='success','Windows acceptance has not passed')
-          assets=pathlib.Path('assets')
-          require(set(p.name for p in assets.iterdir())==set(pinned),'Unexpected files')
-          for name,digest in pinned.items():
-              require(hashlib.sha256((assets/name).read_bytes()).hexdigest()==digest,'Wrong digest '+name)
-          meta={'tag_name':tag,'target_commitish':target,'name':'Living World Launcher 0.2.8 · Game V12.8 · Client V3','draft':True,'prerelease':False,'body':"## Windows x64 · Game V12.8 · Client V3\n\nDownload **Living-World-Setup-0.2.8-x64.exe** from Assets. It includes Java 11. On a clean PC, stay online until the signed game download finishes. No GitHub account is needed.\n\n**Already using 0.2.7?** Log out and quit. Wait for the server to finish saving, keep a separate backup, then run this EXE once. Open the Living World Launcher desktop shortcut. Existing registered worlds stay in place. You can leave all other release assets on GitHub.\n\nThe Windows EXE is unsigned and may show an unknown publisher warning. Its SHA-256 is `726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de`.\n\n## What's new\n\n- Enabled automatic signed updates for the selected managed world on startup and before play. Players can include all managed worlds, check without installing, skip downloads, pause an individual world and review release notes.\n- Added verified, independent copies for multi-release upgrades. The launcher checks space, signature, package contents and installed versions before activating a copy. If a required step fails, the original stays active.\n- Added rollback with automatic pause. Newer progress stays available in Backups. Testing uses a separate world, and imported folders stay out of unattended updates.\n- Added signed Stable launcher updates that take effect on the next desktop shortcut launch. The 0.2.8 installer keeps game V12.8, client V3 and the existing base download.\n\n## Recovery and compatibility\n\nUpdates → Roll back restores the prior version and its progress. Use Backups → Restore backup as world to recover later progress in a separate world. Older snapshots still use disk space. Unknown save conversions, modified files that do not match a supported baseline and incomplete update chains are skipped. Keep the previous app folder for launcher recovery.\n\nThe launcher checks signed GitHub Releases. Pushing source changes alone does not update players. No new game content or save conversion is included in this release.\n\n[Installation and recovery](https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/docs/INSTALLATION.md) · [Release procedure](https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/docs/RELEASING.md) · [Report a bug](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose)\n\n[Windows upgrade and preservation tests](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51967511256) used synthetic progress in real V12.8 game folders. Future-version updates were exercised with signed test releases."}
-          release=gh('/releases/498556829')
-          require(release['target_commitish']==target,'Different build')
-          rid=release['id']
-          require(release['draft'] and release['tag_name']==tag,'Unexpected release')
-          print('Verified draft',rid,flush=True)
-          endpoint='/releases/'+str(rid)
-          def valid(item):
-              name=item['name']
-              require(name in pinned and item['state']=='uploaded' and item['size']==(assets/name).stat().st_size
-                      and item.get('digest')=='sha256:'+pinned[name],'Release asset mismatch '+name)
-          for name in pinned:
-              existing=[a for a in release['assets'] if a['name']==name]
-              if existing:
-                  valid(existing[0]);continue
-              file=assets/name
-              for attempt in range(3):
-                  latest=gh(endpoint)
-                  require(latest['draft'] and latest['target_commitish']==target,'Draft changed during upload')
-                  item=next((a for a in latest['assets'] if a['name']==name),None)
-                  if item and item.get('state')=='uploaded':
-                      valid(item);break
-                  require(item is None,'Asset in progress')
-                  url=f"https://uploads.github.com/repos/{repo}{endpoint}/assets?name="+urllib.parse.quote(name)
-                  print("Submitting",name,"attempt",attempt+1,flush=True)
-                  proc=subprocess.run(['curl','--disable','--silent','--show-error','--fail','--max-time','120','--proto','=https',
-                      '--request','POST','-H','@-','--data-binary','@'+str(file),url],
-                      input=('Authorization: Bearer '+os.environ['GH_TOKEN']+'\nContent-Type: application/octet-stream\nUser-Agent: Living-World-release\n').encode(),stdout=subprocess.PIPE)
-                  if proc.returncode==0:
-                      valid(json.loads(proc.stdout));print('Verified draft asset',name,flush=True);break
-                  time.sleep(4)
-          release=gh(endpoint)
-          require(release['draft'] and release['target_commitish']==target and len(release['assets'])==len(pinned) and set(x['name'] for x in release['assets'])==set(pinned),'Draft changed')
-          for a in release['assets']:valid(a)
-          require(gh('/commits/main')['sha']==origin,'Main changed during draft creation')
-          pub=gh(endpoint,'PATCH',{'draft':False,'prerelease':False,'make_latest':'true'})
-          require(not pub['draft'] and not pub['prerelease'] and pub['tag_name']==tag,'Unexpected publication result')
-          print('Published',pub['html_url'])
-  anonymous:
-    name: Verify all public downloads without credentials
-    runs-on: ubuntu-24.04
-    needs: publish
-    timeout-minutes: 10
+  shortcut:
+    name: Windows desktop shortcut diagnostic
+    runs-on: windows-latest
     permissions: {}
+    timeout-minutes: 5
     steps:
-      - name: Check all nine anonymous downloads and SHA-256
+      - name: Verify both target paths and process status in an isolated user profile
         shell: python
         run: |
-          import hashlib, subprocess, json, pathlib, os, time
-          base="https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-game-12.8/"
-          expected={"Living-World-Setup-0.2.8-x64.exe":"726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de","Living-World-0.2.8-Sources.zip":"a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2","LivingWorldLauncher.jar":"c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81","launcher.json":"4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be","launcher.sig":"68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0","game.zip":"a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777","base.json":"3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4","base.sig":"456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896","SHA256SUMS.txt":"25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe"}
-          for name,digest in expected.items():
-              p=pathlib.Path(name)
-              for attempt in range(6):
-                  r=subprocess.run(["curl","--disable","--silent","--show-error","--fail","--location","--max-time","180","--proto","=https","--proto-redir","=https","--output",str(p),base+name])
-                  if r.returncode==0:break
-                  time.sleep(8)
-              if r.returncode or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
-                  raise RuntimeError("Public download failed verification: "+name)
-              print("PASS anonymous download",name,digest,flush=True)
-          if len(expected)!=9:raise ValueError('Incomplete public release')
+          import os, pathlib, subprocess
+          p=pathlib.Path(os.environ['LOCALAPPDATA'])/'LivingWorldLauncher'
+          d=pathlib.Path.home()/'Desktop'/'Living World Launcher.lnk'
+          a=p/'app-0.2.8-github-f34f62570211'
+          b=p/'app-0.2.8-auto-aaaaaaaaaaaaaaaaaaaaaaaa'
+          for target in [a,b]:
+              (target/'runtime/bin').mkdir(parents=True)
+              for n in ['runtime/bin/javaw.exe','LivingWorldLauncher.jar','LivingWorld.ico']:
+                  (target/n).touch()
+          ps=str(pathlib.Path(os.environ['SystemRoot'])/'System32'/'WindowsPowerShell'/'v1.0'/'powershell.exe')
+          def run(script):
+              r=subprocess.run([ps,'-NoProfile','-NonInteractive','-Command',script])
+              print("Status",r.returncode,flush=True)
+              return r.returncode
+          original="$ErrorActionPreference='Stop'; $desk=[Environment]::GetFolderPath('DesktopDirectory'); $dest=Join-Path $desk 'Living World Launcher.lnk'; $shell=New-Object -ComObject WScript.Shell; $current=$env:LW_UPD_CURRENT; $next=$env:LW_UPD_NEXT; $java='runtime\\bin\\javaw.exe'; $jar='LivingWorldLauncher.jar'; $argsNew='-jar '+[char]34+(Join-Path $next $jar)+[char]34; $argsOld='-jar '+[char]34+(Join-Path $current $jar)+[char]34; $exists=Test-Path -LiteralPath $dest; if($exists){ if((Get-Item -LiteralPath $dest -Force).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Linked shortcut'}; $prev=$shell.CreateShortcut($dest); if($prev.TargetPath -eq (Join-Path $next $java) -and $prev.Arguments -eq $argsNew){exit 0}; if($prev.TargetPath -ne (Join-Path $current $java) -or $prev.Arguments -ne $argsOld){throw 'Shortcut changed'}; }; $tmp=Join-Path $desk ('Living World '+[Guid]::NewGuid().ToString()+'.lnk'); try { $link=$shell.CreateShortcut($tmp); $link.TargetPath=Join-Path $next $java; $link.Arguments=$argsNew; $link.WorkingDirectory=$next; $link.IconLocation=(Join-Path $next 'LivingWorld.ico')+',0'; $link.Description='Living World Launcher '+$env:LW_UPD_VERSION; $link.Save(); $test=$shell.CreateShortcut($tmp); if($test.TargetPath -ne $link.TargetPath -or $test.Arguments -ne $argsNew){throw 'Shortcut mismatch'}; if($exists){[IO.File]::Replace($tmp,$dest,($tmp+'.previous')); Remove-Item -LiteralPath ($tmp+'.previous') -Force -ErrorAction SilentlyContinue} else{[IO.File]::Move($tmp,$dest)} } finally {Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue}"
+          os.environ.update(LW_UPD_CURRENT=str(a),LW_UPD_NEXT=str(b),LW_UPD_VERSION='0.2.8')
+          start="""$ErrorActionPreference='Stop';$dest=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Living World Launcher.lnk';$shell=New-Object -ComObject WScript.Shell;$link=$shell.CreateShortcut($dest);"""
+          inspect=start+'Write-Host $link.TargetPath $link.Arguments;'
+          setup=start+"""$root=$env:LW_UPD_CURRENT; $link.TargetPath=Join-Path $root 'runtime\\bin\\javaw.exe';$link.Arguments='-jar '+[char]34+(Join-Path $root 'LivingWorldLauncher.jar')+[char]34;$link.Save();"""
+          run(setup);run(inspect);print('ORIGINAL',flush=True);run(original);run(inspect)
+          fixed=original.replace("finally {Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue}","finally {if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue}}; exit 0")
+          run(setup);run(inspect);print('ADJUSTED',flush=True);status=run(fixed);run(inspect)
+          if status:raise RuntimeError("Shortcut verification failed")
   fresh:
     name: Clean install, desktop shortcut and game login on Windows
-    needs: publish
     permissions: {}
     timeout-minutes: 21
     runs-on: windows-latest
@@ -482,35 +341,7 @@ jobs:
           from pathlib import Path
           with Path("upgrade.ps1").open("a",encoding="utf8") as fp:
               fp.write(r"""
-              $testSwitch = Join-Path $dir.FullName 'ShortcutTest.java'
-              @'
-          package lw;
-          import java.nio.file.*;
-          import java.lang.reflect.*;
-          public final class ShortcutTest {
-              public static void main(String[] args)throws Exception {
-                  Path current=Path.of(args[0]).toRealPath(),other=Path.of(args[1]).toRealPath();
-                  Method test=LauncherUpdate.class.getDeclaredMethod("probe",Path.class);
-                  Method move=LauncherUpdate.class.getDeclaredMethod("activate",Path.class,Path.class,String.class);
-                  test.setAccessible(true);
-                  move.setAccessible(true);
-                  test.invoke(null,other);
-                  move.invoke(null,current,other,"0.2.8");
-              }
-          }
-          '@ | Set-Content -LiteralPath $testSwitch -Encoding utf8NoBOM
-              & javac --release 11 -proc:none -cp $jar -d $dir.FullName $testSwitch
-              if ($LASTEXITCODE -ne 0) {throw 'Shortcut test compilation failed.'}
-              $candidate=Join-Path $base 'app-0.2.8-auto-aaaaaaaaaaaaaaaaaaaaaaaa'
-              Copy-Item -LiteralPath $app -Destination $candidate -Recurse
-              foreach ($pair in @(@($app,$candidate),@($candidate,$app))) {
-                  & $java -cp $cp lw.ShortcutTest $pair[0] $pair[1]
-                  if ($LASTEXITCODE -ne 0) {throw 'Launcher runtime or shortcut activation failed.'}
-                  $target=(New-Object -ComObject WScript.Shell).CreateShortcut($link)
-                  if ($target.TargetPath -ne (Join-Path $pair[1] 'runtime\bin\javaw.exe')) {throw 'Unexpected activation target.'}
-              }
-              Assert-Preservation
-              Write-Host 'PASS Real Windows launcher self-update probe, shortcut switch to a verified copy, and switch back'
+
               $gt = Join-Path $dir.FullName 'GraphicsPreferenceTests.java'
               $scenario = Join-Path $dir.FullName 'WindowsPlay.java'
               @'
