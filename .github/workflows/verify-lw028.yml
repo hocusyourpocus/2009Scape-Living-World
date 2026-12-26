@@ -116,12 +116,8 @@ jobs:
           for name,digest in pinned.items():
               require(hashlib.sha256((assets/name).read_bytes()).hexdigest()==digest,'Wrong digest '+name)
           meta={'tag_name':tag,'target_commitish':target,'name':'Living World Launcher 0.2.8 · Game V12.8 · Client V3','draft':True,'prerelease':False,'body':"## Windows x64 · Game V12.8 · Client V3\n\nDownload **Living-World-Setup-0.2.8-x64.exe** from Assets. It includes Java 11. On a clean PC, stay online until the signed game download finishes. No GitHub account is needed.\n\n**Already using 0.2.7?** Log out and quit. Wait for the server to finish saving, keep a separate backup, then run this EXE once. Open the Living World Launcher desktop shortcut. Existing registered worlds stay in place. You can leave all other release assets on GitHub.\n\nThe Windows EXE is unsigned and may show an unknown publisher warning. Its SHA-256 is `726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de`.\n\n## What's new\n\n- Enabled automatic signed updates for the selected managed world on startup and before play. Players can include all managed worlds, check without installing, skip downloads, pause an individual world and review release notes.\n- Added verified, independent copies for multi-release upgrades. The launcher checks space, signature, package contents and installed versions before activating a copy. If a required step fails, the original stays active.\n- Added rollback with automatic pause. Newer progress stays available in Backups. Testing uses a separate world, and imported folders stay out of unattended updates.\n- Added signed Stable launcher updates that take effect on the next desktop shortcut launch. The 0.2.8 installer keeps game V12.8, client V3 and the existing base download.\n\n## Recovery and compatibility\n\nUpdates → Roll back restores the prior version and its progress. Use Backups → Restore backup as world to recover later progress in a separate world. Older snapshots still use disk space. Unknown save conversions, modified files that do not match a supported baseline and incomplete update chains are skipped. Keep the previous app folder for launcher recovery.\n\nThe launcher checks signed GitHub Releases. Pushing source changes alone does not update players. No new game content or save conversion is included in this release.\n\n[Installation and recovery](https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/docs/INSTALLATION.md) · [Release procedure](https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/docs/RELEASING.md) · [Report a bug](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose)\n\n[Windows upgrade and preservation tests](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51967511256) used synthetic progress in real V12.8 game folders. Future-version updates were exercised with signed test releases."}
-          existing=[r for r in gh('/releases?per_page=100') if r['tag_name']==tag]
-          if existing:
-              require(len(existing)==1 and existing[0]['draft'] and existing[0]['target_commitish']==target,'Release already published or draft does not match')
-              release=existing[0]
-          else:
-              release=gh('/releases','POST',meta)
+          release=gh('/releases/498556829')
+          require(release['target_commitish']==target,'Different build')
           rid=release['id']
           require(release['draft'] and release['tag_name']==tag,'Unexpected release')
           print('Verified draft',rid,flush=True)
@@ -135,18 +131,21 @@ jobs:
               if existing:
                   valid(existing[0]);continue
               file=assets/name
-              conn=http.client.HTTPSConnection('uploads.github.com',timeout=240)
-              try:
-                  with file.open('rb') as stream:
-                      conn.request('POST','/repos/'+repo+endpoint+'/assets?name='+urllib.parse.quote(name),body=stream,headers={
-                          'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Length':str(file.stat().st_size),
-                          'User-Agent':'Living-World-release','Content-Type':'application/octet-stream','Accept':'application/vnd.github+json'})
-                  response=conn.getresponse()
-                  require(response.status==201,'Upload rejected '+name+' '+str(response.status))
-                  valid(json.load(response))
-                  print('Verified draft asset',name,flush=True)
-              finally:
-                  conn.close()
+              for attempt in range(3):
+                  latest=gh(endpoint)
+                  require(latest['draft'] and latest['target_commitish']==target,'Draft changed during upload')
+                  item=next((a for a in latest['assets'] if a['name']==name),None)
+                  if item and item.get('state')=='uploaded':
+                      valid(item);break
+                  require(item is None,'Asset in progress')
+                  url=f"https://uploads.github.com/repos/{repo}{endpoint}/assets?name="+urllib.parse.quote(name)
+                  print("Submitting",name,"attempt",attempt+1,flush=True)
+                  proc=subprocess.run(['curl','--disable','--silent','--show-error','--fail','--max-time','120','--proto','=https',
+                      '--request','POST','-H','@-','--data-binary','@'+str(file),url],
+                      input=('Authorization: Bearer '+os.environ['GH_TOKEN']+'\nContent-Type: application/octet-stream\nUser-Agent: Living-World-release\n').encode(),stdout=subprocess.PIPE)
+                  if proc.returncode==0:
+                      valid(json.loads(proc.stdout));print('Verified draft asset',name,flush=True);break
+                  time.sleep(4)
           release=gh(endpoint)
           require(release['draft'] and release['target_commitish']==target and len(release['assets'])==len(pinned) and set(x['name'] for x in release['assets'])==set(pinned),'Draft changed')
           for a in release['assets']:valid(a)
