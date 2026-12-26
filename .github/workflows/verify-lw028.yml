@@ -4,12 +4,13 @@ on:
     branches: ['release/lw-0.2.8-game-12.8']
 permissions: {}
 jobs:
-  upgrade:
-    name: Windows 0.2.7 upgrade and signed automatic update tests
-    runs-on: windows-latest
-    timeout-minutes: 16
+  publish:
+    name: Publish accepted release after checking all draft digests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     permissions:
-      contents: read
+      contents: write
+      actions: read
     steps:
       - name: Verify pinned inputs and reconstruct all nine release files
         env:
@@ -90,7 +91,100 @@ jobs:
           
           RECIPE = {'repo': 'hocusyourpocus/2009Scape-Living-World', 'base': 'https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/', 'inputs': {'Living-World-Setup-0.2.7-x64.exe': '64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c', 'Living-World-0.2.7-Sources.zip': 'f53d15e23e94b2daa29e3f1917077dd1e54694c1e1786eade5066bfe8508bfa7', 'base.json': '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4', 'base.sig': '456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896', 'game.zip': 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777'}, 'outputs': {'base.json': {'sha256': '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4', 'size': 266, 'spans': [['base.json', 0, 266]]}, 'base.sig': {'sha256': '456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896', 'size': 384, 'spans': [['base.sig', 0, 384]]}, 'game.zip': {'sha256': 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777', 'size': 121395144, 'spans': [['game.zip', 0, 121395144]]}, 'LivingWorldLauncher.jar': {'sha256': 'c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81', 'size': 2626888, 'spans': [['literal', 0, 295], ['Living-World-Setup-0.2.7-x64.exe', 323568, 2386517], ['literal', 295, 240076]]}, 'Living-World-Setup-0.2.8-x64.exe': {'sha256': '726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de', 'size': 46201856, 'spans': [['literal', 240371, 139776], ['LivingWorldLauncher.jar', 0, 2626888], ['literal', 380147, 17372], ['Living-World-Setup-0.2.7-x64.exe', 2736844, 43417615], ['literal', 397519, 205]]}, 'Living-World-0.2.8-Sources.zip': {'sha256': 'a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2', 'size': 121006505, 'spans': [['literal', 397724, 17987], ['Living-World-0.2.7-Sources.zip', 155062, 2465649], ['literal', 415711, 197774], ['Living-World-0.2.7-Sources.zip', 2663537, 117670540], ['literal', 613485, 100], ['Living-World-0.2.7-Sources.zip', 120334177, 625949], ['literal', 613585, 28506]]}, 'launcher.json': {'sha256': '4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be', 'size': 546, 'spans': [['literal', 642091, 546]]}, 'launcher.sig': {'sha256': '68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0', 'size': 384, 'spans': [['literal', 642637, 384]]}, 'SHA256SUMS.txt': {'sha256': '25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe', 'size': 671, 'spans': [['literal', 643021, 671]]}}, 'parts': [{'name': 'part-1', 'size': 524609, 'sha': 'a249615e2f33cdff7d6bdf8bc5f87ee3e4ff48e9', 'sha256': '14368d28a8ddae11f8866c4af49ed212fd707a88fe6930417d821cab1147a08f'}], 'literalSha256': '098f66aed434b4f3ceb209a47a48b01afd063862001a076598b3a92b34e43a2a'}
           if __name__ == '__main__': main()
-      - name: Prepare Windows acceptance test
+      - name: Verify Windows result and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import os, subprocess, json, http.client, urllib.parse, pathlib, hashlib, time
+          repo=os.environ['GITHUB_REPOSITORY']
+          assert repo=='hocusyourpocus/2009Scape-Living-World'
+          tag='lw-0.2.8-game-12.8'
+          target='17cdbc4e700df1ba315b89a1bf0dff4748e36459'
+          origin='707d290e8cb2cea1221b05fc22c8bb62de4b56cb'
+          pinned={"Living-World-Setup-0.2.8-x64.exe":"726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de","Living-World-0.2.8-Sources.zip":"a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2","LivingWorldLauncher.jar":"c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81","launcher.json":"4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be","launcher.sig":"68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0","game.zip":"a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777","base.json":"3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4","base.sig":"456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896","SHA256SUMS.txt":"25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe"}
+          def gh(path,method='GET',body=None):
+              cmd=['gh','api','-X',method,'repos/'+repo+path]
+              if body is not None: cmd+=['--input','-']
+              return json.loads(subprocess.check_output(cmd,input=None if body is None else json.dumps(body).encode()))
+          def require(ok,msg):
+              if not ok: raise RuntimeError(msg)
+          require(gh('/commits/main')['sha']==origin,'Main has moved')
+          require(gh('/actions/runs/51967511256')['conclusion']=='success','Windows acceptance has not passed')
+          assets=pathlib.Path('assets')
+          require(set(p.name for p in assets.iterdir())==set(pinned),'Unexpected files')
+          for name,digest in pinned.items():
+              require(hashlib.sha256((assets/name).read_bytes()).hexdigest()==digest,'Wrong digest '+name)
+          meta={'tag_name':tag,'target_commitish':target,'name':'Living World Launcher 0.2.8 · Game V12.8 · Client V3','draft':True,'prerelease':False,'body':"## Windows x64 · Game V12.8 · Client V3\n\nDownload **Living-World-Setup-0.2.8-x64.exe** from Assets. It includes Java 11. On a clean PC, stay online until the signed game download finishes. No GitHub account is needed.\n\n**Already using 0.2.7?** Log out and quit. Wait for the server to finish saving, keep a separate backup, then run this EXE once. Open the Living World Launcher desktop shortcut. Existing registered worlds stay in place. You can leave all other release assets on GitHub.\n\nThe Windows EXE is unsigned and may show an unknown publisher warning. Its SHA-256 is `726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de`.\n\n## What's new\n\n- Enabled automatic signed updates for the selected managed world on startup and before play. Players can include all managed worlds, check without installing, skip downloads, pause an individual world and review release notes.\n- Added verified, independent copies for multi-release upgrades. The launcher checks space, signature, package contents and installed versions before activating a copy. If a required step fails, the original stays active.\n- Added rollback with automatic pause. Newer progress stays available in Backups. Testing uses a separate world, and imported folders stay out of unattended updates.\n- Added signed Stable launcher updates that take effect on the next desktop shortcut launch. The 0.2.8 installer keeps game V12.8, client V3 and the existing base download.\n\n## Recovery and compatibility\n\nUpdates → Roll back restores the prior version and its progress. Use Backups → Restore backup as world to recover later progress in a separate world. Older snapshots still use disk space. Unknown save conversions, modified files that do not match a supported baseline and incomplete update chains are skipped. Keep the previous app folder for launcher recovery.\n\nThe launcher checks signed GitHub Releases. Pushing source changes alone does not update players. No new game content or save conversion is included in this release.\n\n[Installation and recovery](https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/docs/INSTALLATION.md) · [Release procedure](https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/docs/RELEASING.md) · [Report a bug](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose)\n\n[Windows upgrade and preservation tests](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51967511256) used synthetic progress in real V12.8 game folders. Future-version updates were exercised with signed test releases."}
+          existing=[r for r in gh('/releases?per_page=100') if r['tag_name']==tag]
+          if existing:
+              require(len(existing)==1 and existing[0]['draft'] and existing[0]['target_commitish']==target,'Release already published or draft does not match')
+              release=existing[0]
+          else:
+              release=gh('/releases','POST',meta)
+          rid=release['id']
+          require(release['draft'] and release['tag_name']==tag,'Unexpected release')
+          print('Verified draft',rid,flush=True)
+          endpoint='/releases/'+str(rid)
+          def valid(item):
+              name=item['name']
+              require(name in pinned and item['state']=='uploaded' and item['size']==(assets/name).stat().st_size
+                      and item.get('digest')=='sha256:'+pinned[name],'Release asset mismatch '+name)
+          for name in pinned:
+              existing=[a for a in release['assets'] if a['name']==name]
+              if existing:
+                  valid(existing[0]);continue
+              file=assets/name
+              conn=http.client.HTTPSConnection('uploads.github.com',timeout=240)
+              try:
+                  with file.open('rb') as stream:
+                      conn.request('POST','/repos/'+repo+endpoint+'/assets?name='+urllib.parse.quote(name),body=stream,headers={
+                          'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Length':str(file.stat().st_size),
+                          'User-Agent':'Living-World-release','Content-Type':'application/octet-stream','Accept':'application/vnd.github+json'})
+                  response=conn.getresponse()
+                  require(response.status==201,'Upload rejected '+name+' '+str(response.status))
+                  valid(json.load(response))
+                  print('Verified draft asset',name,flush=True)
+              finally:
+                  conn.close()
+          release=gh(endpoint)
+          require(release['draft'] and release['target_commitish']==target and len(release['assets'])==len(pinned) and set(x['name'] for x in release['assets'])==set(pinned),'Draft changed')
+          for a in release['assets']:valid(a)
+          require(gh('/commits/main')['sha']==origin,'Main changed during draft creation')
+          pub=gh(endpoint,'PATCH',{'draft':False,'prerelease':False,'make_latest':'true'})
+          require(not pub['draft'] and not pub['prerelease'] and pub['tag_name']==tag,'Unexpected publication result')
+          print('Published',pub['html_url'])
+  anonymous:
+    name: Verify all public downloads without credentials
+    runs-on: ubuntu-24.04
+    needs: publish
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Check all nine anonymous downloads and SHA-256
+        shell: python
+        run: |
+          import hashlib, subprocess, json, pathlib, os, time
+          base="https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-game-12.8/"
+          expected={"Living-World-Setup-0.2.8-x64.exe":"726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de","Living-World-0.2.8-Sources.zip":"a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2","LivingWorldLauncher.jar":"c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81","launcher.json":"4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be","launcher.sig":"68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0","game.zip":"a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777","base.json":"3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4","base.sig":"456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896","SHA256SUMS.txt":"25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe"}
+          for name,digest in expected.items():
+              p=pathlib.Path(name)
+              for attempt in range(6):
+                  r=subprocess.run(["curl","--disable","--silent","--show-error","--fail","--location","--max-time","180","--proto","=https","--proto-redir","=https","--output",str(p),base+name])
+                  if r.returncode==0:break
+                  time.sleep(8)
+              if r.returncode or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
+                  raise RuntimeError("Public download failed verification: "+name)
+              print("PASS anonymous download",name,digest,flush=True)
+          if len(expected)!=9:raise ValueError('Incomplete public release')
+  fresh:
+    name: Clean install, desktop shortcut and game login on Windows
+    needs: publish
+    permissions: {}
+    timeout-minutes: 21
+    runs-on: windows-latest
+    steps:
+      - name: Write Windows installation test
         shell: python
         run: |
           from pathlib import Path
@@ -249,7 +343,7 @@ jobs:
               if (@(Get-ChildItem -Force -LiteralPath (Join-Path $world 'data\players')).Count -ne 0) {
                   throw 'The new world has unexpected player data.'
               }
-              Write-Host 'PASS Verified signed base, exact client, server, cache, six plugins and empty saves'
+              Write-Host 'PASS Automatic public first install, exact client, server, cache, six plugins and empty saves'
               Close-TestLauncher $launcher[0]
           }
           function Wait-ForLauncher {
@@ -261,34 +355,6 @@ jobs:
               } while ($timer.Elapsed.TotalSeconds -lt $deadline)
               if ($windows.Count -ne 1) { throw 'The launcher did not open as expected.' }
               Close-TestLauncher $windows[0]
-          }
-          function Initialize-PublicBase {
-              # Verify the original game with 0.2.7's own embedded first-run key.
-              $seedFile = Join-Path $dir.FullName 'BaseSeed.java'
-              @'
-          package lw;
-          import java.nio.file.*;
-          public class BaseSeed {
-            public static void main(String[] args)throws Exception {
-              Core core=new Core(Path.of(args[0]));
-              if(!core.list("worlds").isEmpty()) throw new IllegalStateException("Expected an isolated test profile");
-              FirstRun setup=FirstRun.read(Path.of(args[1]));
-              Path files=Path.of(args[2]);
-              BaseGitHub.verify(files,setup.channel,setup.key);
-              Path fresh=core.fresh("worlds");
-              Files.createDirectories(fresh);
-              FirstRun.unpack(files.resolve("game.zip"),fresh);
-              core.add("Living World",fresh);
-              System.out.println("PASS Authenticated public V12.8 base initialized by 0.2.7.");
-            }
-          }
-          '@ | Set-Content -LiteralPath $seedFile -Encoding utf8NoBOM
-              $jar = Join-Path $app 'LivingWorldLauncher.jar'
-              $java = Join-Path $app 'runtime\bin\java.exe'
-              javac.exe --release 11 -proc:none -encoding UTF-8 -cp $jar -d $dir.FullName $seedFile
-              if ($LASTEXITCODE -ne 0) {throw 'Initial test helper compilation failed.'}
-              & $java -cp "$($dir.FullName);$jar" lw.BaseSeed $data $app (Split-Path $Installer -Parent)
-              if ($LASTEXITCODE -ne 0) {throw 'Initial signed seed failed.'}
           }
           function New-TestSaves {
               $seedFile = Join-Path $dir.FullName 'Seed.java'
@@ -387,13 +453,7 @@ jobs:
           }
           try {
               if (!$Fresh) {
-                  # Simulate an existing local game so old setup offers a choice and leaves the player files alone.
-                  $detected = Join-Path $env:USERPROFILE '2009scape\singleplayer\game'
-                  [System.IO.Compression.ZipFile]::ExtractToDirectory((Join-Path (Split-Path $Installer -Parent) 'game.zip'), $detected)
                   Install-Launcher '0.2.7' '64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c' $oldJar 'dab5c83feb3fbfe85645d9f84578e7cc6270e2b64146fe41cb0a0a5d41a7b8c5'
-                  Wait-ForLauncher
-                  Initialize-PublicBase
-                  Start-Process -FilePath $link
                   Test-FirstWorld
                   New-TestSaves
                   $before = Get-ProtectedSnapshot
@@ -410,6 +470,274 @@ jobs:
               Wait-ForLauncher
               Assert-Preservation
               Write-Host 'PASS Desktop shortcut reopened 0.2.8 with the same protected data'
+              if ($Fresh) {
+              $world=(@((Get-Content -Raw -LiteralPath $state | ConvertFrom-Json).worlds)[0]).path
+              $jar = Join-Path $app 'LivingWorldLauncher.jar'
+              $client = Join-Path $world 'client.jar'
+              $java = Join-Path $app 'runtime\bin\java.exe'
+              $cp = "$($dir.FullName);$jar;$client"
+          """,encoding="utf8")
+      - name: Include real shortcut activation and game session checks
+        shell: python
+        run: |
+          from pathlib import Path
+          with Path("upgrade.ps1").open("a",encoding="utf8") as fp:
+              fp.write(r"""
+              $testSwitch = Join-Path $dir.FullName 'ShortcutTest.java'
+              @'
+          package lw;
+          import java.nio.file.*;
+          import java.lang.reflect.*;
+          public final class ShortcutTest {
+              public static void main(String[] args)throws Exception {
+                  Path current=Path.of(args[0]).toRealPath(),other=Path.of(args[1]).toRealPath();
+                  Method test=LauncherUpdate.class.getDeclaredMethod("probe",Path.class);
+                  Method move=LauncherUpdate.class.getDeclaredMethod("activate",Path.class,Path.class,String.class);
+                  test.setAccessible(true);
+                  move.setAccessible(true);
+                  test.invoke(null,other);
+                  move.invoke(null,current,other,"0.2.8");
+              }
+          }
+          '@ | Set-Content -LiteralPath $testSwitch -Encoding utf8NoBOM
+              & javac --release 11 -proc:none -cp $jar -d $dir.FullName $testSwitch
+              if ($LASTEXITCODE -ne 0) {throw 'Shortcut test compilation failed.'}
+              $candidate=Join-Path $base 'app-0.2.8-auto-aaaaaaaaaaaaaaaaaaaaaaaa'
+              Copy-Item -LiteralPath $app -Destination $candidate -Recurse
+              foreach ($pair in @(@($app,$candidate),@($candidate,$app))) {
+                  & $java -cp $cp lw.ShortcutTest $pair[0] $pair[1]
+                  if ($LASTEXITCODE -ne 0) {throw 'Launcher runtime or shortcut activation failed.'}
+                  $target=(New-Object -ComObject WScript.Shell).CreateShortcut($link)
+                  if ($target.TargetPath -ne (Join-Path $pair[1] 'runtime\bin\javaw.exe')) {throw 'Unexpected activation target.'}
+              }
+              Assert-Preservation
+              Write-Host 'PASS Real Windows launcher self-update probe, shortcut switch to a verified copy, and switch back'
+              $gt = Join-Path $dir.FullName 'GraphicsPreferenceTests.java'
+              $scenario = Join-Path $dir.FullName 'WindowsPlay.java'
+              @'
+          package lw;
+          
+          import java.io.IOException;
+          import java.nio.file.*;
+          import java.nio.file.attribute.FileTime;
+          import java.util.*;
+          import rt4.*;
+          
+          public final class GraphicsPreferenceTests {
+              private static int passed;
+              static void check(boolean condition,String label) {
+                  if(!condition)throw new AssertionError(label);
+                  passed++;
+                  System.out.println("PASS "+label);
+              }
+              static void render(boolean hd, boolean resize, boolean resizableSD) {
+                  GlRenderer.enabled=hd;
+                  DisplayMode.resizable=resize;
+                  DisplayMode.resizableSD=resizableSD;
+                  GraphicsPreference.afterFrame();
+              }
+              static void start(Path p) {
+                  System.setProperty("lw.graphicsFile", p.toString());
+                  // V3's real read(null) uses its defaults without opening any legacy file.
+                  GraphicsPreference.read(null);
+              }
+              public static void main(String[] args)throws Exception{
+                  Path data=Files.createTempDirectory("LW display Å ");
+                  try{
+                      Path file=data.resolve("graphics-mode.txt");
+                      byte[] original=GraphicsPreferenceTests.class.getResourceAsStream("/rt4/client.class").readAllBytes();
+                      System.setProperty("lw.graphicsFile",file.toString());
+                      for(String local:List.of("true","false")){
+                          System.setProperty("lw.singlePlayer",local);
+                          byte[] b=BrandAgent.rebrand("rt4/client",original);
+                          check(b!=null && FramePatch.apply(b)==b,"local="+local+" V3 startup and frame integration");
+                      }
+                      check(GraphicsPreference.start(-1,1,false)==1,"valid legacy HD startup honored on first run");
+                      check(GraphicsPreference.start(-1,3,false)==0,"invalid legacy mode refused");
+                      check(GraphicsPreference.start(2,0,true)==0,"startup recovery takes priority over HD");
+                      check(GraphicsPreference.windowed(true,3,1)==1,"fullscreen returns to fixed HD");
+                      check(GraphicsPreference.windowed(true,3,0)==2,"fullscreen from SD returns to windowed HD");
+                      check(GraphicsPreference.windowed(true,3,2)==2,"resizable HD preserved across fullscreen");
+                      start(file);
+                      check(Preferences.favoriteWorlds==0 && !Files.exists(file),"default startup unchanged");
+                      client.gameState=5;
+                      render(false,false,false);
+                      check(!Files.exists(file),"no write while game is loading");
+                      client.gameState=10;
+                      InterfaceList.topLevelInterface=-1;
+                      render(false,false,false);
+                      check(!Files.exists(file),"no write before login UI is ready");
+                      InterfaceList.topLevelInterface=42;
+                      Preferences.safeMode=true;
+                      render(true,false,false);
+                      check(!Files.exists(file),"no write under native crash guard");
+                      Preferences.safeMode=false;
+                      Preferences.antiAliasingMode=2;
+                      Preferences.windowMode=2;
+                      render(false,false,false);
+                      check(GraphicsPreference.load(file)==0,"SD saved");
+                      render(true,false,false);
+                      check(GraphicsPreference.load(file)==0 && Preferences.favoriteWorlds==0,"HD preview does not replace the SD rollback mode");
+                      render(false,false,false);
+                      check(GraphicsPreference.load(file)==0,"No restores SD");
+                      for(int i=0;i<1200;i++)render(true,true,false);
+                      render(false,false,false);
+                      check(GraphicsPreference.load(file)==0 && Preferences.favoriteWorlds==0,"a long preview and timeout never commit HD");
+                      Preferences.favoriteWorlds=1;
+                      render(true,false,false);
+                      check(GraphicsPreference.load(file)==1,"confirmed HD selected at login");
+                      check(Preferences.antiAliasingMode==2 && Preferences.windowMode==2,"antialiasing unchanged");
+                      FileTime marker=FileTime.fromMillis(1600000000000L);
+                      Files.setLastModifiedTime(file,marker);
+                      for(int i=0;i<300;i++)render(true,false,false);
+                      check(Files.getLastModifiedTime(file).equals(marker),"no duplicate writes during steady rendering");
+                      start(file);
+                      check(Preferences.favoriteWorlds==1,"HD restored on relaunch");
+                      client.gameState=30;
+                      render(true,true,false);
+                      check(GraphicsPreference.load(file)==1 && Preferences.favoriteWorlds==1,"resize preview preserves fixed HD");
+                      Preferences.favoriteWorlds=2;
+                      render(true,true,false);
+                      check(GraphicsPreference.load(file)==2,"resizable HD selected in game");
+                      client.gameState=1000;
+                      render(false,false,false);
+                      start(file);
+                      check(Preferences.favoriteWorlds==2,"GL shutdown cannot overwrite working HD");
+                      client.gameState=10;
+                      render(false,false,false);
+                      check(GraphicsPreference.load(file)==0,"failed startup saves recoverable SD");
+                      Preferences.favoriteWorlds=2;
+                      render(true,true,false);
+                      render(false,false,false);
+                      check(GraphicsPreference.load(file)==2,"SD preview preserves HD");
+                      Preferences.favoriteWorlds=0;
+                      render(false,false,true);
+                      check(GraphicsPreference.load(file)==0,"resizable SD is never treated as HD");
+                      start(file);
+                      check(Preferences.favoriteWorlds==0,"switching back to SD survives restart");
+                      Preferences.favoriteWorlds=2;
+                      render(true,true,false);
+                      start(file);
+                      render(false,false,false);
+                      check(GraphicsPreference.load(file)==0,"failed OpenGL startup falls back to SD");
+                      Files.writeString(file,"HD_FIXED_BAD");
+                      start(file);
+                      check(Preferences.favoriteWorlds==0,"damaged preference safely defaults to SD");
+                      Files.writeString(file,"x".repeat(129));
+                      check(GraphicsPreference.load(file)==-2,"oversized settings rejected");
+                      Path file2=data.resolve("second").resolve("graphics-mode.txt");
+                      start(file2);
+                      Preferences.favoriteWorlds=1;
+                      render(true,false,false);
+                      check(GraphicsPreference.load(file2)==1 && GraphicsPreference.load(file)==-2,"separate user data roots remain independent");
+                      Path blocked=Files.createDirectory(data.resolve("blocked"));
+                      start(blocked);
+                      Preferences.favoriteWorlds=1;
+                      render(true,false,false);
+                      check(Files.isDirectory(blocked),"file access problems are nonfatal");
+                      check(Files.readString(file2).strip().equals("HD_FIXED"),"compact settings contain only the renderer");
+                      System.out.println("GRAPHICS PASSED "+passed);
+                  } finally {FirstRun.removeWork(data);}
+              }
+          }
+          '@ | Set-Content -Encoding utf8 -LiteralPath $gt
+              @'
+          package lw;
+          
+          import javax.swing.*;
+          import java.awt.*;
+          import java.nio.file.*;
+          import java.util.*;
+          import java.util.concurrent.atomic.*;
+          
+          public final class WindowsPlay {
+              static JButton find(Component node,String text) {
+                  if(node instanceof JButton && text.equals(((JButton) node).getText()))return (JButton) node;
+                  if(node instanceof Container)for(Component sub:((Container)node).getComponents()){
+                      JButton b=find(sub,text);if(b!=null)return b;
+                  }
+                  return null;
+              }
+              public static void main(String[] args) throws Exception {
+                  Locale.setDefault(Locale.US);
+                  Launcher.main(new String[0]);
+                  Thread.sleep(16000);
+                  AtomicBoolean requested=new AtomicBoolean(), confirmed=new AtomicBoolean();
+                  long deadline=System.nanoTime()+45_000_000_000L;
+                  while(!confirmed.get() && System.nanoTime()<deadline) {
+                      SwingUtilities.invokeAndWait(()->{
+                          for(Window w:Window.getWindows()){
+                              if(!w.isShowing())continue;
+                              if(w instanceof JFrame && ((JFrame)w).getTitle().contains("Launcher 0.2.8")){
+                                  JButton start=find(w,"Start game");
+                                  if(start!=null && start.isEnabled() && !confirmed.get()){
+                                      requested.set(true);
+                                      SwingUtilities.invokeLater(start::doClick);
+                                      System.out.println("PASS Start game clicked in actual launcher");
+                                  }
+                              } else if(requested.get() && w instanceof JDialog && "Living World".equals(((JDialog)w).getTitle())){
+                                  JButton yes=find(w,"OK");
+                                  if(yes!=null && confirmed.compareAndSet(false,true)){
+                                      yes.doClick();
+                                      System.out.println("PASS Confirmed startup on disposable local world");
+                                  }
+                              }
+                          }
+                      });
+                      Thread.sleep(150);
+                  }
+                  if(!confirmed.get())System.exit(3);
+                  Path root=Path.of(System.getenv("LOCALAPPDATA"),"LivingWorldLauncher","data");
+                  for(int i=0;i<420;i++){
+                      Path ready=root.resolve("graphics-mode.txt");
+                      if(Files.isRegularFile(ready)) {
+                          String mode=Files.readString(ready).trim();
+                          if(!Set.of("SD","HD_FIXED","HD_RESIZABLE").contains(mode))System.exit(4);
+                          AtomicBoolean shown=new AtomicBoolean();
+                          SwingUtilities.invokeAndWait(()->{for(Window w:Window.getWindows())
+                              if(w instanceof JFrame && w.isShowing()&&((JFrame)w).getTitle().contains("Launcher 0.2.8"))shown.set(true);
+                          });
+                          if(!shown.get()){
+                              System.out.println("PASS Login display ready, launcher hidden, startup choice " + mode);
+                              Files.writeString(root.resolve("test-handoff.txt"),"ok");
+                              return;
+                          }
+                      }
+                      Thread.sleep(1000);
+                  }
+                  System.exit(5);
+              }
+          }
+          '@ | Set-Content -Encoding utf8 -LiteralPath $scenario
+              & javac --release 11 -encoding UTF-8 -proc:none -cp "$jar;$client" -d $dir.FullName $gt $scenario
+              if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed.' }
+              & $java -cp $cp lw.GraphicsPreferenceTests
+              if ($LASTEXITCODE -ne 0) { throw 'Renderer preference tests failed.' }
+              Write-Host 'PASS Windows Java 11 and V3 graphics settings regression suite'
+              $handoff = Join-Path $data 'test-handoff.txt'
+              $sessionLog = Join-Path $data 'logs\session.log'
+              $supervisor = Start-Process -FilePath $java -WorkingDirectory $app -ArgumentList ('-cp "' + $dir.FullName + ';' + $jar + '" lw.WindowsPlay') -NoNewWindow -PassThru
+              $deadline = $timer.Elapsed.TotalSeconds + 420
+              while (!(Test-Path -LiteralPath $handoff)) {
+                  if ($supervisor.HasExited) { throw "Game handoff test exited before reaching login with code $($supervisor.ExitCode)" }
+                  if ($timer.Elapsed.TotalSeconds -gt $deadline) { throw 'Game window timeout' }
+                  Start-Sleep -Seconds 1
+              }
+              $windows = @(Get-TestLauncher)
+              if ($windows.Count -ne 1) { throw 'Expected one visible game client' }
+              $clientWindow = $windows[0]
+              $null = $clientWindow.Handle
+              $clientWindow.Refresh()
+              if ($clientWindow.MainWindowTitle -notlike 'Living World*') { throw 'Unexpected game window title' }
+              if (!(Select-String -LiteralPath $sessionLog -SimpleMatch 'Game window ready; launcher UI closed.' -Quiet)) {throw 'Missing handoff record'}
+              Write-Host 'PASS Living World game window and launcher handoff'
+              if (!$clientWindow.CloseMainWindow()) { throw 'Client was unable to receive normal close request' }
+              if (!$clientWindow.WaitForExit(45000) -or $clientWindow.ExitCode -ne 0) { throw 'Client did not exit cleanly.' }
+              if (!$supervisor.WaitForExit(200000) -or $supervisor.ExitCode -ne 0) { throw 'Session did not end normally.' }
+              if (!(Select-String -LiteralPath $sessionLog -SimpleMatch 'Native shutdown completed; server exited 0.' -Quiet)) {throw 'Missing native shutdown confirmation.'}
+              if (@(Get-Process -Name java,javaw -ErrorAction SilentlyContinue | Where-Object { $_.Path -in @($java,$javaw) }).Count) { throw 'Process left running.' }
+              Write-Host 'PASS Game close at login, native server save, client and server exited 0, supervisor exited 0'
+              }
           } finally {
               if ($null -ne $setup -and !$setup.HasExited) { $setup.Kill($true) }
               if (Get-Variable -Name javaw -Scope Script -ErrorAction SilentlyContinue) {
@@ -417,58 +745,7 @@ jobs:
               }
               Remove-Item -Recurse -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue
           }
-          """,encoding="utf8")
-      - name: Install public 0.2.7, seed two worlds, upgrade and compare saved files
+          """)
+      - name: Start the game and check handoff, exit and server shutdown
         shell: pwsh
-        run: pwsh -NoProfile -File ./upgrade.ps1 -SetupSha256 726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de -JarSha256 c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81 -Installer "$PWD/assets/Living-World-Setup-0.2.8-x64.exe"
-      - name: Compile sources for Java 11 and exercise automatic updates with the installed runtime
-        shell: python
-        run: |
-          import zipfile, subprocess, os, pathlib
-          P=pathlib.Path
-          for filename,folder in [('Living-World-0.2.8-Sources.zip','code'),('game.zip','game')]:
-              with zipfile.ZipFile('assets/'+filename) as z: z.extractall(folder)
-          app=P(os.environ['LOCALAPPDATA'])/'LivingWorldLauncher'/'app-0.2.8-github-f34f62570211'
-          java=str(app/'runtime/bin/java.exe')
-          jar=str(app/'LivingWorldLauncher.jar')
-          def run(*cmd): subprocess.run(list(cmd),check=True)
-          def compile(src,out,cp):
-              P(out).mkdir()
-              files=[str(f) for f in P(src).rglob("*.java")]
-              run('javac','--release','11','-proc:none','-encoding','UTF-8','-cp',cp,'-d',out,*files)
-          cp='game/server.jar;game/client.jar'
-          compile('code/src','classes',cp)
-          compile('code/tests','checks',jar+';'+cp)
-          for test,arg in [('AutoUpdatesTests','game'),('WorldUpdateTests','game'),('LauncherUpdateTests',str(app)),('ReleaseInstallTests',str(app))]:
-              run(java,'-Xmx512m','-Djava.awt.headless=true','-cp',jar+';checks','lw.'+test,arg,*(['assets'] if test=='ReleaseInstallTests' else []))
-          print('PASS Windows Java 11 release acceptance')
-      - name: Check direct public API and signed first-run download on Windows
-        shell: python
-        run: |
-          from pathlib import Path
-          import subprocess, os
-          from urllib.request import urlopen
-          from urllib.error import HTTPError
-          try:
-            req=urlopen("https://api.github.com/repos/hocusyourpocus/2009Scape-Living-World/releases/tags/lw-0.2.7-game-12.8",timeout=15)
-            print("Public API",req.status,"requests left",req.headers.get("X-RateLimit-Remaining"))
-          except HTTPError as e:
-            print("HTTP",e.code,"requests left",e.headers.get("X-RateLimit-Remaining"))
-          except Exception as e:
-            print(type(e).__name__)
-          Path("Download.java").write_text("""package lw;
-          import java.nio.file.*;
-          public class Download {
-              public static void main(String[] args)throws Exception{
-                  FirstRun spec=FirstRun.read(Path.of(args[0]));
-                  Core core=new Core(Path.of("test-profile"));
-                  spec.install(core,"",s->{if(!s.endsWith("%")||s.endsWith("00%"))System.out.println(s);});
-                  if(core.list("worlds").size()!=1)throw new AssertionError();
-                  System.out.println("PASS real anonymous Java first-run download with 0.2.8 and previous pinned release");
-              }
-          }""")
-          root=Path(os.environ["LOCALAPPDATA"])/"LivingWorldLauncher"
-          app=root/"app-0.2.8-github-f34f62570211"
-          jar=str(app/"LivingWorldLauncher.jar")
-          subprocess.run(["javac","-proc:none","--release","11","-cp",jar,"-d",".","Download.java"],check=True)
-          subprocess.run([str(app/"runtime/bin/java.exe"),"-cp",".;"+jar,"lw.Download",str(root/"app-0.2.7-github-f34f62570211")],check=True)
+        run: pwsh -NoProfile -File ./upgrade.ps1 -SetupSha256 726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de -JarSha256 c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81 -Fresh

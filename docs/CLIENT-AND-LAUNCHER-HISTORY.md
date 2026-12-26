@@ -100,3 +100,11 @@ In 0.2.7 the launcher tracks the confirmed graphics mode separately from the sav
 
 Versions 0.2.4 and 0.2.5 were tested using actual native handlers and controlled fixtures; 0.2.5 also used a Linux desktop game session. The published 0.2.7 EXE passed an anonymous download, clean install, automatic game setup and shortcut relaunch on Windows Server 2025. Desktop GPU checks and live incremental upgrades remain open. The EXE is unsigned. See [testing status](TESTING-AND-KNOWN-ISSUES.md) and [releasing](RELEASING.md).
 
+## Launcher 0.2.8
+
+- Enabled automatic signed updates for the selected managed world on startup and before play. Players can include all managed worlds, check without installing, skip downloads, pause an individual world and review release notes.
+- Added verified, independent copies for multi-release upgrades. The launcher checks space, signature, package contents and installed versions before activating a copy. If a required step fails, the original stays active.
+- Added rollback with automatic pause. Newer progress stays available in Backups. Testing uses a separate world, and imported folders stay out of unattended updates.
+- Added signed Stable launcher updates that take effect on the next desktop shortcut launch. The 0.2.8 installer keeps game V12.8, client V3 and the existing base download.
+
+The installer preserves the previous application. This version adds a separate embedded update verification key and keeps the original first-run package and signature. Compatibility checks protect modified installations, existing worlds and unsupported save formats. The [installation guide](INSTALLATION.md) covers the one-time upgrade, offline play and recovery.
