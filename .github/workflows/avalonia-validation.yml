@@ -1,0 +1,191 @@
+name: Avalonia toolchain validation
+on:
+  push:
+    branches: ['ci/avalonia-validation']
+    paths: ['.github/workflows/avalonia-validation.yml']
+  pull_request:
+    paths: ['.github/workflows/avalonia-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Create pinned Avalonia sample
+        run: |
+          dotnet --info
+          dotnet new install Avalonia.Templates@12.2.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet new avalonia.mvvm -f net10.0 --avalonia-version 12.2.2 -o SmokeApp --no-restore --no-update-check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore and build sample
+        run: |
+          dotnet restore SmokeApp/SmokeApp.csproj
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build SmokeApp/SmokeApp.csproj -c Release --no-restore -p:TreatWarningsAsErrors=true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Create headless smoke tests
+        run: |
+          New-Item -ItemType Directory -Path SmokeTests | Out-Null
+          @'
+          <Project Sdk="Microsoft.NET.Sdk">
+          
+            <PropertyGroup>
+              <TargetFramework>net10.0</TargetFramework>
+              <OutputType>Exe</OutputType>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+              <IsPackable>false</IsPackable>
+            </PropertyGroup>
+          
+            <ItemGroup>
+              <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.2" />
+              <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+              <PackageReference Include="xunit.v3" Version="3.2.2" />
+              <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+            </ItemGroup>
+          
+            <ItemGroup>
+              <Using Include="Xunit" />
+            </ItemGroup>
+          
+            <ItemGroup>
+              <ProjectReference Include="../SmokeApp/SmokeApp.csproj" />
+            </ItemGroup>
+          </Project>
+          '@ | Set-Content SmokeTests/SmokeTests.csproj -Encoding UTF8
+          @'
+          using Avalonia;
+          using Avalonia.Controls;
+          using Avalonia.Headless;
+          using Avalonia.Headless.XUnit;
+          using Avalonia.Input;
+          using Avalonia.Threading;
+          using SmokeApp;
+          using SmokeApp.ViewModels;
+          using SmokeApp.Views;
+          
+          [assembly: AvaloniaTestApplication(typeof(SmokeTests.TestAppBuilder))]
+          namespace SmokeTests;
+          
+          public class TestAppBuilder
+          {
+              public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
+                  .UseSkia().WithInterFont()
+                  .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+          }
+          
+          public class LauncherPlatformSmokeTests
+          {
+              [AvaloniaFact]
+              public void CompiledXamlLoadsAndDataBindingUpdates()
+              {
+                  var vm = new MainViewModel();
+                  var window = new MainWindow { DataContext = vm, Width = 400, Height = 200 };
+                  window.Show();
+                  try
+                  {
+                      var box = Assert.IsType<TextBox>(window.Content);
+                      Assert.Equal(vm.Greeting, box.Text);
+                      vm.Greeting = "Avalonia ready";
+                      Dispatcher.UIThread.RunJobs();
+                      Assert.Equal("Avalonia ready", box.Text);
+                      box.Focus(); box.SelectAll();
+                      window.KeyTextInput("Edited by simulated keyboard");
+                      Dispatcher.UIThread.RunJobs();
+                      Assert.Equal("Edited by simulated keyboard", box.Text);
+                  }
+                  finally { window.Close(); }
+              }
+          
+              [AvaloniaFact]
+              public void SkiaRendersPixelsAndMouseInputWorks()
+              {
+                  var button = new Button { Content = "Test launch", HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch };
+                  int clicks = 0;
+                  button.Click += (_, _) => clicks++;
+                  var window = new Window { Width = 320, Height = 200, Content = button };
+                  window.Show();
+                  try
+                  {
+                      Dispatcher.UIThread.RunJobs();
+                      window.MouseDown(new Point(160, 100), MouseButton.Left);
+                      window.MouseUp(new Point(160, 100), MouseButton.Left);
+                      Assert.Equal(1, clicks);
+                      using var frame = window.CaptureRenderedFrame();
+                      Assert.NotNull(frame);
+                      Assert.True(frame.PixelSize.Width > 0 && frame.PixelSize.Height > 0);
+                      using var buffer = new MemoryStream();
+                      frame.Save(buffer, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+                      Assert.True(buffer.Length > 100);
+                  }
+                  finally { window.Close(); }
+              }
+          }
+          '@ | Set-Content SmokeTests/UnitTest1.cs -Encoding UTF8
+      - name: Test XAML, binding, input, rendering
+        run: |
+          dotnet test SmokeTests/SmokeTests.csproj -c Release --logger 'trx;LogFileName=avalonia-smoke.trx' -p:TreatWarningsAsErrors=true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [xml]$trx = Get-Content SmokeTests/TestResults/avalonia-smoke.trx
+          $counts = $trx.TestRun.ResultSummary.Counters
+          if ([int]$counts.passed -ne 2 -or [int]$counts.failed -ne 0) { throw 'Expected exactly two passing smoke tests' }
+      - name: Publish self-contained Windows x64 sample
+        if: runner.os == 'Windows'
+        run: |
+          dotnet publish SmokeApp/SmokeApp.csproj -c Release -r win-x64 --self-contained true -o publish/win-x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path publish/win-x64/SmokeApp.exe)) { throw 'Windows executable not found' }
+      - name: Verify native Windows launch and graceful shutdown
+        if: runner.os == 'Windows'
+        run: |
+          $exe = (Resolve-Path publish/win-x64/SmokeApp.exe).Path
+          $p = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru
+          try {
+            $deadline = [DateTime]::UtcNow.AddSeconds(45)
+            do {
+              Start-Sleep -Milliseconds 500
+              $p.Refresh()
+              if ($p.HasExited) { throw "Sample exited before showing a window; code $($p.ExitCode)" }
+              if ($p.MainWindowHandle -ne [IntPtr]::Zero -and $p.MainWindowTitle -eq 'SmokeApp') { break }
+            } while ([DateTime]::UtcNow -lt $deadline)
+            if ($p.MainWindowHandle -eq [IntPtr]::Zero -or $p.MainWindowTitle -ne 'SmokeApp') { throw 'No native sample window appeared within 45 seconds' }
+            Write-Host "Native Avalonia window opened: $($p.MainWindowTitle)"
+            if (!$p.CloseMainWindow()) { throw 'Could not request native window close' }
+            if (!$p.WaitForExit(15000)) { throw 'Application failed to shut down within 15 seconds' }
+            if ($p.ExitCode -ne 0) { throw "Sample shutdown returned code $($p.ExitCode)" }
+            Write-Host 'Native Windows launch and graceful shutdown: PASS'
+          } finally {
+            $p.Refresh()
+            if (!$p.HasExited) { $p.Kill(); $p.WaitForExit() }
+            $p.Dispose()
+          }
+      - name: Upload Windows validation executable (not a release)
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: avalonia-validation-win-x64
+          path: publish/win-x64/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: avalonia-tests-${{ runner.os }}
+          path: SmokeTests/TestResults/*.trx
+          if-no-files-found: warn
+          retention-days: 7
