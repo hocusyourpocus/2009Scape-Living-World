@@ -4,7 +4,7 @@
 
 ## Install on a new Windows x64 PC
 
-1. Download [Living-World-Setup-0.2.8-x64.exe](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-game-12.8/Living-World-Setup-0.2.8-x64.exe). This single file includes the launcher and its private Java 11 runtime. You can leave the other [release files](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-game-12.8) on GitHub.
+1. Download [Living-World-Setup-0.2.8-r2-x64.exe](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-r2-game-12.8/Living-World-Setup-0.2.8-r2-x64.exe). This single file includes the launcher and its private Java 11 runtime. You can leave the other [release files](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8) on GitHub.
 2. Verify the installer hash before running the EXE. Windows may show an unknown publisher warning because the installer is unsigned.
 3. Double-click the EXE. Confirm setup and let the launcher open. Leave the internet connected for the first game download. The launcher checks the signature and SHA-256 before creating a world. You can play offline afterward.
 4. Select **Single Player → Start game**. The local server can take several minutes to start. The launcher window closes when the game window opens. Log out and choose **Quit** to save and stop the local server.
@@ -13,13 +13,13 @@
 
 Open PowerShell in the download folder and run the following command.
 
-    Get-FileHash -Algorithm SHA256 -LiteralPath .\Living-World-Setup-0.2.8-x64.exe
+    Get-FileHash -Algorithm SHA256 -LiteralPath .\Living-World-Setup-0.2.8-r2-x64.exe
 
-The expected SHA-256 for this version is `726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de`. If it differs, discard the download and fetch a fresh copy from the release page.
+The expected SHA-256 for this version is `4b23a1f06292521abbaa77bcddbf1617767671c7304f3a3b9f526fc1d001f50a`. If it differs, discard the download and fetch a fresh copy from the release page.
 
 ## Upgrade an existing launcher
 
-Version 0.2.7 needs one manual installation of 0.2.8 to enable the new updater. Log out, quit and wait for the local server to stop. Back up your worlds, run the new EXE and open the updated shortcut. Existing registered worlds keep their game files, saves and settings. If a compatible game is detected on a fresh profile, you can import it or create a new world. To roll back the launcher, use the previous version’s installed Run-Living-World.cmd after closing all sessions. Keep your backups separate from the installation.
+Run revision 2 once if you have 0.2.7 or the first 0.2.8 installer. Both 0.2.8 builds share a version number, so the initial build will not automatically replace itself with this correction. Revision 2 prevents a false error after a successful Windows shortcut switch. Log out, quit and wait for the local server to stop. Back up your worlds, run the new EXE and open the updated shortcut. Existing registered worlds keep their game files, saves and settings. If a compatible game is detected on a fresh profile, you can import it or create a new world. To roll back the launcher, use the previous version’s installed Run-Living-World.cmd after closing all sessions. Keep your backups separate from the installation.
 
 ## Remember HD or SD
 

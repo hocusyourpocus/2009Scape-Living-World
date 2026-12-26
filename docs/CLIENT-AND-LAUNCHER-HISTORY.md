@@ -108,3 +108,5 @@ Versions 0.2.4 and 0.2.5 were tested using actual native handlers and controlled
 - Added signed Stable launcher updates that take effect on the next desktop shortcut launch. The 0.2.8 installer keeps game V12.8, client V3 and the existing base download.
 
 The installer preserves the previous application. This version adds a separate embedded update verification key and keeps the original first-run package and signature. Compatibility checks protect modified installations, existing worlds and unsupported save formats. The [installation guide](INSTALLATION.md) covers the one-time upgrade, offline play and recovery.
+
+Revision 2 corrects the Windows exit status after moving a temporary shortcut into place. Setup keeps the old launcher folder and reuses the registered worlds.

@@ -110,3 +110,7 @@ The current manual, user-consented bug-report workflow is retained. A hosted ano
 Signed fixture releases exercised two-step catch-up, single-world and batch installation, channel separation, rollback and preservation of subsequent progress. Tests also covered changed saves during copying, insufficient space, a live local port, broken signatures, incomplete update chains, corrupt downloads and unsupported save conversion. The base game remains V12.8 with client V3. No live player account or private world data was used.
 
 The launcher checks published releases while online. A failed check leaves the installed game available. Older local copies and backups require disk space. A rollback opens an earlier save. Restore later progress from Backups as a separate world. Keep a separate backup on another drive before testing experimental game releases.
+
+### Revision 2
+
+A [Windows diagnostic](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51968955959) reproduced a false launcher update error after the desktop shortcut had already switched successfully. Revision 2 checks for a remaining temporary file before cleanup. The [revision 2 acceptance run](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51969343501) covers the real Windows shortcut change, runtime probe and return to the installed app, along with the upgrade and signed update tests on Java 11.
