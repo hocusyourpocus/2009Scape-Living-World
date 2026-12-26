@@ -98,5 +98,5 @@ The Windows EXE installs per user with its own Java 11. A clean installation dow
 
 In 0.2.7 the launcher tracks the confirmed graphics mode separately from the saved window dimensions. A preview does not change the choice until the game accepts it. Fixed and resizable HD are remembered. The normal SD recovery path remains available.
 
-Versions 0.2.4 and 0.2.5 were tested using actual native handlers and controlled fixtures; 0.2.5 also used a Linux desktop game session. The latest Windows installer and the actual GitHub release/download/update chain still require clean-machine acceptance, and the Windows package is not code-signed. See [testing status](TESTING-AND-KNOWN-ISSUES.md) and [releasing](RELEASING.md).
+Versions 0.2.4 and 0.2.5 were tested using actual native handlers and controlled fixtures; 0.2.5 also used a Linux desktop game session. The published 0.2.7 EXE passed an anonymous download, clean install, automatic game setup and shortcut relaunch on Windows Server 2025. Desktop GPU checks and live incremental upgrades remain open. The EXE is unsigned. See [testing status](TESTING-AND-KNOWN-ISSUES.md) and [releasing](RELEASING.md).
 

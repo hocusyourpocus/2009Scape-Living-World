@@ -80,12 +80,18 @@ The separate high Bounty Hunter review compared 36,465 native placements across 
 
 ## 5. Launcher 0.2.7 and remaining acceptance tests
 
-The launcher now remembers the last confirmed HD or SD mode. Retest the renderer on a Windows PC and verify both **No** and timed cancellation. Some V12.8 bots retry unavailable woodcutting actions, and occasional long server ticks were observed.
+All six public downloads passed SHA-256 verification without a GitHub account. On a clean Windows Server 2025 runner, the EXE installed Java 11, created the desktop shortcut and downloaded one fresh world with client V3, server V12.8, the cache and six plugins. The launcher closed with exit code 0, reopened the same world from the shortcut and exited cleanly again. [View the installation and download checks](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51926315900).
+
+The [Windows session test](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51926541027) passed 33 graphics preference checks and started the game through **Start game**. The first launch took about 3 minutes 51 seconds to reach the SD login screen on that runner. The Living World game window replaced the launcher window. Closing the game at login triggered native server shutdown. The game, server and launcher supervisor all exited with code 0. No character was logged in during this test.
+
+The V3 login screen was exercised with software OpenGL on Linux and a test-only compatibility adapter. Selecting **Yes** saved HD for the next process. Choosing **No** or waiting out the preview preserved the previous setting. A switch to SD also survived restart. A Windows PC with an HD-capable GPU is still needed for hardware graphics testing.
+
+The first automated Windows shutdown check could not verify the exit code. The rerun kept a handle to each process through exit and confirmed lock release. Some V12.8 bots retry unavailable woodcutting actions, and occasional long server ticks were observed.
 
 The remaining acceptance checklist follows.
 
-- Windows x64 clean-install experience for the **exact final** installer, with private Java and a compatible fresh game source; no interaction with existing worlds except explicit import.
-- Test the published download on a clean PC, including a temporary interruption and retry. Test signed incremental upgrades and rollback separately.
+- Test an upgrade on an existing Windows profile with backed-up saves. Confirm the current world and settings remain intact.
+- Test a real network interruption and retry on a Windows desktop. Test signed incremental upgrades and rollback separately.
 - Startup, login/logout/Quit, close window, duplicate launcher, failure and crash recovery; confirm saved character/world data and no orphaned managed Java processes.
 - Graphics on native Windows in supported fixed, resizable and fullscreen modes, HD/SD, DPI and multi-monitor changes, mouse/menu alignment, minimap and world-map behavior. Dense-world frame pacing and server tick latency should be measured separately.
 - All current local-world controls, backup/restore, deletion confirmation, external unlink and restart recovery on Windows.
