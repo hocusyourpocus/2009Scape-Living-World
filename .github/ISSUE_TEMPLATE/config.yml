@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a bug
+    url: https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=01-bug.yml
+    about: Report gameplay, client, launcher and installation problems in the public Testing tracker.
+  - name: Suggest a feature
+    url: https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=02-feature.yml
+    about: Suggest improvements in the public Testing tracker.
+  - name: Installation help
+    url: https://github.com/hocusyourpocus/2009Scape-Living-World/blob/main/docs/INSTALLATION.md
+    about: Read the setup instructions and troubleshooting guidance.

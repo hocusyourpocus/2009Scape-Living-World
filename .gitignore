@@ -1,0 +1,36 @@
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+credentials.json
+secrets.json
+# Local game and launcher working state
+/game/
+/worlds/
+/deleted-worlds/
+/backups/
+/downloads/
+/bug-reports/
+/logs/
+/data/
+/runtime/
+launcher.json
+launcher.lock
+*.log
+# Generated output
+/build/
+/dist/
+/out/
+/target/
+*.class
+*.tmp
+# Local IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
