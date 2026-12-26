@@ -21,17 +21,19 @@ Keep these names and repository addresses compatible with installed launchers. S
 - [ ] Prepare the release notes and source companion. The Windows installer is not presently code-signed, so disclose that clearly.
 - [ ] Prepare a draft release with the matching assets. Publish only when the package is approved for the intended audience.
 
-## Launcher 0.2.8 and game V12.8
+## Launcher 0.2.8 revision 2 and game V12.8
 
-Keep [the published release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-game-12.8) and its nine matching files together. The Windows installer looks up the exact stable tag `lw-0.2.8-game-12.8` through the public API. A draft or prerelease cannot serve new profiles.
+Keep [the published release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8) and its nine matching files together. The Windows installer looks up the exact stable tag `lw-0.2.8-r2-game-12.8` through the public API. A draft or prerelease cannot serve new profiles.
 
-- `Living-World-Setup-0.2.8-x64.exe` is the single download for players.
+- `Living-World-Setup-0.2.8-r2-x64.exe` is the single download for players.
 - `base.json`, `base.sig` and `game.zip` are the signed base package.
-- `Living-World-0.2.8-Sources.zip` includes the launcher, native wrapper, tests and matching Java sources.
+- `Living-World-0.2.8-r2-Sources.zip` includes the launcher, native wrapper, tests and matching Java sources.
 - `launcher.json`, `launcher.sig` and `LivingWorldLauncher.jar` are the signed launcher update.
 - `SHA256SUMS.txt` identifies the exact files.
 
 Follow BUILD.md and windows/BASE-RELEASE.md in the source archive for future releases. Use a new tag and paired EXE for a new base build. Keep large archives on GitHub Releases and exclude personal worlds, account data and private keys.
+
+Revision 2 uses a separate application folder. Keep the 0.2.7 and both 0.2.8 tagged downloads intact for previously distributed installers. The updater compares three numeric version fields. Future automatic launcher releases must increment this version.
 
 ## Game updates
 

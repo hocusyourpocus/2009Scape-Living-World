@@ -4,6 +4,10 @@
 
 Living World began as a set of additions to a locally installed 2009Scape single-player game. It has grown into a local-world project with bot activity, economy and progression systems, bug fixes, client improvements and a separate Windows launcher. This is a retrospective of the development builds and testing records, not a list of published GitHub Releases or a claim that every requested feature is complete.
 
+## [Launcher 0.2.8 revision 2](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8)
+
+The Windows shortcut could switch successfully and still report an error during temporary file cleanup. Revision 2 fixes that status and installs in its own folder. Existing players on the first 0.2.8 build can run the revision 2 EXE once. The V12.8 game files and client V3 are unchanged.
+
 ## [Launcher 0.2.8 and game V12.8](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-game-12.8)
 
 - Enabled automatic signed updates for the selected managed world on startup and before play. Players can include all managed worlds, check without installing, skip downloads, pause an individual world and review release notes.

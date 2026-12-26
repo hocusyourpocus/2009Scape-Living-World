@@ -6,13 +6,13 @@ Living World is a single-player project built from the 2009Scape community proje
 
 ## Windows x64 download
 
-[**Download Living World 0.2.8**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-game-12.8/Living-World-Setup-0.2.8-x64.exe) · [Release notes, checksums and source](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-game-12.8)
+[**Download Living World 0.2.8 revision 2**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-r2-game-12.8/Living-World-Setup-0.2.8-r2-x64.exe) · [Release notes, checksums and source](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8)
 
 Run the EXE and confirm setup. Java 11 is included. On a clean PC the launcher downloads the signed V12.8 game with client V3. Once your world is ready, select **Single Player → Start game**. No GitHub account is needed to install or play.
 
 Windows may display an unknown publisher warning because the installer is unsigned. See the [installation guide](docs/INSTALLATION.md) to verify SHA-256 before running it. Back up existing worlds before upgrading.
 
-**Upgrading from 0.2.7** requires this installer once. Afterward, the launcher checks for signed updates automatically. In **Updates**, choose which worlds to include, pause updates or roll back. [Learn how updates protect your saves](docs/INSTALLATION.md#updates-and-saves).
+**Upgrading from 0.2.7 or the first 0.2.8 build** requires this installer once. Revision 2 corrects a false error after a successful Windows shortcut update. Afterward, the launcher checks for signed updates automatically. In **Updates**, choose which worlds to include, pause updates or roll back. [Learn how updates protect your saves](docs/INSTALLATION.md#updates-and-saves).
 
 ## Features
 
