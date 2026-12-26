@@ -98,60 +98,8 @@ jobs:
           # Upgrade from public 0.2.7 with -Installer PATH, or download a new 0.2.8 with -Fresh.
           [CmdletBinding(DefaultParameterSetName='Upgrade')]
           param(
-              [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}
-          """,encoding="utf8")
-      - name: Install public 0.2.7, seed two worlds, upgrade and compare saved files
-        shell: pwsh
-        run: pwsh -NoProfile -File ./upgrade.ps1 -SetupSha256 726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de -JarSha256 c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81 -Installer "$PWD/assets/Living-World-Setup-0.2.8-x64.exe"
-      - name: Compile sources for Java 11 and exercise automatic updates with the installed runtime
-        shell: python
-        run: |
-          import zipfile, subprocess, os, pathlib
-          P=pathlib.Path
-          for filename,folder in [('Living-World-0.2.8-Sources.zip','code'),('game.zip','game')]:
-              with zipfile.ZipFile('assets/'+filename) as z: z.extractall(folder)
-          app=P(os.environ['LOCALAPPDATA'])/'LivingWorldLauncher'/'app-0.2.8-github-f34f62570211'
-          java=str(app/'runtime/bin/java.exe')
-          jar=str(app/'LivingWorldLauncher.jar')
-          def run(*cmd): subprocess.run(list(cmd),check=True)
-          def compile(src,out,cp):
-              P(out).mkdir()
-              files=[str(f) for f in P(src).rglob("*.java")]
-              run('javac','--release','11','-proc:none','-encoding','UTF-8','-cp',cp,'-d',out,*files)
-          cp='game/server.jar;game/client.jar'
-          compile('code/src','classes',cp)
-          compile('code/tests','checks',jar+';'+cp)
-          for test,arg in [('AutoUpdatesTests','game'),('WorldUpdateTests','game'),('LauncherUpdateTests',str(app)),('ReleaseInstallTests',str(app))]:
-              run(java,'-Xmx512m','-Djava.awt.headless=true','-cp',jar+';checks','lw.'+test,arg,*(['assets'] if test=='ReleaseInstallTests' else []))
-          print('PASS Windows Java 11 release acceptance')
-)][string]$SetupSha256,
-              [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}
-          """,encoding="utf8")
-      - name: Install public 0.2.7, seed two worlds, upgrade and compare saved files
-        shell: pwsh
-        run: pwsh -NoProfile -File ./upgrade.ps1 -SetupSha256 726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de -JarSha256 c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81 -Installer "$PWD/assets/Living-World-Setup-0.2.8-x64.exe"
-      - name: Compile sources for Java 11 and exercise automatic updates with the installed runtime
-        shell: python
-        run: |
-          import zipfile, subprocess, os, pathlib
-          P=pathlib.Path
-          for filename,folder in [('Living-World-0.2.8-Sources.zip','code'),('game.zip','game')]:
-              with zipfile.ZipFile('assets/'+filename) as z: z.extractall(folder)
-          app=P(os.environ['LOCALAPPDATA'])/'LivingWorldLauncher'/'app-0.2.8-github-f34f62570211'
-          java=str(app/'runtime/bin/java.exe')
-          jar=str(app/'LivingWorldLauncher.jar')
-          def run(*cmd): subprocess.run(list(cmd),check=True)
-          def compile(src,out,cp):
-              P(out).mkdir()
-              files=[str(f) for f in P(src).rglob("*.java")]
-              run('javac','--release','11','-proc:none','-encoding','UTF-8','-cp',cp,'-d',out,*files)
-          cp='game/server.jar;game/client.jar'
-          compile('code/src','classes',cp)
-          compile('code/tests','checks',jar+';'+cp)
-          for test,arg in [('AutoUpdatesTests','game'),('WorldUpdateTests','game'),('LauncherUpdateTests',str(app)),('ReleaseInstallTests',str(app))]:
-              run(java,'-Xmx512m','-Djava.awt.headless=true','-cp',jar+';checks','lw.'+test,arg,*(['assets'] if test=='ReleaseInstallTests' else []))
-          print('PASS Windows Java 11 release acceptance')
-)][string]$JarSha256,
+              [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$SetupSha256,
+              [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$JarSha256,
               [Parameter(Mandatory,ParameterSetName='Upgrade')][ValidateNotNullOrEmpty()][string]$Installer,
               [Parameter(Mandatory,ParameterSetName='Fresh')][switch]$Fresh
           )
