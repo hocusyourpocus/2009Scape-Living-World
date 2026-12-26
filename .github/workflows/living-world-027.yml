@@ -1,0 +1,21 @@
+name: Living World 0.2.7 release check
+on:
+  push:
+    branches: ['release/lw-0.2.7-game-12.8']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the signed package manifest and source transfer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/99a34f6532b80149f70684237b0837f5a1ef2277" > base.json
+          echo '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4  base.json' | sha256sum -c -
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/e53ad107e97d7bafc91617067c05f31a7618b9fe" > first.part
+          test "$(git hash-object first.part)" = e53ad107e97d7bafc91617067c05f31a7618b9fe
+          echo "Verified release staging. No assets published."
