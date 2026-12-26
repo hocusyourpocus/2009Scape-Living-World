@@ -4,12 +4,18 @@
 
 Living World began as a set of additions to a locally installed 2009Scape single-player game. It has grown into a local-world project with bot activity, economy and progression systems, bug fixes, client improvements and a separate Windows launcher. This is a retrospective of the development builds and testing records, not a list of published GitHub Releases or a claim that every requested feature is complete.
 
+## [Launcher 0.2.7 and game V12.8](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.7-game-12.8)
+
+- Combined the Windows x64 setup work from 0.2.6 with the V3 graphics preference fix. A single EXE includes Java 11 and downloads a verified game on a clean profile.
+- HD and SD choices survive restarts. Declining a change or letting the preview time out keeps the prior setting. Fixed and resizable HD remain distinct.
+- Restricted managed single-player connections to the local machine and preserved existing worlds during setup.
+
 ## Read the history
 
 | Document | Contents |
 | --- | --- |
 | [Gameplay and server history](docs/GAMEPLAY-HISTORY.md) | Castle Wars, Living World, Wild Frontier, economy, quests, housing, skills, native activity work and experiments |
-| [Client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) | Source audit, client stability V1–V3, launcher 0.1–0.2.5, installation and branding fixes |
+| [Client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) | Source audit, client stability V1–V3, launcher 0.1–0.2.7, installation and branding fixes |
 | [Bug fixes, testing and outstanding issues](docs/TESTING-AND-KNOWN-ISSUES.md) | Reported defects, issue-by-issue status, headless and live validation, remaining release gates |
 | [Historical patch archive](patches/README.md) | Existing downloadable development archives and compatibility notes |
 
@@ -38,16 +44,16 @@ Evidence comes from historical patch readmes, release validation reports, isolat
 | V11.1–V11.6 | 1,800 population target, persistent profiles, native gathering, local planning, context-sensitive chat and scheduler scaling | Packaged; in archive |
 | V12–V12.1 | Broader native skill curriculum and identity collision/diagnostic repairs | Packaged |
 | V12.2–V12.5 | Native Farming progression, patch coverage, crop services and level-99 announcements | Packaged; accelerated native progression checks |
-| V12.6–V12.8 | Additional native skill progression, constrained supply and combat, Construction and several more native minigame interactions | Packaged; V12.8 is the latest reviewed non-experimental gameplay patch, not a standalone game or published Release |
+| V12.6–V12.8 | Additional native skill progression, constrained supply and combat, Construction and several more native minigame interactions | V12.8 is the game build paired with launcher 0.2.7 |
 | V13–V18 development work | Bounded bot cognition, unified population, native trade, rotating activity spotlight, skill/progression and economy experiments | Experimental; checkpoints are not production releases |
 | Client audit and cumulative V1–V3 | Networking, configuration, plugin reliability, frame pacing, display and actual cache diagnosis | Packaged; 253 named checks in V3; live visual coverage incomplete |
 | Launcher 0.1–0.2.5 | Local worlds and private-server profiles, branding, shutdown/save, embedded Java, clean installation, welcome screen, manual bug reporting and recoverable world removal | Packaged for testing; specific Windows results confirmed, latest full acceptance pending |
-| Repository preparation | Public main and Testing repositories, installation/release documentation, issue forms and central project history | Documentation published; no complete public game installer or signed release uploaded yet |
+| Repository preparation | Public main and Testing repositories, installation/release documentation, issue forms and central project history | [First coordinated Windows release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.7-game-12.8) |
 
 Version numbers refer to their own release streams. For example, Castle Wars V7, Wild Frontier V7, Living World server V12.8, client V3 and launcher 0.2.5 are different components.
 
 ## Where to go next
 
-Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) when a compatible verified build becomes available. Historical archives are not interchangeable with a complete installer. Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
+Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for the Windows installer. Historical archives are not interchangeable with a complete installer. Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
 
 Living World retains applicable upstream attribution and licensing notices. No original game/cache archive, player account, save data, private log or release credentials are included in this history.

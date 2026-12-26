@@ -78,7 +78,7 @@ Automatic anonymous submission without GitHub sign-in would require a separate h
 
 - A launcher-only kit contains the app and bundled Java, not the game itself. The installer builder can prepare offline or signed download setup using an authorized, reviewed source.
 - World creation/cloning keeps records and progress separately. Confirmation precedes removal. Managed folders are moved into recoverable local trash; external installs are unlinked rather than deleted. Active-session checks and pending-move recovery protect world records. Trashed worlds still occupy disk and backups stay separate.
-- Signed manifests constrain channel, version, hashes and eligible files. The update flow stages and verifies before activation; unsafe archives, invalid signatures and protected-save changes are rejected. Valid public release assets and signing material still need to be prepared/configured. Self-updating launcher binaries, general server compatibility, live signed public update/rollback and broader settings integration are not certified merely by fixture tests.
+- Signed manifests constrain channel, version, hashes and eligible files. The update flow stages and verifies before activation; unsafe archives, invalid signatures and protected-save changes are rejected. The 0.2.7 EXE pins the public verification key and the exact tag of the initial download. Self-updating launcher binaries, general server compatibility, live signed public update/rollback and broader settings integration are not certified merely by fixture tests.
 
 ## 4. Launcher test evidence and release limits
 
@@ -91,6 +91,12 @@ Automatic anonymous submission without GitHub sign-in would require a separate h
 | 0.2.3 | Clean game export/validation, installer generation, first run and recovery regression suites. |
 | 0.2.4 | 603 named automated checks, including tutorial and returning accounts. Disposable native test reached Lumbridge without the forced rules/PIN prompt, preserved rewards and re-login/save. |
 | 0.2.5 | 786 named automated checks, including 40 world removal/restoration cases and 49 evidence/privacy/link/public-request cases. Separate desktop world checks and graphical disposable V12.8 session exercised welcome/report preview and logout/save. |
+
+## Launcher 0.2.6 and 0.2.7
+
+The Windows EXE installs per user with its own Java 11. A clean installation downloads and verifies the game archive before registering the first world. The local server listens only on the local computer. Existing worlds are preserved.
+
+In 0.2.7 the launcher tracks the confirmed graphics mode separately from the saved window dimensions. A preview does not change the choice until the game accepts it. Fixed and resizable HD are remembered. The normal SD recovery path remains available.
 
 Versions 0.2.4 and 0.2.5 were tested using actual native handlers and controlled fixtures; 0.2.5 also used a Linux desktop game session. The latest Windows installer and the actual GitHub release/download/update chain still require clean-machine acceptance, and the Windows package is not code-signed. See [testing status](TESTING-AND-KNOWN-ISSUES.md) and [releasing](RELEASING.md).
 

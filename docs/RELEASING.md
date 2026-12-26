@@ -1,6 +1,6 @@
 # Release preparation
 
-This guide is for maintainers. The current launcher supports signed base game downloads and signed incremental game updates. Repository cleanup does not itself publish a build.
+This guide is for maintainers. The current launcher supports signed base game downloads and signed incremental game updates.
 
 ## Channels
 
@@ -21,24 +21,16 @@ Keep these names and repository addresses compatible with installed launchers. S
 - [ ] Prepare the release notes and source companion. The Windows installer is not presently code-signed, so disclose that clearly.
 - [ ] Prepare a draft release with the matching assets. Publish only when the package is approved for the intended audience.
 
-## Initial launcher release
+## Launcher 0.2.7 and game V12.8
 
-Use GitHub Releases for installer archives and large source companion archives. Keep the repository's main branch focused on source, documentation and small support files.
+Keep [the published release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.7-game-12.8) and its six matching files together. The Windows installer looks up the exact stable tag `lw-0.2.7-game-12.8` through the public API. A draft or prerelease cannot serve new profiles.
 
-The current prepared launcher files use the following names:
+- `Living-World-Setup-0.2.7-x64.exe` is the single download for players.
+- `base.json`, `base.sig` and `game.zip` are the signed base package.
+- `Living-World-0.2.7-Sources.zip` includes the launcher, native wrapper, tests and matching Java sources.
+- `SHA256SUMS.txt` identifies the exact files.
 
-- `Living-World-Launcher-V0.2.5-Windows-x64.zip`
-- `Living-World-0.2.5-Sources.zip`
-
-These names are recorded for release preparation. They are not published download links or a promise that this version is the final public build.
-
-## Full game download
-
-Use the matching output of `Create-Game-Installer.cmd` in GitHub download mode, with the main project selected as the Stable destination. Its publishing guide identifies the paired downloader ZIP and three base release files.
-
-Attach `base.json`, `base.sig` and `game.zip` to the same published, eligible release. Distribute its matching `Living-World-Download-Setup.zip` along with its source companion. A builder run generates its own verification key. Replacing a base package using another build requires distributing the matching new installer.
-
-You may also prepare the `Living-World-Full-Setup.zip` offline variant separately. Review all contents before sharing. The base-game builder does not publish or create a GitHub release.
+Follow BUILD.md and windows/BASE-RELEASE.md in the source archive for future releases. Use a new tag and paired EXE for a new base build. Keep large archives on GitHub Releases and exclude personal worlds, account data and private keys.
 
 ## Incremental game updates
 
@@ -54,4 +46,4 @@ Historical ZIP patches in `patches/` are retained for reference. Their existence
 
 Include the game and launcher versions, supported baseline, installation and rollback steps, a summary of fixes and features, test results and remaining limitations. Link the [Testing tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues) and identify the issues ready for retest. Keep reports open until the corresponding fixes are verified.
 
-The first public package, signing configuration and clean-machine download remain separate work to complete.
+Check a fresh Windows profile with no registered world for each release. An upgrade that retains an existing world skips the initial download.

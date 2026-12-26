@@ -2,32 +2,30 @@
 
 [Main project](https://github.com/hocusyourpocus/2009Scape-Living-World) · [GitHub Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) · [Technical support and bugs](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing)
 
-## Choose the correct download
+## Install on a new Windows x64 PC
 
-| Package | Contents and use |
-| --- | --- |
-| Launcher kit | Windows x64 launcher, Java 11 and an installer builder. Requires a compatible existing game for gameplay. |
-| Full offline setup | Launcher, runtime and a prepared, authorized local game package. New installations can finish without an internet connection. |
-| GitHub download setup | Launcher and runtime with a matching signed base game configuration. Downloads the game from a published release. |
-| Source companion | Launcher source, tests and Java runtime correspondence materials. Intended for development and licensing obligations, not ordinary game installation. |
+1. Download [Living-World-Setup-0.2.7-x64.exe](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/Living-World-Setup-0.2.7-x64.exe). This single file includes the launcher and its private Java 11 runtime. You can leave the other [release files](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.7-game-12.8) on GitHub.
+2. Verify the installer hash before running the EXE. Windows may show an unknown publisher warning because the installer is unsigned.
+3. Double-click the EXE. Confirm setup and let the launcher open. Leave the internet connected for the first game download. The launcher checks the signature and SHA-256 before creating a world. You can play offline afterward.
+4. Select **Single Player → Start game**. The local server can take several minutes to start. The launcher window closes when the game window opens. Log out and choose **Quit** to save and stop the local server.
 
-These descriptions refer to the 0.2.5 installer workflow. Check the particular release notes for supported game builds, requirements and the exact installation instructions. The complete public download is pending publication.
+### Check the installer
 
-## Update an existing launcher
+Open PowerShell in the download folder and run the following command.
 
-1. Log out of the game, quit and allow the server to save and stop. Close the launcher.
-2. Back up your current game if you are installing a new game build.
-3. Extract the entire launcher ZIP. Run `Install-Living-World.cmd`.
-4. Open the updated desktop shortcut and check its version.
-5. Select your existing world in Single Player. The launcher-only update preserves existing world folders, saves and game JARs.
+    Get-FileHash -Algorithm SHA256 -LiteralPath .\Living-World-Setup-0.2.7-x64.exe
 
-## Set up a new PC
+The expected SHA-256 for this version is `64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c`. If it differs, discard the download and fetch a fresh copy from the release page.
 
-Use the full offline setup or the matching GitHub download setup when published. Extract the complete ZIP, run `Install-Living-World.cmd` and open the launcher. If prompted, install the new world or import a compatible existing installation.
+## Upgrade an existing launcher
 
-A standalone launcher kit has no game files. An owner can use `Create-Game-Installer.cmd` with a verified compatible game installation to prepare a separate full installer. Only share files for which you have distribution permission.
+Log out, quit and wait for the local server to stop. Back up your worlds, run the new EXE and open the updated shortcut. Existing registered worlds keep their game files, saves and settings. If a compatible game is detected on a fresh profile, you can import it or create a new world. To roll back the launcher, use the previous version’s installed Run-Living-World.cmd after closing all sessions. Keep your backups separate from the installation.
 
-The Windows package includes Java 11. Keep its runtime directory intact. If shortcut creation fails, use `Run-Living-World.cmd` inside the installed application folder.
+## Remember HD or SD
+
+Choose **HD** or **SD** in the game. If prompted, choose **Yes** once you can see the new display. **No** and a countdown timeout keep the earlier setting. The next launch uses the confirmed mode for this Windows user across worlds. The separate **Remember window size** option controls dimensions. Exclusive fullscreen reopens in the last confirmed windowed layout.
+
+If HD fails, hold **S** while the game loads to recover in SD. The launcher stores the preference in `%LOCALAPPDATA%\LivingWorldLauncher\data\graphics-mode.txt`. You can select HD again after resolving a graphics problem.
 
 ## Updates and saves
 
@@ -40,6 +38,6 @@ The Windows package includes Java 11. Keep its runtime directory intact. If shor
 
 ## Troubleshooting
 
-Keep the original files and saves if startup fails. Record both the launcher and game versions, the exact error and what you were doing. V0.2.5 includes `Check-Living-World-Session.cmd`; run it after exiting the game and review any logs locally before sharing.
+Keep the original files and saves if startup fails. Record both the launcher and game versions, the exact error and what you were doing. For a failed download, reopen **Single Player → Download from GitHub**. If shortcut creation fails, run `Run-Living-World.cmd` in the installed app folder. Use `Check-Living-World-Session.cmd` after exiting the game and review any logs locally before sharing.
 
 The in-game Report Bug control can prepare a screenshot and a diagnostic summary. The selected files are saved locally, and the player finishes submission in the [public bug form](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=01-bug.yml). A GitHub account is needed for submitting the issue. It is not needed for local single-player gameplay.

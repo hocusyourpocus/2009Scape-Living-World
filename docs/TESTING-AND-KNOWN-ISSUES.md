@@ -78,12 +78,14 @@ The separate high Bounty Hunter review compared 36,465 native placements across 
 | Launcher | Offscreen menu tests, signed-update fixtures, device/runtime detection, process supervision, user-reported Windows gameplay/save, isolated Linux desktop gameplay, privacy and world-trash regressions. |
 | QA records | Versioned readmes/reports, historical 216-case Wild Frontier record, 253 client V3 checks, 603 launcher 0.2.4 checks, 786 launcher 0.2.5 checks. Counts refer to separate suites/releases and should not be added as a unique project total. |
 
-## 5. Gates remaining for a coordinated public release
+## 5. Launcher 0.2.7 and remaining acceptance tests
 
-The following are acceptance work, not promises that a public build already provides everything:
+The launcher now remembers the last confirmed HD or SD mode. Retest the renderer on a Windows PC and verify both **No** and timed cancellation. Some V12.8 bots retry unavailable woodcutting actions, and occasional long server ticks were observed.
+
+The remaining acceptance checklist follows.
 
 - Windows x64 clean-install experience for the **exact final** installer, with private Java and a compatible fresh game source; no interaction with existing worlds except explicit import.
-- Actual signed public GitHub manifest, authorized release assets, successful download, verification, interrupted/bad update rejection, rollback and clean repair. Verify a tester can obtain the correct files through the intended channel.
+- Test the published download on a clean PC, including a temporary interruption and retry. Test signed incremental upgrades and rollback separately.
 - Startup, login/logout/Quit, close window, duplicate launcher, failure and crash recovery; confirm saved character/world data and no orphaned managed Java processes.
 - Graphics on native Windows in supported fixed, resizable and fullscreen modes, HD/SD, DPI and multi-monitor changes, mouse/menu alignment, minimap and world-map behavior. Dense-world frame pacing and server tick latency should be measured separately.
 - All current local-world controls, backup/restore, deletion confirmation, external unlink and restart recovery on Windows.

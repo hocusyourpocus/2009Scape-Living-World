@@ -4,15 +4,20 @@ Living World is a single-player project built from the 2009Scape community proje
 
 [**Downloads & releases**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) · [Installation guide](docs/INSTALLATION.md) · [Development history](CHANGELOG.md) · [Report a bug](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=01-bug.yml) · [Suggest a feature](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=02-feature.yml)
 
-## Current status
+## Windows x64 download
 
-The project is preparing its first coordinated public release. The latest launcher prepared for testing is **0.2.5**. No complete public installer or signed game release has been published through GitHub Releases yet. Older development patches remain in [the patch archive](patches/README.md).
+[**Download Living World 0.2.7**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/Living-World-Setup-0.2.7-x64.exe) · [Release notes, checksums and source](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.7-game-12.8)
+
+Run the EXE and confirm setup. Java 11 is included. On a clean PC the launcher downloads the signed V12.8 game with client V3. Once your world is ready, select **Single Player → Start game**. No GitHub account is needed to install or play.
+
+Windows may display an unknown publisher warning because the installer is unsigned. See the [installation guide](docs/INSTALLATION.md) to verify SHA-256 before running it. Back up existing worlds before upgrading.
 
 ## Features
 
 - Single-player local worlds, with independent saves and world settings.
 - Compatible private-server connection profiles.
 - Living World launcher, client branding and in-game welcome screen.
+- Automatic recall of the last confirmed SD or HD mode across launches.
 - Bundled Java 11 for Windows x64 installations.
 - Managed server startup and safe shutdown, backups and recoverable world removal.
 - Gameplay and quality-of-life changes developed for the local game.
@@ -25,9 +30,7 @@ Read the [project changelog](CHANGELOG.md) for milestones from the original loca
 
 ## Getting started
 
-See the [installation guide](docs/INSTALLATION.md) for the difference between the launcher kit, an offline game installer and a GitHub download installer. A launcher kit alone requires a compatible game folder.
-
-Use the [Releases page](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for verified public builds once available. Select the Stable channel in the launcher for signed game updates from this repository.
+For upgrades, installation help and graphics recovery, use the [installation guide](docs/INSTALLATION.md). Select **Stable** for signed game updates. The [patch archive](patches/README.md) is for older development builds.
 
 ## Project repositories
 
