@@ -4,6 +4,15 @@
 
 Living World began as a set of additions to a locally installed 2009Scape single-player game. It has grown into a local-world project with bot activity, economy and progression systems, bug fixes, client improvements and a separate Windows launcher. This is a retrospective of the development builds and testing records, not a list of published GitHub Releases or a claim that every requested feature is complete.
 
+## [Launcher 0.2.8 and game V12.8](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-game-12.8)
+
+- Enabled automatic signed updates for the selected managed world on startup and before play. Players can include all managed worlds, check without installing, skip downloads, pause an individual world and review release notes.
+- Added verified, independent copies for multi-release upgrades. The launcher checks space, signature, package contents and installed versions before activating a copy. If a required step fails, the original stays active.
+- Added rollback with automatic pause. Newer progress stays available in Backups. Testing uses a separate world, and imported folders stay out of unattended updates.
+- Added signed Stable launcher updates that take effect on the next desktop shortcut launch. The 0.2.8 installer keeps game V12.8, client V3 and the existing base download.
+
+Run the installer once if upgrading from 0.2.7. See [installation and recovery](docs/INSTALLATION.md) and the [signed release procedure](docs/RELEASING.md).
+
 ## [Launcher 0.2.7 and game V12.8](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.7-game-12.8)
 
 - Combined the Windows x64 setup work from 0.2.6 with the V3 graphics preference fix. A single EXE includes Java 11 and downloads a verified game on a clean profile.
@@ -15,7 +24,7 @@ Living World began as a set of additions to a locally installed 2009Scape single
 | Document | Contents |
 | --- | --- |
 | [Gameplay and server history](docs/GAMEPLAY-HISTORY.md) | Castle Wars, Living World, Wild Frontier, economy, quests, housing, skills, native activity work and experiments |
-| [Client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) | Source audit, client stability V1–V3, launcher 0.1–0.2.7, installation and branding fixes |
+| [Client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) | Source audit, client stability V1–V3, launcher 0.1–0.2.8, installation and branding fixes |
 | [Bug fixes, testing and outstanding issues](docs/TESTING-AND-KNOWN-ISSUES.md) | Reported defects, issue-by-issue status, headless and live validation, remaining release gates |
 
 Evidence comes from historical patch readmes, release validation reports, isolated native server/client tests, owner gameplay feedback and the [Testing repository](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue). The history records significant changes rather than every internal edit, individual test or intermediate prototype. Some early version details survive only in cumulative releases.

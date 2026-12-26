@@ -103,3 +103,10 @@ The remaining acceptance checklist follows.
 
 The current manual, user-consented bug-report workflow is retained. A hosted anonymous report relay is not necessary for this documentation update and is not implemented. If reporting a new problem, use [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose) with the installed versions, reproduction, expected and observed result and a reviewed optional screenshot/diagnostic summary.
 
+## 6. Launcher 0.2.8 update validation
+
+[Windows upgrade and automatic update checks](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/51967511256) used two separate 0.2.7 worlds with synthetic inventory, bank, coordinates, experience, quest, economy, bot and server state. The test compared registry entries, paths, HD settings, backups and file hashes across installation and desktop shortcut restart.
+
+Signed fixture releases exercised two-step catch-up, single-world and batch installation, channel separation, rollback and preservation of subsequent progress. Tests also covered changed saves during copying, insufficient space, a live local port, broken signatures, incomplete update chains, corrupt downloads and unsupported save conversion. The base game remains V12.8 with client V3. No live player account or private world data was used.
+
+The launcher checks published releases while online. A failed check leaves the installed game available. Older local copies and backups require disk space. A rollback opens an earlier save. Restore later progress from Backups as a separate world. Keep a separate backup on another drive before testing experimental game releases.
