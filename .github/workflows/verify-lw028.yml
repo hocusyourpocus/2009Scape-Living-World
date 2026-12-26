@@ -1,0 +1,410 @@
+name: Living World 0.2.8
+on:
+  push:
+    branches: ['release/lw-0.2.8-game-12.8']
+permissions: {}
+jobs:
+  upgrade:
+    name: Windows 0.2.7 upgrade and signed automatic update tests
+    runs-on: windows-latest
+    timeout-minutes: 16
+    permissions:
+      contents: read
+    steps:
+      - name: Verify pinned inputs and reconstruct all nine release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import sys
+          sys.argv = ['build', '--out', 'assets']
+          """Reconstruct the nine release files in an empty directory using pinned inputs."""
+          import argparse, hashlib, json, os, re, subprocess, time, zlib
+          from pathlib import Path
+          
+          def verify(data, digest, label):
+              if hashlib.sha256(data).hexdigest() != digest:
+                  raise ValueError('SHA-256 mismatch for ' + label)
+              return data
+          
+          def run(argv):
+              # No token in arguments. The public download does not receive the Actions token.
+              env = os.environ.copy()
+              if argv[0] == 'gh':
+                  if not env.get('GH_TOKEN'): raise RuntimeError('Set GH_TOKEN to read the staged blobs')
+                  env['GH_PROMPT_DISABLED'] = '1'
+                  env.pop('GH_DEBUG', None)
+              else:
+                  for k in ('GH_TOKEN','GITHUB_TOKEN'): env.pop(k, None)
+              for attempt in range(3):
+                  p = subprocess.run(argv, stdout=subprocess.PIPE, env=env, timeout=360)
+                  if p.returncode == 0: return p.stdout
+                  if attempt < 2: time.sleep(3 * (attempt + 1))
+              raise RuntimeError('Download failed with ' + argv[0])
+          
+          def main():
+              p = argparse.ArgumentParser(description=__doc__)
+              p.add_argument('--repo', default=RECIPE['repo'])
+              p.add_argument('--old-assets', type=Path, help='Use local copies of the five original public assets')
+              p.add_argument('--blobs', type=Path, help='Use local part-N files')
+              p.add_argument('--out', type=Path, default=Path.cwd())
+              args = p.parse_args()
+              if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', args.repo):
+                  raise ValueError('Expected owner/repository')
+              args.out.mkdir(exist_ok=True, parents=True)
+              if any(path.resolve() != Path(__file__).resolve() for path in args.out.iterdir()):
+                  raise ValueError('Use an empty output directory')
+              content = {}
+              for name, sha in RECIPE['inputs'].items():
+                  if args.old_assets:
+                      raw = (args.old_assets / name).read_bytes()
+                  else:
+                      raw = run(['curl','--disable','--fail','--silent','--show-error','--max-time','300',
+                                 '--proto','=https','--proto-redir','=https','--location',RECIPE['base'] + name])
+                  content[name] = verify(raw, sha, name)
+                  print('Verified public input', name, flush=True)
+              packed = bytearray()
+              for part in RECIPE['parts']:
+                  if args.blobs:
+                      data = (args.blobs / part['name']).read_bytes()
+                  else:
+                      data = run(['gh','api','--hostname','github.com','-H','Accept: application/vnd.github.raw+json',
+                                  'repos/' + args.repo + '/git/blobs/' + part['sha']])
+                  if len(data) != part['size']: raise ValueError('Wrong blob size for ' + part['name'])
+                  packed.extend(verify(data, part['sha256'], part['name']))
+                  print('Verified', part['name'], flush=True)
+              content['literal'] = verify(zlib.decompress(packed), RECIPE['literalSha256'], 'combined literals')
+              for name, spec in RECIPE['outputs'].items():
+                  spans = [memoryview(content[src])[offset:offset+n] for src,offset,n in spec['spans']]
+                  data = bytes().join(spans)
+                  if len(data) != spec['size']: raise ValueError('Wrong output size for ' + name)
+                  content[name] = verify(data, spec['sha256'], name)
+                  print('Verified', name, spec['sha256'], flush=True)
+              # No output file is written until the full set passes validation.
+              for name, spec in RECIPE['outputs'].items():
+                  path = args.out / name
+                  with path.open('xb') as output:
+                      output.write(content[name])
+                  verify(path.read_bytes(), spec['sha256'], name)
+              print('Verified all', len(RECIPE['outputs']), 'release files on disk')
+          
+          RECIPE = {'repo': 'hocusyourpocus/2009Scape-Living-World', 'base': 'https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.7-game-12.8/', 'inputs': {'Living-World-Setup-0.2.7-x64.exe': '64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c', 'Living-World-0.2.7-Sources.zip': 'f53d15e23e94b2daa29e3f1917077dd1e54694c1e1786eade5066bfe8508bfa7', 'base.json': '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4', 'base.sig': '456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896', 'game.zip': 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777'}, 'outputs': {'base.json': {'sha256': '3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4', 'size': 266, 'spans': [['base.json', 0, 266]]}, 'base.sig': {'sha256': '456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896', 'size': 384, 'spans': [['base.sig', 0, 384]]}, 'game.zip': {'sha256': 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777', 'size': 121395144, 'spans': [['game.zip', 0, 121395144]]}, 'LivingWorldLauncher.jar': {'sha256': 'c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81', 'size': 2626888, 'spans': [['literal', 0, 295], ['Living-World-Setup-0.2.7-x64.exe', 323568, 2386517], ['literal', 295, 240076]]}, 'Living-World-Setup-0.2.8-x64.exe': {'sha256': '726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de', 'size': 46201856, 'spans': [['literal', 240371, 139776], ['LivingWorldLauncher.jar', 0, 2626888], ['literal', 380147, 17372], ['Living-World-Setup-0.2.7-x64.exe', 2736844, 43417615], ['literal', 397519, 205]]}, 'Living-World-0.2.8-Sources.zip': {'sha256': 'a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2', 'size': 121006505, 'spans': [['literal', 397724, 17987], ['Living-World-0.2.7-Sources.zip', 155062, 2465649], ['literal', 415711, 197774], ['Living-World-0.2.7-Sources.zip', 2663537, 117670540], ['literal', 613485, 100], ['Living-World-0.2.7-Sources.zip', 120334177, 625949], ['literal', 613585, 28506]]}, 'launcher.json': {'sha256': '4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be', 'size': 546, 'spans': [['literal', 642091, 546]]}, 'launcher.sig': {'sha256': '68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0', 'size': 384, 'spans': [['literal', 642637, 384]]}, 'SHA256SUMS.txt': {'sha256': '25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe', 'size': 671, 'spans': [['literal', 643021, 671]]}}, 'parts': [{'name': 'part-1', 'size': 524609, 'sha': 'a249615e2f33cdff7d6bdf8bc5f87ee3e4ff48e9', 'sha256': '14368d28a8ddae11f8866c4af49ed212fd707a88fe6930417d821cab1147a08f'}], 'literalSha256': '098f66aed434b4f3ceb209a47a48b01afd063862001a076598b3a92b34e43a2a'}
+          if __name__ == '__main__': main()
+      - name: Prepare Windows acceptance test
+        shell: python
+        run: |
+          from pathlib import Path
+          Path("upgrade.ps1").write_text(r"""# Run only on an empty GitHub-hosted Windows runner using pwsh, without a GitHub token.
+          # Upgrade from public 0.2.7 with -Installer PATH, or download a new 0.2.8 with -Fresh.
+          [CmdletBinding(DefaultParameterSetName='Upgrade')]
+          param(
+              [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$SetupSha256,
+              [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$JarSha256,
+              [Parameter(Mandatory,ParameterSetName='Upgrade')][ValidateNotNullOrEmpty()][string]$Installer,
+              [Parameter(Mandatory,ParameterSetName='Fresh')][switch]$Fresh
+          )
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or !$env:RUNNER_TEMP) {
+              throw 'Requires a fresh GitHub-hosted Windows runner.'
+          }
+          $timer = [Diagnostics.Stopwatch]::StartNew()
+          $base = Join-Path $env:LOCALAPPDATA 'LivingWorldLauncher'
+          
+          $data = Join-Path $base 'data'
+          $state = Join-Path $data 'launcher.json'
+          
+          $desktop = [Environment]::GetFolderPath('Desktop')
+          if (!$desktop) { throw 'Windows user desktop not present.' }
+          $link = Join-Path $desktop 'Living World Launcher.lnk'
+          foreach ($path in @($base, $link, (Join-Path $env:USERPROFILE '2009scape\singleplayer\game'))) {
+              if (Test-Path -LiteralPath $path) { throw 'Requires a clean profile.' }
+          }
+          function Assert-Digest([string]$File, [string]$Hash) {
+              if (!(Test-Path -LiteralPath $File -PathType Leaf) -or
+                  (Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash -ne $Hash) {
+                  throw ('Unexpected release file: ' + [IO.Path]::GetFileName($File))
+              }
+          }
+          function Get-TestLauncher {
+              Get-Process -Name javaw -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $javaw }
+          }
+          function Close-TestLauncher([Diagnostics.Process]$Window) {
+              # Keep a process handle across shutdown so .NET can read the exit status of a process it did not start.
+              $null = $Window.Handle
+              $deadline = $timer.Elapsed.TotalSeconds + 15
+              do {
+                  Start-Sleep -Milliseconds 250
+                  $Window.Refresh()
+                  if ($Window.HasExited) {throw "Launcher exited prematurely with status $($Window.ExitCode)"}
+                  if ($Window.MainWindowTitle -like "Living World*Launcher $version") { break }
+              } while ($timer.Elapsed.TotalSeconds -lt $deadline)
+              if ($Window.MainWindowTitle -notlike "Living World*Launcher $version") {throw "Expected a visible Living World launcher"}
+              Write-Host "PASS Found the Living World $version window"
+              if ($version -eq '0.2.8') { Start-Sleep -Seconds 16 } else { Start-Sleep -Seconds 2 }
+              if (!$Window.CloseMainWindow()) {throw 'Windows did not accept the launcher close request.'}
+              if (!$Window.WaitForExit(15000)) {throw 'Launcher process did not exit within 15 seconds.'}
+              Write-Host "Launcher closed. Observed process exit code [$($Window.ExitCode)]"
+              if ($null -eq $Window.ExitCode -or $Window.ExitCode -ne 0) {throw 'Unexpected launcher exit code.'}
+              if (@(Get-TestLauncher).Count -ne 0) {throw 'Installed Java process left running.'}
+              $lock = [IO.File]::Open((Join-Path $data 'launcher.lock'), 'Open', 'ReadWrite', 'None')
+              $lock.Dispose()
+              Write-Host 'PASS Clean launcher exit and exclusive lock released'
+          }
+          # Only accept the first unowned setup dialog for our process, never an error dialog.
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class LivingWorldTest {
+              [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+              static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string title);
+              [DllImport("user32.dll")]
+              static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+              [DllImport("user32.dll")]
+              static extern IntPtr GetDlgItem(IntPtr h, int id);
+              [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+              static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+              public static bool AcceptSetup(uint processId) {
+                  IntPtr h = IntPtr.Zero;
+                  while ((h = FindWindowEx(IntPtr.Zero,h,"#32770","Living World Setup")) != IntPtr.Zero) {
+                      uint pid;
+                      GetWindowThreadProcessId(h, out pid);
+                      if (pid != processId) continue;
+                      IntPtr ok = GetDlgItem(h,1);
+                      if (ok == IntPtr.Zero || GetDlgItem(h,2) == IntPtr.Zero) return false;
+                      return PostMessage(h,0x0111,(IntPtr)1,ok); // WM_COMMAND, IDOK
+                  }
+                  return false;
+              }
+          }
+          '@
+          $dir = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP ('lw-' + [guid]::NewGuid()))
+          $setup = $null
+          $oldJar = 'aa7801f126b2c52fb8916a09caaf4ba6cc64fbfdf7c60c4759b72385b55681a9'
+          function Install-Launcher([string]$release, [string]$hash, [string]$jarHash, [string]$specHash, [string]$file='') {
+              $script:version = $release
+              $script:app = Join-Path $base "app-$version-github-f34f62570211"
+              $script:javaw = Join-Path $app 'runtime\bin\javaw.exe'
+              if (!$file) {
+                  $name = "Living-World-Setup-$version-x64.exe"
+                  $exe = Join-Path $dir.FullName $name
+                  $url = "https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-$version-game-12.8/$name"
+                  curl.exe --disable --silent --fail --retry 3 --retry-all-errors --retry-delay 4 --location --proto '=https' --proto-redir '=https' --max-time 60 --output $exe $url
+                  if ($LASTEXITCODE -ne 0) { throw 'Anonymous installer download failed.' }
+                  Assert-Digest $exe $hash
+                  Write-Host "PASS Anonymous public installer $version download and pinned SHA-256"
+              } else {
+                  $exe = (Get-Item -LiteralPath $file).FullName
+                  Assert-Digest $exe $hash
+                  Write-Host "PASS Staged installer $version matches pinned SHA-256"
+              }
+              $script:setup = Start-Process -FilePath $exe -WorkingDirectory $dir.FullName -PassThru
+              $until = $timer.Elapsed.TotalSeconds + 18
+              while (![LivingWorldTest]::AcceptSetup($setup.Id)) {
+                  if ($setup.HasExited -or $timer.Elapsed.TotalSeconds -ge $until) {
+                      throw 'The Windows confirmation dialog was unavailable.'
+                  }
+                  Start-Sleep -Milliseconds 150
+              }
+              if (!$setup.WaitForExit(60000) -or $setup.ExitCode -ne 0) { throw 'Native Windows setup failed or stalled.' }
+              Assert-Digest (Join-Path $app 'LivingWorldLauncher.jar') $jarHash
+              Assert-Digest $javaw '5ab4e38aea55ce896a8a816fa9b0911af3f1b22b7b1873e21718bae616b556b0'
+              Assert-Digest (Join-Path $app 'first-run\install.json') $specHash
+              if (!(Test-Path -LiteralPath $link -PathType Leaf)) { throw 'Desktop shortcut missing.' }
+              $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+              if ($shortcut.TargetPath -ne $javaw -or $shortcut.WorkingDirectory -ne $app -or
+                  $shortcut.Arguments -ne ('-jar "' + $app + '\LivingWorldLauncher.jar"')) {
+                  throw 'Incorrect shortcut target or arguments.'
+              }
+              if ($version -eq '0.2.8' -and !$Fresh) {
+                  $priorLink = Join-Path $app 'Previous-Launcher-Shortcut.lnk'
+                  if (!(Test-Path -LiteralPath $priorLink -PathType Leaf)) { throw 'Previous shortcut missing.' }
+                  $prior = (New-Object -ComObject WScript.Shell).CreateShortcut($priorLink)
+                  if ($prior.TargetPath -ne (Join-Path $base 'app-0.2.7-github-f34f62570211\runtime\bin\javaw.exe')) { throw 'Previous shortcut changed.' }
+                  Write-Host 'PASS The previous launcher shortcut is preserved'
+              }
+              Write-Host 'PASS Native setup, bundled Java 11, pinned launcher and desktop shortcut'
+          }
+          function Test-FirstWorld {
+              $deadline = $timer.Elapsed.TotalSeconds + 210
+              while ($true) {
+                  if ((Test-Path -LiteralPath $state -PathType Leaf) -and @((Get-Content -Raw -LiteralPath $state | ConvertFrom-Json).worlds).Count -gt 0) { break }
+                  if ($timer.Elapsed.TotalSeconds -ge $deadline) { throw 'The launcher did not install a world before timeout.' }
+                  Start-Sleep -Milliseconds 750
+              }
+              $launcher = @(Get-TestLauncher)
+              if ($launcher.Count -ne 1) { throw 'Expected one launcher using the installed Java runtime.' }
+              $worlds = @((Get-Content -Raw -LiteralPath $state | ConvertFrom-Json).worlds)
+              if ($worlds.Count -ne 1) { throw 'Expected one new world.' }
+              $world = [IO.Path]::GetFullPath($worlds[0].path)
+              if ([IO.Path]::GetDirectoryName($world) -ne (Join-Path $data 'worlds')) { throw 'Unexpected world path.' }
+              Assert-Digest (Join-Path $world 'client.jar') '5ab31e770e65e22776ba5329398737a69e754d0fab5a220c30f1d9533d1930e7'
+              Assert-Digest (Join-Path $world 'server.jar') 'b2cc3581ace37724b2b7afdc6ea13d213e57ca71cc4018312cad492f1d473e19'
+              Assert-Digest (Join-Path $world 'data\cache\main_file_cache.dat2') 'b5431211b019b9403b4cfca933f4c9635c1d5278d3730995dced0d8672b1cc91'
+              foreach ($plugin in 'BasicInputQOL','EscClose','LoginTimer','MiniMenuQOL','RememberMyLogin','XPDropPlugin') {
+                  if (!(Test-Path -LiteralPath (Join-Path $world "plugins\$plugin\plugin.class") -PathType Leaf)) {
+                      throw 'A bundled plugin is missing.'
+                  }
+              }
+              if (@(Get-ChildItem -Force -LiteralPath (Join-Path $world 'data\players')).Count -ne 0) {
+                  throw 'The new world has unexpected player data.'
+              }
+              Write-Host 'PASS Automatic public first install, exact client, server, cache, six plugins and empty saves'
+              Close-TestLauncher $launcher[0]
+          }
+          function Wait-ForLauncher {
+              $deadline = $timer.Elapsed.TotalSeconds + 20
+              do {
+                  Start-Sleep -Milliseconds 400
+                  $windows = @(Get-TestLauncher)
+                  if ($windows.Count -gt 0) { break }
+              } while ($timer.Elapsed.TotalSeconds -lt $deadline)
+              if ($windows.Count -ne 1) { throw 'The launcher did not open as expected.' }
+              Close-TestLauncher $windows[0]
+          }
+          function New-TestSaves {
+              $seedFile = Join-Path $dir.FullName 'Seed.java'
+              @'
+          package lw;
+          import java.nio.file.*;
+          import java.util.*;
+          import static java.nio.file.StandardOpenOption.CREATE_NEW;
+          public class Seed {
+              public static void main(String[] args) throws Exception {
+                  Core core = new Core(Path.of(args[0]));
+                  if (core.list("worlds").size()!=1 || !core.list("backups").isEmpty())
+                      throw new AssertionError("Expected a single fresh world before seeding.");
+                  Map<String,Object> original=Json.obj(core.list("worlds").get(0));
+                  Map<String,Object> second=core.cloneWorld(original,"Second test world");
+                  int n=0;
+                  for (Map<String,Object> world:List.of(original,second)) {
+                      ++n;
+                      Path root=Core.path(world);
+                      Path players=Files.createDirectories(root.resolve("data/players"));
+                      Map<String,Object> save=Json.map("name","tester"+n,
+                          "inventory",List.of(Json.map("id",995,"amount",n*137)),
+                          "bank",List.of(Json.map("id",1511,"amount",n*23)),
+                          "location",List.of(3200+n,3200+n,0),"xp",n*1340,"quests",List.of(n));
+                      Files.writeString(players.resolve("tester"+n+".json"),Json.write(save),CREATE_NEW);
+                      for (String sub:List.of("serverstore","eco","botdata")) {
+                          Path folder=Files.createDirectories(root.resolve("data/"+sub));
+                          Files.writeString(folder.resolve("probe.json"),Json.write(Json.map(sub,42+n)),CREATE_NEW);
+                      }
+                      core.clientSettings(world,Json.map("fps",60+n,"rememberWindowSize",true));
+                      core.worldSettings(world,Map.of("default_xp_rate",n+".0"));
+                  }
+                  Files.writeString(core.home.resolve("graphics-mode.txt"),"HD_FIXED\n",CREATE_NEW);
+                  core.backup(original);
+                  System.out.println("PASS Two managed worlds with distinct synthetic saves, settings, HD and a backup");
+              }
+          }
+          '@ | Set-Content -LiteralPath $seedFile -Encoding utf8NoBOM
+              $jar = Join-Path $app 'LivingWorldLauncher.jar'
+              $java = Join-Path $app 'runtime\bin\java.exe'
+              javac.exe --release 11 -proc:none -encoding UTF-8 -cp $jar -d $dir.FullName $seedFile
+              if ($LASTEXITCODE -ne 0) {throw 'Test helper compilation failed.'}
+              & $java -cp "$($dir.FullName);$jar" lw.Seed $data
+              if ($LASTEXITCODE -ne 0) {throw 'Creating synthetic progress failed.'}
+          }
+          function Get-ProtectedSnapshot {
+              $registry = Get-Content -LiteralPath $state -Raw | ConvertFrom-Json
+              $expected = if ($Fresh) {1} else {2}
+              $copies = $expected - 1
+              if (@($registry.worlds).Count -ne $expected -or @($registry.backups).Count -ne $copies) {
+                  throw 'Unexpected world or backup count.'
+              }
+              $result = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+              $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+              foreach ($kind in 'worlds','backups') {
+                  $root = Join-Path $data $kind
+                  $trees = if ($kind -eq 'worlds') { $expected } else { $copies }
+                  if ($trees -eq 0 -and !(Test-Path -LiteralPath $root)) {continue}
+                  if (@(Get-ChildItem -Force -LiteralPath $root -Directory).Count -ne $trees) {
+                      throw 'Unexpected world or backup folder count.'
+                  }
+                  foreach ($entry in $registry.$kind) {
+                      $path = [IO.Path]::GetFullPath($entry.path)
+                      if ([IO.Path]::GetDirectoryName($path) -ne $root -or !$seen.Add($path)) {
+                          throw 'Unexpected managed storage location.'
+                      }
+                      $result.Add("registry/$kind/" + $entry.id, ($entry | Select-Object id,name,path,sequence,prior | ConvertTo-Json -Depth 50 -Compress))
+                      if (!$Fresh -and @(Get-ChildItem -Force -LiteralPath (Join-Path $path 'data\players') -Filter '*.json').Count -ne 1) {
+                          throw 'Expected a populated player folder in each world and backup.'
+                      }
+                  }
+              }
+              $roots = if ($Fresh) { @('worlds') } else { @('worlds','backups','config-backups') }
+              foreach ($folder in $roots) {
+                  foreach ($item in (Get-ChildItem -Force -Recurse -LiteralPath (Join-Path $data $folder))) {
+                      $relative = [IO.Path]::GetRelativePath($data,$item.FullName)
+                      if ($item.PSIsContainer) { $result.Add($relative,'directory') }
+                      else { $result.Add($relative,(Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash) }
+                  }
+              }
+              if (!$Fresh) {
+                  $result.Add('graphics-mode.txt',(Get-FileHash -LiteralPath (Join-Path $data 'graphics-mode.txt') -Algorithm SHA256).Hash)
+                  Assert-Digest (Join-Path $base 'app-0.2.7-github-f34f62570211\LivingWorldLauncher.jar') $oldJar
+              }
+              return ,$result
+          }
+          function Assert-Preservation {
+              $after = Get-ProtectedSnapshot
+              if ($before.Count -ne $after.Count) {throw 'Protected files or folders were added or lost.'}
+              foreach ($key in $before.Keys) {
+                  if (!$after.ContainsKey($key) -or $before[$key] -cne $after[$key]) {
+                      throw 'A protected world, save, setting, backup or registry entry changed.'
+                  }
+              }
+              Write-Host "PASS Compared $($after.Count) protected entries including registry paths, IDs and every file SHA-256"
+          }
+          try {
+              if (!$Fresh) {
+                  Install-Launcher '0.2.7' '64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c' $oldJar 'dab5c83feb3fbfe85645d9f84578e7cc6270e2b64146fe41cb0a0a5d41a7b8c5'
+                  Test-FirstWorld
+                  New-TestSaves
+                  $before = Get-ProtectedSnapshot
+              }
+              Install-Launcher '0.2.8' $SetupSha256 $JarSha256 'd7d233b64beefeb4faebb5e0f673add7b38c5f222387b73543ddbedf2fb3d275' $Installer
+              if ($Fresh) {
+                  Test-FirstWorld
+                  $before = Get-ProtectedSnapshot
+              } else {
+                  Wait-ForLauncher
+                  Assert-Preservation
+              }
+              Start-Process -FilePath $link
+              Wait-ForLauncher
+              Assert-Preservation
+              Write-Host 'PASS Desktop shortcut reopened 0.2.8 with the same protected data'
+          } finally {
+              if ($null -ne $setup -and !$setup.HasExited) { $setup.Kill($true) }
+              if (Get-Variable -Name javaw -Scope Script -ErrorAction SilentlyContinue) {
+                  Get-TestLauncher | Stop-Process -Force -ErrorAction SilentlyContinue
+              }
+              Remove-Item -Recurse -LiteralPath $dir.FullName -Force -ErrorAction SilentlyContinue
+          }
+          """,encoding="utf8")
+      - name: Install public 0.2.7, seed two worlds, upgrade and compare saved files
+        shell: pwsh
+        run: pwsh -NoProfile -File ./upgrade.ps1 -SetupSha256 726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de -JarSha256 c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81 -Installer "$PWD/assets/Living-World-Setup-0.2.8-x64.exe"
+      - name: Compile sources for Java 11 and exercise automatic updates with the installed runtime
+        shell: python
+        run: |
+          import zipfile, subprocess, os, pathlib
+          P=pathlib.Path
+          for filename,folder in [('Living-World-0.2.8-Sources.zip','code'),('game.zip','game')]:
+              with zipfile.ZipFile('assets/'+filename) as z: z.extractall(folder)
+          app=P(os.environ['LOCALAPPDATA'])/'LivingWorldLauncher'/'app-0.2.8-github-f34f62570211'
+          java=str(app/'runtime/bin/java.exe')
+          jar=str(app/'LivingWorldLauncher.jar')
+          def run(*cmd): subprocess.run(list(cmd),check=True)
+          def compile(src,out,cp):
+              P(out).mkdir()
+              files=[str(f) for f in P(src).rglob("*.java")]
+              run('javac','--release','11','-proc:none','-encoding','UTF-8','-cp',cp,'-d',out,*files)
+          cp='game/server.jar;game/client.jar'
+          compile('code/src','classes',cp)
+          compile('code/tests','checks',jar+';'+cp)
+          for test,arg in [('AutoUpdatesTests','game'),('WorldUpdateTests','game'),('LauncherUpdateTests',str(app)),('ReleaseInstallTests',str(app))]:
+              run(java,'-Xmx512m','-Djava.awt.headless=true','-cp',jar+';checks','lw.'+test,arg,*(['assets'] if test=='ReleaseInstallTests' else []))
+          print('PASS Windows Java 11 release acceptance')
