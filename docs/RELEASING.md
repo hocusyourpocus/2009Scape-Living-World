@@ -40,7 +40,7 @@ Use the correct channel and repository in the manifest, a monotonically increasi
 
 Protocol 1 supports eligible game JAR replacements and explicitly listed plugin files. It does not cover arbitrary migrations, changes to saves or automatic self-updates of the launcher.
 
-Historical ZIP patches in `patches/` are retained for reference. Their existence on a branch does not make them eligible for the launcher's updater.
+Publish signed updates through GitHub Releases. Record the changes in the [changelog](../CHANGELOG.md).
 
 ## Release notes checklist
 

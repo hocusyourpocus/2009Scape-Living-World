@@ -2,7 +2,7 @@
 
 [Back to changelog](../CHANGELOG.md) · [Gameplay history](GAMEPLAY-HISTORY.md) · [Client and launcher history](CLIENT-AND-LAUNCHER-HISTORY.md)
 
-Snapshot reviewed December 26, 2026. The [live Testing repository issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue) is the source of current issue status. This is a public summary of historical QA, not an assertion that every issue is fixed or a new test run. See the linked historical patches for their original validation notes.
+Snapshot reviewed December 26, 2026. The [live Testing repository issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue) is the source of current issue status. This is a public summary of historical QA, not an assertion that every issue is fixed or a new test run.
 
 ## 1. GitHub issue inventory
 
@@ -33,7 +33,7 @@ The following table summarizes the issue and recorded disposition in the tracker
 | [#19](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/19) | GE price in Examine | Closed — guide price per unit for tradeable items, noted items mapped, repeated examine does not duplicate suffix; prices are not guaranteed execution prices. |
 | [#20](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/20) | Quest items on GE for problem quests | Open — feature request, no recorded resolution. |
 
-See the [V10.10 maintenance archive](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/tree/main/patches) for installation, rollback and original QA. The issue-specific results were principally isolated/server-side. Closed is not a promise that a tester has installed the correct build.
+The V10.10 fixes are included in V12.8. Most issue-specific checks ran in isolation on the server. Follow the [installation guide](INSTALLATION.md) and record the game version you actually tested.
 
 ## 2. Significant reports outside the tracker
 

@@ -2,7 +2,7 @@
 
 [Back to changelog](../CHANGELOG.md) · [Bug fixes and testing](TESTING-AND-KNOWN-ISSUES.md)
 
-Reviewed through December 26, 2026. These notes summarize the historical single-player project, not a compatibility promise. Most updates were narrow, fingerprint-checked server overlays with a rollback copy, rather than full replacement distributions. The archive's individual installation instructions take precedence over this retrospective.
+Reviewed through December 26, 2026. These notes summarize the historical single-player project, not a compatibility promise. Most updates were narrow, fingerprint-checked server overlays with a rollback copy, rather than full replacement distributions. For current setup instructions, see the [installation guide](INSTALLATION.md).
 
 ## 1. Early local gameplay and Castle Wars
 
@@ -81,13 +81,13 @@ The V10.10 audit recorded 71 previously implemented quest entries and 78 unavail
 - V3: additional compatibility/unlock handling and superseded the earlier completion versions. The configured maximum was 276 quest points (142 skipped + up to 134 native), not a count of quests actually played.
 - Existing implemented quests were intended to keep their ordinary progression and reward handling. Some prerequisites and features have independent gates; a completion flag does not implement missing dialogue, regions, items or mechanics.
 
-The [V3 patch is listed in the archive](../patches/README.md). Separate development explored missing quest inventory, dialogue compatibility and a local build pipeline. An incomplete dialogue/compatibility checkpoint is not a new playable quest release. This project history contains no copied quest scripts.
+Separate development explored missing quest inventory, dialogue compatibility and a local build pipeline. An incomplete dialogue/compatibility checkpoint is not a new playable quest release. This project history contains no copied quest scripts.
 
 ## 6. Autonomous progression V11–V12.8
 
 ### V11.1–V11.6
 
-The combined patch raised the population target from the common 500 setting to 1,800, with human slots reserved and a bounded scheduler. Individually persisted profiles retain preferences, skill/inventory observations and rewards/goal information. Residents use actual native mining, woodcutting and fishing and can bank and trade real gathered resources. Native melee, tool acquisition, local pathing, interaction history, nearby relationships, context-sensitive replies and invitations were expanded. Specialist crews were retained and tracked; this was not one independent general AI per bot, nor universal skill/quest/minigame support. The [combined patch](../patches/README.md) is already archived.
+The combined patch raised the population target from the common 500 setting to 1,800, with human slots reserved and a bounded scheduler. Individually persisted profiles retain preferences, skill/inventory observations and rewards/goal information. Residents use actual native mining, woodcutting and fishing and can bank and trade real gathered resources. Native melee, tool acquisition, local pathing, interaction history, nearby relationships, context-sensitive replies and invitations were expanded. Specialist crews were retained and tracked; this was not one independent general AI per bot, nor universal skill/quest/minigame support.
 
 ### V12 progression and identity repair
 
@@ -124,6 +124,6 @@ The 30-, 90- and 365-day market experiments were abstract planning models, not a
 
 - [Client and launcher history](CLIENT-AND-LAUNCHER-HISTORY.md)
 - [Bug fixes, verification and current open issues](TESTING-AND-KNOWN-ISSUES.md)
-- [Archived patches](../patches/README.md)
+- [Latest stable release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/latest)
 - [Live issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues)
 
