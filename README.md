@@ -2,7 +2,7 @@
 
 Living World is a single-player project built from the 2009Scape community project, with a dedicated Windows launcher and additional local gameplay features. It is an independent community project.
 
-[**Downloads & releases**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) · [Installation guide](docs/INSTALLATION.md) · [Report a bug](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=01-bug.yml) · [Suggest a feature](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=02-feature.yml)
+[**Downloads & releases**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) · [Installation guide](docs/INSTALLATION.md) · [Development history](CHANGELOG.md) · [Report a bug](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=01-bug.yml) · [Suggest a feature](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new?template=02-feature.yml)
 
 ## Current status
 
@@ -18,6 +18,10 @@ The project is preparing its first coordinated public release. The latest launch
 - Gameplay and quality-of-life changes developed for the local game.
 - Signed game download and incremental-update support.
 - In-game bug reporting with optional screenshot and diagnostic previews. Submission is completed in GitHub.
+
+## Development history
+
+Read the [project changelog](CHANGELOG.md) for milestones from the original local gameplay patches through the server, client and launcher work. The [gameplay and server history](docs/GAMEPLAY-HISTORY.md), [client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) and [bug fixes and known issues](docs/TESTING-AND-KNOWN-ISSUES.md) distinguish tested features, player-confirmed fixes and unfinished experiments.
 
 ## Getting started
 
