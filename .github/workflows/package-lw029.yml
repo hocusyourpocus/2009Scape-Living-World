@@ -1,0 +1,19 @@
+name: Living World 0.2.9
+on:
+  push:
+    branches: ['release/lw-0.2.9-game-12.9']
+permissions: {}
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Check the production base and compiler
+        run: |
+          set -eu
+          curl --fail --silent --show-error --location --retry 3 https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-r2-game-12.8/game.zip -o game.zip
+          echo 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777  game.zip' | sha256sum -c -
+          unzip -p game.zip client.jar | sha256sum
+          unzip -p game.zip server.jar | sha256sum
+          gcc --version
+          python3 -c 'import zlib;print(zlib.ZLIB_RUNTIME_VERSION)'
