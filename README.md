@@ -24,6 +24,32 @@ The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit 
 
 [Browse all 358 command names and aliases](docs/COMMANDS.md) for syntax, permissions, examples and retired commands. Start with a modest population. Large populations can slow down the world.
 
+## Optional world fast-forward
+
+[**Download Living-World-Fast-Forward.cmd**](https://github.com/hocusyourpocus/2009Scape-Living-World/raw/refs/heads/main/tools/Living-World-Fast-Forward.cmd) · [Review the script](tools/Living-World-Fast-Forward.cmd)
+
+This standalone Windows x64 tool advances **one saved V12.9 world**. It runs only when you open it. The installer and automatic updates leave it out.
+
+1. Play the world once, then close the game and launcher. Wait for the server to finish saving. Keep enough disk space for a full world copy plus at least 2 GB.
+2. Double-click the downloaded `.cmd` file. If you have several worlds, select one by number. Check the displayed world name.
+3. Enter a duration using positive whole numbers. A number alone means days. You can combine units.
+
+   | Example | Time added |
+   | --- | --- |
+   | `6h` | 6 hours |
+   | `7` | 7 days |
+   | `2 weeks 6 hours` | 14 days and 6 hours |
+   | `3mo` | 90 days |
+   | `1 year` | 365 days |
+
+4. Check the total. Type **Y** to proceed, **E** to edit, or press **Enter** to cancel. Keep the game closed until you see **Save verified**. Each run starts from the current save.
+
+The tool verifies a full backup, advances the world clock on a copy, then checks the results before replacing the original database. It uses bot schedules and estimates training, social encounters, worker activity and trades in selected goods. Residents can join, take breaks, return or retire. A quiet hour can pass without any XP gain. Advancing time does not force bots online.
+
+The simulation skips individual game ticks. Player characters and open player orders stay unchanged. A month is 30 days. Larger populations and longer time jumps can take several minutes and increase save size.
+
+**Reports and recovery.** Open `%USERPROFILE%\Living World Backups` and find the dated folder shown by the script. `Bot-Progress.html` lets you search by name and compare all 24 skills. `All-Bots.csv` includes residents and economy workers. Before playing again, you can run `Undo-Fast-Forward.cmd` in that folder to reverse the change. If the world has changed since the run, automatic undo stops. Follow `Restore.txt` to restore the full `World` copy. Restoring that snapshot rolls back any later play.
+
 ## What’s new in V12.9
 
 - **F6** toggles the money pouch. **F7** opens XP tracking and skill goals. **F8** opens interface preferences.
