@@ -1,19 +1,170 @@
-name: Living World 0.2.9
+name: Build and verify Living World 0.2.9
 on:
   push:
     branches: ['release/lw-0.2.9-game-12.9']
 permissions: {}
+concurrency: living-world-v129-release
 jobs:
-  baseline:
+  package:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 12
+    permissions:
+      contents: write
     steps:
-      - name: Check the production base and compiler
+      - name: Rebuild pinned files, verify all assets and publish from a draft
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          curl --fail --silent --show-error --location --retry 3 https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-r2-game-12.8/game.zip -o game.zip
-          echo 'a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777  game.zip' | sha256sum -c -
-          unzip -p game.zip client.jar | sha256sum
-          unzip -p game.zip server.jar | sha256sum
-          gcc --version
-          python3 -c 'import zlib;print(zlib.ZLIB_RUNTIME_VERSION)'
+          from pathlib import Path
+          import json, os, base64, hashlib, subprocess, shutil, zipfile, io, time, sys, re
+          repo = os.environ['GITHUB_REPOSITORY']
+          origin = "hocusyourpocus/2009Scape-Living-World"
+          prev = "lw-0.2.8-r2-game-12.8"
+          release = Path("release")
+          release.mkdir()
+          def sha(data):return hashlib.sha256(data).hexdigest()
+          def asset(url, out, h):
+              print('Fetch',out,flush=True)
+              subprocess.run(['curl','--retry','3','-fsSL',url,'-o',str(out)],check=True,env={k:v for k,v in os.environ.items() if k!='GH_TOKEN'})
+              assert sha(Path(out).read_bytes())==h,str(out)
+          def prior(name,out,h):
+              asset("https://github.com/"+origin+"/releases/download/"+prev+"/"+name,out,h)
+          def verify(name):
+              subprocess.run(['openssl','dgst','-sha256','-verify','key.pem','-signature',str(release/(name+'.sig')),str(release/(name+'.json'))],check=True)
+              m=json.loads((release/(name+'.json')).read_bytes())
+              assert m['repository']==repo and m.get('tag',tag)==tag
+              p=release/m['asset']
+              assert sha(p.read_bytes())==m['sha256'] and m.get('size',p.stat().st_size)==p.stat().st_size
+          def publish(test):
+              sums=release/'SHA256SUMS.txt'
+              sums.write_text(''.join(sha(f.read_bytes())+'  '+f.name+'\n' for f in sorted(release.iterdir())))
+              expected={f.name:'sha256:'+sha(f.read_bytes()) for f in release.iterdir()}
+              print(sums.read_text(),flush=True)
+              gh=['gh','release']
+              env=['-R',repo]
+              subprocess.run(gh+['create',tag,'--draft','--target',os.environ['GITHUB_SHA'],'--title',title,'--notes-file','notes.md']+env+(['--prerelease'] if test else []),check=True)
+              subprocess.run(gh+['upload',tag]+[str(n) for n in sorted(release.iterdir())]+env,check=True)
+              def info():
+                  d=next(r for r in json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/releases?per_page=30'])) if r['tag_name']==tag)
+                  d.update(isDraft=d['draft'],isPrerelease=d['prerelease'],tagName=d['tag_name'])
+                  return d
+              def confirm(d):
+                  assert d['tagName']==tag and d['isPrerelease']==test
+                  actual={f['name']:f['digest'] for f in d['assets']}
+                  assert actual==expected,actual
+              d=info()
+              assert d['isDraft']
+              confirm(d)
+              subprocess.run(gh+['edit',tag,'--draft=false']+env+([] if test else ['--latest']),check=True)
+              d=info()
+              assert not d['isDraft']
+              confirm(d)
+              print('Published',tag,len(expected),'verified assets')
+          
+          tag='lw-0.2.9-game-12.9'
+          title='Living World V12.9 · Launcher 0.2.9 · Client V4 R3 · Cognitive Bots 1.6'
+          assert repo==origin
+          def read(name):
+              return subprocess.check_output(['gh','api','repos/'+repo+'/contents/'+name+'?ref='+os.environ['GITHUB_SHA'],'-H','Accept: application/vnd.github.raw+json'])
+          Path('notes.md').write_bytes(read('release-129/RELEASE.md'))
+          prior("game.zip","before.zip","a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777")
+          prior("Living-World-0.2.8-r2-Sources.zip","prior.zip","3945390ea5211585f42b1101097e2da2ac88313d1f6b59190e3b8c5491cd95d9")
+          prior("Living-World-Setup-0.2.8-r2-x64.exe","prior.exe","4b23a1f06292521abbaa77bcddbf1617767671c7304f3a3b9f526fc1d001f50a")
+          asset('https://github.com/'+repo+'-Testing/releases/download/lw-12.9-v4-r3-testing-2/payload.zip',release/'payload.zip','9d46ddf8b579e247ff727fd71e891854f91419f470c5103b8e17c12de838c4cf')
+          with zipfile.ZipFile('prior.zip') as z:
+              z.extractall('project')
+          project=Path('project')
+          changes=json.loads(read('release-129/production.json'))
+          for n,row in changes.items():
+              p=project/n
+              assert p.resolve().is_relative_to(project.resolve())
+              lines=p.read_bytes().decode().splitlines(keepends=True) if p.exists() else []
+              for i,j,s in reversed(row['changes']):lines[i:j]=s
+              data=''.join(lines).encode()
+              assert sha(data)==row['sha256'],n
+              p.parent.mkdir(exist_ok=True,parents=True)
+              p.write_bytes(data)
+          Path('key.pem').write_bytes((project/'resources/update-public.pem').read_bytes())
+          (project/'first-run').mkdir()
+          (project/'first-run/install.json').write_bytes("{\"schema\":1,\"channel\":\"Stable\",\"mode\":\"github\",\"publicKey\":\"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAqUjEF6xup/CEh0ZpHuDOAglrAXS0mdCB1uki+QFxuf336zIQtSh4X1WHIocK1czmus8f5TJGwwqT2YH4GAClUD4jgbMcrWT19T1+/TrbBaQu9SGgjl/TPpHEiV2pyqZhcOStQZz9BUQ1tJgixDArpd/mEpf8MBpQ3+edGVy2pimmyT7Vzic9bnOBcGfOGmDzIM0DyOOkI5e00gTTeaqwrvamZNvZlTopLttQT99BSVgE+N2FYVGCh9Gs39MJw1lPzYdk/nZlOGbRD5EcWv8Lnqvlwle2lLwREUeJG2wjhsDXbuQDu6Pz3Ifq13xntNrHpmVGwtx8lTVD3T5YqIzFb/YuwD6aWtFfmk9jSurSQmOCa6Kwr8Df9t/bbGfgaIh+y6Wt8mHtjlSG1qw8+u1YLaeHWxkxG6VnoVFqKm4ZdiKvvSMiDAQMQV5bKMiWx7EXwnIr0B8Z6Gfj/u9X5PIH0YYR9XcUdVNaWQMkZASCkmer+8oDgFtHYi6C9m2QAnhRAgMBAAE=\",\"releaseTag\":\"lw-0.2.9-game-12.9\"}".encode())
+          for n,raw in {"manifest.json":"{\"schema\":2,\"kind\":\"living-world-game\",\"channel\":\"Stable\",\"repository\":\"hocusyourpocus/2009Scape-Living-World\",\"sequence\":1,\"from\":0,\"tag\":\"lw-0.2.9-game-12.9\",\"version\":\"12.9\",\"notes\":\"Client V4 R3 and Cognitive Bots 1.6 install together. Includes XP and skill goals, interface scaling, bank and chat improvements, the money pouch, Taverley mapping and resident travel fixes. Only the client and server JARs change. Back up first. Large bot populations can slow the server. See the release notes for limitations.\",\"asset\":\"payload.zip\",\"sha256\":\"9d46ddf8b579e247ff727fd71e891854f91419f470c5103b8e17c12de838c4cf\",\"saveFormat\":1,\"migration\":\"none\",\"requires\":{\"client.jar\":\"5ab31e770e65e22776ba5329398737a69e754d0fab5a220c30f1d9533d1930e7\",\"server.jar\":\"b2cc3581ace37724b2b7afdc6ea13d213e57ca71cc4018312cad492f1d473e19\"},\"files\":[{\"path\":\"client.jar\",\"old\":\"5ab31e770e65e22776ba5329398737a69e754d0fab5a220c30f1d9533d1930e7\",\"new\":\"a5cd7ebcee69014d45a0ce272560da76a6015c856bef09cad04c033402bcba62\"},{\"path\":\"server.jar\",\"old\":\"b2cc3581ace37724b2b7afdc6ea13d213e57ca71cc4018312cad492f1d473e19\",\"new\":\"81281c4ee3d149d6d5dbb30e9e0594f91c882a556af7aa49668ee1b137e8ef4a\"}]}","manifest.sig":"FPHjVKiyAC/0TbgaR9mCIjS5bUCCf/T5SvtyZ46qAxNTA2BuBrFehnjvNGxblIfPCX99/jf0K5Vq/u4USFO/WfJWvVa+H9n5N7bLO+gcnVb+xUsjGsQGQ1k+xJSPPU2w51bdHX09am0KMlAuPCOChat+8Hd5wLMP5DbRcKwK/AFyNcQpqoSBEyZDT/yx4/nCIR077G4vTop/r33rVq6b+FUhhSdkerTHxRnZWAmrNmszawbGRLW/GbyjGkVw0MUFNR+WETC2v8cBtJlHJQRKFfDHwA+XoUPTXg1ONilUkRM0L5IqVhrgvQXx8AVqq7FAEw6KCSq2O1GLmHk1lOT7YPhdeHd0ozpaFqQjohA58z5g15pojTzbiJt16dNTppx1/92cgxxXl65PHRfBOH4T1uYhQLG0xQDmOMpnd2J8dIlE7KmI6pQSGPQ+TzwlOoWCLbY9Ysehy7FsoZhxOm0fZWgP6z78yzUFC6ClyLW1q1ElTNlVtkApm9gnugJr5Ahe","launcher.json":"{\"schema\":1,\"kind\":\"living-world-launcher\",\"channel\":\"Stable\",\"repository\":\"hocusyourpocus/2009Scape-Living-World\",\"tag\":\"lw-0.2.9-game-12.9\",\"version\":\"0.2.9\",\"asset\":\"LivingWorldLauncher.jar\",\"size\":2624649,\"sha256\":\"4bf38bcff057f298994cc302c0dfa03a2071e82ce5faec46f0c58f4564bf484f\",\"keySha256\":\"065d4f5e93e236e3fe13ea6a7ef279b8971dea90967e8a347240db5405567aac\",\"notes\":\"New installations recognize V12.9 with Client V4 R3 and Cognitive Bots 1.6. Reopen Living World from the desktop shortcut. For existing worlds, use Stable in Updates.\"}","launcher.sig":"D/5m9WFg0DGXLd0BGjemohy7v1KxqD41lane4n7xB7XHLevgKCWv7wJvErQIoXkXChYx7yRm6K8+RPTExKX8Ni/umQz5DV1m+zppDtnMdWbhz6yzHWHFde4qwlCEVQTPp0zri3Bb64zhTXPYpAdYyVe4BWYPp2EDwTBQFCHw8CHxktJU0jbyhX4xmfCTL3nplA7r+1fBpFKzIGtT+K1y/DzNWKISsgrp6jpjL7eIL4nldTNJewT+RGNPFFJWZOcMRR4hylvhf1otofeLx8JkQ1O5Q9VlNZxNnFju96jUqA8P51XGo9DUPA882PZhsPVcnq3MFs/tLlaTZ91LE/da1fUoloObTODPkXQmVD/jm1IBgVgxrbwIQ6vfhK6dE46BBEhNHOyCbIkkpUHlszzyF9sw8NzkXcInJ3O5xPW/LnXNk35/Il7++Z9/yTvuR06JC0bK4FN989shx9Qwoc+RQe5/nSTiZqrWE0EP6qcIM2MShyv1f3NfxNzlLGS/NXid","base.json":"{\"schema\":1,\"kind\":\"living-world-base\",\"channel\":\"Stable\",\"repository\":\"hocusyourpocus/2009Scape-Living-World\",\"version\":\"Living World V12.9 / Client V4 R3 / Cognitive Bots 1.6\",\"asset\":\"game.zip\",\"size\":125246682,\"sha256\":\"5fc241031a72db51e96cb0729421c26b9e6743ef0e05cb35afca213aa284eb17\"}","base.sig":"Zg8ewmYfTXNiKCC0TUXNHYNpZ7A1yi9Rl7BgF9aHG0ZGot9mXEc1i3HPfpcU7+Yw2Nnn1aKJV9//9r6wmpIF62hA3cEwzAH6cTQuW6IxxpLuvQljRGI+9hCHrU7z4yuPRNx9FSmBKK70X3ld7jGZZF+k3LlCUQgAmu6nc3fZrysk4TMcFam5GDoTXXMFjTGFJH2437eiqlkbg2Evr72wsuT5O0yp5Vi2lbinnjYW+bDHDQmtjA9lLvRrWauhlS0xmDleCsZsjIA0+yXTrtEd0SFLPCD2T9XyF6bdgmDbDuJUFkultPuyhiv/ofWbjBh3JeoZ+p0sKIuJ56RLZJHMcedOgM9IakxM0S+7zIX60wUNf5WqzPj+l8lGILrKI6OL+S8pnE6LFdyaYJ9aqdxF2l0Jom/UOAnloiVfM8Nfdqd1obno3ZRbmNtoRu5PLbI/fZd2IoDkWEMgESO0eBQfJv3ezRECQtSNayyHgzqR8mA0YLkf76Ewz+yzSh9FGXsn"}.items():
+              (release/n).write_bytes(base64.b64decode(raw) if n.endswith('.sig') else raw.encode())
+          verify('manifest')
+          with zipfile.ZipFile('before.zip') as a,zipfile.ZipFile(release/'payload.zip') as b,zipfile.ZipFile(release/'game.zip','w') as c:
+              assert b.namelist()==['client.jar','server.jar']
+              for name in a.namelist():
+                  i=zipfile.ZipInfo(name,(2026,12,27,12,0,0));i.create_system=0
+                  if name in b.NameToInfo:
+                      c.writestr(i,b.read(name))
+                      Path(name).write_bytes(a.read(name))
+                  else:c.writestr(i,a.read(name),compress_type=8,compresslevel=6)
+          print('Built full game',sha((release/'game.zip').read_bytes()),flush=True)
+          verify('base')
+          from pathlib import Path
+          import sys,os,subprocess,io,struct,zipfile,json,zlib,hashlib
+          def sha(data):return hashlib.sha256(data).hexdigest()
+          def reproduce(src,jdk,game,output,expected):
+           d=Path('build-classes');d.mkdir(exist_ok=True)
+           src=Path(src)
+           names=sorted((src/'src').rglob('*.java'))
+           subprocess.run([Path(jdk)/'javac','-proc:none','-encoding','UTF-8','--release','11','-cp',os.pathsep.join([str(game/'server.jar'),str(game/'client.jar')]),'-d',d,*names],check=True)
+           mf=(src/'manifest.mf').read_text().strip().replace('\n','\r\n')+'\r\nCreated-By: 11.0.33.1 (Eclipse Adoptium)\r\n\r\n'
+           class Entry(zipfile.ZipInfo):
+            def _encodeFilenameFlags(self):return self.filename.encode(),self.flag_bits|0x800
+           class Buffer(io.BytesIO):
+            def seek(self,*a):raise io.UnsupportedOperation()
+           buf=Buffer()
+           bad=[]
+           with zipfile.ZipFile(buf,'w') as z:
+            for name,dt,h in expected:
+             item=Entry(name,tuple(dt));item.create_system=0
+             if name.endswith('/'):raw=b''
+             elif name.endswith('.class'):raw=(d/name).read_bytes()
+             elif name=='META-INF/MANIFEST.MF':raw=mf.encode()
+             else:raw=(src/'resources'/name).read_bytes()
+             if sha(raw)!=h:bad.append(name)
+             if name=='META-INF/':item.extra=b'\xfe\xca\x00\x00'
+             if name in ('lw/','rt4/'):
+              item.create_version=item.extract_version=10
+              item.CRC=item.file_size=item.compress_size=0
+              item.header_offset=buf.tell()
+              buf.write(item.FileHeader())
+              z.start_dir=buf.tell()
+              z.filelist.append(item);z.NameToInfo[name]=item
+             else:z.writestr(item,raw,compress_type=8,compresslevel=6)
+             item.external_attr=0
+           if bad:raise ValueError('Compiled file differs from the verified launcher '+str(bad[:15]))
+           output.write_bytes(buf.getvalue())
+           print('Each JAR entry matched the reviewed build.',sha(output.read_bytes()),flush=True)
+          
+          jdk=Path(os.environ['JAVA_HOME_11_X64'])/'bin'
+          subprocess.run([jdk/'javac','-version'],check=True)
+          jar=release/'LivingWorldLauncher.jar'
+          reproduce(project,jdk,Path('.'),jar,json.loads(read('release-129/jar-entries.json')))
+          verify('launcher')
+          setup=release/'Living-World-Setup-0.2.9-x64.exe'
+          shutil.copyfile(jar,jar.name)
+          shutil.copytree(project/'windows','windows')
+          shutil.copytree(project/'first-run','first-run')
+          def invoke(script,*args):
+              subprocess.run([sys.executable,'-B',project/'setup'/script,*args],check=True,env={k:v for k,v in os.environ.items() if k!='GH_TOKEN'})
+          invoke('stage.py','.','stage')
+          invoke('portable/pack.py','prior.exe','stage',setup)
+          assert sha(setup.read_bytes())=='8952402787f67cdec64718f29c5a148698ca1864c412ee568b6a46cf21ba6304'
+          invoke('verify.py','stage',setup)
+          # Test a separate build from the native bootstrap sources with the Windows API fixtures.
+          invoke('build.py','stage','test.exe')
+          invoke('mock_test.py','stage','test.exe')
+          (release/'COMMANDS.md').write_bytes(read('docs/COMMANDS.md'))
+          (project/'RELEASE.md').write_bytes(Path('notes.md').read_bytes())
+          (project/'REBUILD.md').write_text("The release uses the public 0.2.8 revision 2 source with production changes for 0.2.9. The tests from that distribution are historical. See the matching release branch for the Java 11 build recipe and file digests. To package the exact online EXE use the release JAR and pinned prior Windows setup as described in setup/README.md. Run python3 setup/portable/pack.py prior.exe STAGE Living-World-Setup-0.2.9-x64.exe after staging to use the unchanged bootstrap. The source companion includes launcher, setup and runtime sources. Game binaries are provided separately.\n")
+          sources=release/'Living-World-0.2.9-Sources.zip'
+          with zipfile.ZipFile(sources,'w',compression=zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(project.rglob('*')):
+                  if p.is_file():z.write(p,p.relative_to(project).as_posix())
+          with zipfile.ZipFile(sources) as z:
+              assert z.testzip()==None
+              assert all(z.getinfo(n) for n in changes)
+          assert len(list(release.iterdir()))==12
+          publish(False)

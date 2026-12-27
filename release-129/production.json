@@ -1,0 +1,772 @@
+{
+ "manifest.mf": {
+  "sha256": "4e2609e37e83a3afefde6dcdf3a9e2e9e0adf1000ef7f2b485a4e7b73ad8d01b",
+  "changes": [
+   [
+    1,
+    3,
+    [
+     "Implementation-Version: 0.2.9\n",
+     "Living-World-Build: 1\n"
+    ]
+   ]
+  ]
+ },
+ "BUILD.md": {
+  "sha256": "0e67bbc21291e8f8b26f6f183882e781939e3eeabf70e09cbab9b6790a3f043f",
+  "changes": [
+   [
+    0,
+    1,
+    [
+     "# Living World 0.2.9 source package\n"
+    ]
+   ],
+   [
+    107,
+    108,
+    [
+     "The network tests use isolated signed releases and an in-memory HTTP transport. The world tests create temporary player fixtures and compare files before and after updates. They do not log into a real account. See windows/RELEASE-PROTOCOL.md for signing and channel instructions. V12.9 fresh installs and imports use sequence 1 on Stable after both game JARs match. Cloning that specific pair for Testing assigns sequence 2 to the copy. Use the archived V12.8 files as the original baseline for WorldUpdateTests and AutoUpdatesTests. Rebuilding a new base with ReleasePair generates a different base verification key.\n"
+    ]
+   ]
+  ]
+ },
+ "packaging/ReleasePair.java": {
+  "sha256": "607c585b20a02e7faa8a03bb7d855b7bc83f086ff14f8d7ec2c9a515fc5691d0",
+  "changes": [
+   [
+    19,
+    19,
+    [
+     "   if(!FirstRun.isRelease129(game)) throw new SecurityException(\"Expected the matched V12.9 client and server.\");\n"
+    ]
+   ],
+   [
+    28,
+    29,
+    [
+     "   byte[] manifest=BaseGitHub.manifest(\"Stable\",\"Living World V12.9 / Client V4 R3 / Cognitive Bots 1.6\",archive);\n"
+    ]
+   ],
+   [
+    41,
+    42,
+    [
+     "    if(mode.equals(\"github\"))spec.put(\"releaseTag\",\"lw-0.2.9-game-12.9\");\n"
+    ]
+   ]
+  ]
+ },
+ "packaging/sign-launcher.py": {
+  "sha256": "d764f6aa8cac65430234a00806fb8134d10f0406b8eeade861a81a4d23340509",
+  "changes": [
+   [
+    35,
+    36,
+    [
+     "            \"Use a simple release tag, for example lw-0.2.9-game-12.9.\")\n"
+    ]
+   ]
+  ]
+ },
+ "windows/BASE-RELEASE.md": {
+  "sha256": "b33a738fee5f33a7306c7c0e1dda8f1a65c7567330a3f2fad27074a70839726d",
+  "changes": [
+   [
+    2,
+    3,
+    [
+     "These instructions are for a maintainer with an authorized, clean V12.9 and V4 R3 game package. Players run the EXE. Before redistribution, review upstream terms, notices and any corresponding source obligations for the game, cache and plugins separately. This archive covers the launcher, Windows installer and Java runtime.\n"
+    ]
+   ],
+   [
+    21,
+    27,
+    [
+     "python3 setup/build.py pair/github Living-World-Setup-0.2.9-x64.exe\n",
+     "python3 setup/verify.py pair/github Living-World-Setup-0.2.9-x64.exe\n",
+     "python3 setup/mock_test.py pair/github Living-World-Setup-0.2.9-x64.exe\n",
+     "python3 setup/build.py pair/offline Living-World-Offline-0.2.9-x64.exe\n",
+     "python3 setup/verify.py pair/offline Living-World-Offline-0.2.9-x64.exe\n",
+     "python3 setup/mock_test.py pair/offline Living-World-Offline-0.2.9-x64.exe\n"
+    ]
+   ],
+   [
+    35,
+    36,
+    [
+     "The first-run tag for 0.2.9 is lw-0.2.9-game-12.9 in hocusyourpocus/2009Scape-Living-World. The release must be public and stable for the download installer. Initial setup does not update existing worlds. For later incremental updates, consult RELEASE-PROTOCOL.md and use a separate key.\n"
+    ]
+   ]
+  ]
+ },
+ "windows/Install-Living-World.cmd": {
+  "sha256": "684bff3ab931722142f2d7001a4f2312058e918e8348e22d9d6686523bb76bb0",
+  "changes": [
+   [
+    2,
+    4,
+    [
+     "title Living World Launcher 0.2.9 - Offline Setup\r\n",
+     "echo Living World Launcher 0.2.9 for Windows x64\r\n"
+    ]
+   ]
+  ]
+ },
+ "windows/README.txt": {
+  "sha256": "ebf8e86658c673eeabc578ac672abfdf74cf1c2ba51b7c0944a6664c72a71111",
+  "changes": [
+   [
+    0,
+    1,
+    [
+     "Living World 0.2.9   |   Windows x64   |   Client V4 R3 and server V12.9\n"
+    ]
+   ],
+   [
+    9,
+    9,
+    [
+     "V12.9 includes Cognitive Bots 1.6. Fresh worlds start on Stable at\n",
+     "sequence 1. Existing V12.8 worlds receive the matched client and server\n",
+     "through the signed game update when eligible.\n"
+    ]
+   ]
+  ]
+ },
+ "windows/RELEASE-PROTOCOL.md": {
+  "sha256": "11c9cf9c6d26d37b0da432b2b821411575daa4cae779335f6157925ded7c3268",
+  "changes": [
+   [
+    0,
+    1,
+    [
+     "# Publishing updates with Launcher 0.2.9\n"
+    ]
+   ],
+   [
+    6,
+    7,
+    [
+     "1. Work from two clean builds. Extract the archived 0.2.8 revision 2 game.zip for the first baseline. It is V12.8 with client V3, sequence 0. Build the proposed successor in a separate folder. Never package a player's world.\n"
+    ]
+   ],
+   [
+    32,
+    33,
+    [
+     "  --tag lw-0.2.9-game-12.9 --notes launcher-notes.txt \\\n"
+    ]
+   ],
+   [
+    36,
+    37,
+    [
+     "Attach launcher.json, launcher.sig and LivingWorldLauncher.jar from this output to a single Stable release with that tag. Keep matching source, notices and checksums available. Never attach a player's data/launcher.json. The manifest binds the exact tag, key, version, JAR digest and size. The installed Windows launcher verifies the download, stages a separate application with its current runtime, checks the runtime and switches the desktop shortcut. The new version is active on the next shortcut launch. Keep the prior app folder for recovery. A new Java runtime, changed signing key or incompatible installer needs a separate verified installer. Launcher 0.2.7 users run the 0.2.9 installer once to enable this feature.\n"
+    ]
+   ]
+  ]
+ },
+ "windows/Run-Living-World.cmd": {
+  "sha256": "d813afb70109308061aa2bcd54219df849bafd8efd91923c7dcc7dbb34691814",
+  "changes": [
+   [
+    2,
+    3,
+    [
+     "title Living World Launcher 0.2.9\r\n"
+    ]
+   ]
+  ]
+ },
+ "windows/RUNTIME-NOTICES.txt": {
+  "sha256": "cc3a05d04a3b0c579b0949f26a10a5383fb1771ab6de223afce6f755d85baf68",
+  "changes": [
+   [
+    0,
+    1,
+    [
+     "Living World Launcher 0.2.9 includes unmodified Eclipse Temurin JRE\n"
+    ]
+   ],
+   [
+    11,
+    12,
+    [
+     "The source companion Living-World-0.2.9-Sources.zip is available alongside\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/BugEvidence.java": {
+  "sha256": "37a214368495c67e887dbd9f09ee06345a11b8cb1f92569e0b27b14afbd87bc0",
+  "changes": [
+   [
+    17,
+    18,
+    [
+     "    static final String BUILD=\"Living World \"+OfflineInstall.VERSION+\" | Launcher\";\n"
+    ]
+   ],
+   [
+    76,
+    77,
+    [
+     "                if(digest.equals(FirstRun.SERVER_129))server=\"V12.9\";\n",
+     "                else if(digest.equals(\"131dffb594314068875a9f80d2dc96dddeca55ca1ed9956ed6092cf4a2b2324e\"))server=\"V12.8\";\n",
+     "                else if(digest.equals(\"8f6d5118dd1f38d34cf3c665101a933dc5863453d1f14531a487395859a90ba8\"))server=\"V12.8\";\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/Core.java": {
+  "sha256": "1f2ea34fa9a2a2f99656f0dcfa31d7cd6704f1d8f2f243d628c73d55c5677dfd",
+  "changes": [
+   [
+    28,
+    28,
+    [
+     " // Set the version before the first atomic registry write. The two channels\n",
+     " // use independent sequence numbers for the exact same V12.9 game files.\n",
+     " private static void identifyBuild(Path game,Map<String,Object> entry,String channel)throws Exception{\n",
+     "  if(!FirstRun.isRelease129(game))return;\n",
+     "  entry.put(\"sequence\",\"Testing\".equals(channel)?2L:1L);\n",
+     "  entry.put(\"releaseVersion\",\"12.9\");\n",
+     "  entry.put(\"updateChannel\",channel);\n",
+     " }\n"
+    ]
+   ],
+   [
+    33,
+    35,
+    [
+     "  Map<String,Object> entry=Json.map(\"id\",UUID.randomUUID().toString(),\"name\",name(title),\n",
+     "      \"path\",p.toString(),\"sequence\",0,\"prior\",new ArrayList<>());\n",
+     "  identifyBuild(p,entry,\"Stable\");\n",
+     "  return register(\"worlds\",entry);\n"
+    ]
+   ],
+   [
+    76,
+    76,
+    [
+     "   // Check the copied files, never just the source label. Preserve unrelated\n",
+     "   // builds and future channel sequences even if they share these two JARs.\n",
+     "   if(channel!=null && Json.num(source,\"sequence\")<=(\"Testing\".equals(Json.opt(source,\"updateChannel\",\"Stable\"))?2L:1L))\n",
+     "    identifyBuild(stage,entry,channel);\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/FirstRun.java": {
+  "sha256": "df5ab4c8b80fdadb62a8d0c4d82a211866406d1e0dd9101b68860050a126d27c",
+  "changes": [
+   [
+    14,
+    14,
+    [
+     " static final String CLIENT_129=\"a5cd7ebcee69014d45a0ce272560da76a6015c856bef09cad04c033402bcba62\";\n",
+     " static final String SERVER_129=\"81281c4ee3d149d6d5dbb30e9e0594f91c882a556af7aa49668ee1b137e8ef4a\";\n",
+     " static boolean isRelease129(Path root)throws Exception{\n",
+     "  return CLIENT_129.equals(SafeFiles.sha(root.resolve(\"client.jar\")))\n",
+     "      && SERVER_129.equals(SafeFiles.sha(root.resolve(\"server.jar\")));\n",
+     " }\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/FramePatch.java": {
+  "sha256": "0c2de4041dd803abd23661e6e32544f52ec2a713b5df2ac2c41aca845c2ad858",
+  "changes": [
+   [
+    3,
+    4,
+    [
+     "/** Redirect V3 and V4 R3 startup and redraw calls. Both delegates retain the original client calls. */\n"
+    ]
+   ],
+   [
+    8,
+    14,
+    [
+     "        final String oldTarget=\"2d3f4293650738b2f2f2ae629edc95e09d4028b3bfa77a73b0cc88f72c9d7808\";\n",
+     "        final String newTarget=\"be22e2b45c51fee7f2e0fc67b4506fd445e1da2bd778b216814f9ea9e2a599d7\";\n",
+     "        if(oldTarget.equals(digest)||newTarget.equals(digest))return bytes;\n",
+     "        // Only change the class indices of LateDraw() and read(SignLink).\n",
+     "        final String target;\n",
+     "        final int owner,readOwner,poolEnd,next;\n",
+     "        if(\"d1150687b2a59f895eac54a3a960dbd0fe1d767a297f7889ec6962e1ee191a19\".equals(digest)){\n",
+     "            target=oldTarget;owner=17338;readOwner=18305;poolEnd=25961;next=2723; // V3\n",
+     "        } else if(\"a8bb3c9cc51b39173a1f7a11d5f4c776650472e7bed61f379e99add4ce289bbc\".equals(digest)){\n",
+     "            target=newTarget;owner=17384;readOwner=18351;poolEnd=26007;next=2729; // V4 R3\n",
+     "        } else throw new IOException(\"This client version does not support the display adapter.\");\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/Launcher.java": {
+  "sha256": "b16d5bd0e69dc9677565178786669897625d172354f7cc06f0a0c736b3f01117",
+  "changes": [
+   [
+    63,
+    64,
+    [
+     " void show()throws Exception{theme();try(InputStream in=Launcher.class.getResourceAsStream(\"/concept.png\")){if(in!=null)artwork=ImageIO.read(in);}frame=new JFrame(\"Living World — Launcher 0.2.9\");frame.setIconImages(Brand.images());frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);frame.setMinimumSize(new Dimension(900,680));frame.setSize(1150,790);frame.setLocationRelativeTo(null);frame.addWindowListener(new WindowAdapter(){public void windowClosing(WindowEvent e){if(busy&&firstRun!=null&&c.list(\"worlds\").isEmpty()){info(\"Please wait for game setup to finish.\");return;}if(busy&&updates.checking()){info(\"Wait for the update check to finish or choose Skip download while downloading.\");return;}if(busy||Core.alive(c.server)||Core.alive(c.client)){info(\"Close the game window first. The supervisor is starting the game or safely saving the local world. If shutdown timed out, use Stop server safely after reviewing the logs.\");return;}frame.dispose();System.exit(0);}});frame.setContentPane(build());frame.setVisible(true);firstStart();}\n"
+    ]
+   ],
+   [
+    218,
+    219,
+    [
+     " void diagnostics(){text(\"Logs remain local. No telemetry or automatic upload. Review logs before sharing; original server logs may contain names or chat.\");actions(button(\"Open log folder\",()->open(c.home.resolve(\"logs\")),true),button(\"Generate redacted system report\",()->task(\"Generating diagnostic report...\",()->{Path out=c.home.resolve(\"diagnostics.txt\");SafeFiles.atomic(out,\"Living World launcher 0.2.9\\nJava=\"+System.getProperty(\"java.version\")+\"\\nOS=\"+System.getProperty(\"os.name\")+\" \"+System.getProperty(\"os.arch\")+\"\\nCPU threads=\"+Runtime.getRuntime().availableProcessors()+\"\\nLauncher max heap=\"+Runtime.getRuntime().maxMemory()+\"\\nServer process alive=\"+Core.alive(c.server)+\"\\nClient process alive=\"+Core.alive(c.client)+\"\\n\");SwingUtilities.invokeLater(()->info(\"Redacted diagnostic report saved in launcher data folder.\"));}),false));actions(button(\"Open testing issue form\",()->{try{Desktop.getDesktop().browse(java.net.URI.create(\"https://github.com/\"+Updates.TESTING+\"/issues/new\"));}catch(Exception e){err(e);}},false));text(\"Use in-game ::lwdiag to capture actual FPS and client diagnostics. Direct GitHub report submission is not included; review and attach files manually.\");\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/LauncherUpdate.java": {
+  "sha256": "98e10985ca52f87c95944b481de8d2682939b5cc0dfdee6256707025f327b1d8",
+  "changes": [
+   [
+    71,
+    72,
+    [
+     "                     + \"(?:-(?:github|offline)-[0-9a-f]{12}|-auto-[0-9a-f]{24})?\")\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/OfflineInstall.java": {
+  "sha256": "a5be7d304d41e39c431f0f5970856717a2ff0996278e57247e19e85835a1327c",
+  "changes": [
+   [
+    15,
+    17,
+    [
+     " static final String VERSION = \"0.2.9\";\n",
+     " static final String APP = \"app-\" + VERSION;\n"
+    ]
+   ]
+  ]
+ },
+ "src/lw/UpdatePanel.java": {
+  "sha256": "823051709e5af10791087766382326d296acce0ff580214eb514ba1c1b6006e5",
+  "changes": [
+   [
+    29,
+    30,
+    [
+     "    private static final String INTRO=\"Living World 0.2.9\\n\\nSigned updates install automatically by default. \"\n"
+    ]
+   ],
+   [
+    31,
+    32,
+    [
+     "        +\"V12.9 includes Client V4 R3 and Cognitive Bots 1.6.\";\n"
+    ]
+   ]
+  ]
+ },
+ "setup/app.manifest": {
+  "sha256": "1dabc4c00cadb585d89048f909d960a082b607313000868494aa2c0d0e510ca3",
+  "changes": [
+   [
+    2,
+    3,
+    [
+     "  <assemblyIdentity version=\"0.2.9.0\" processorArchitecture=\"amd64\" name=\"LivingWorld.Setup\" type=\"win32\" />\n"
+    ]
+   ]
+  ]
+ },
+ "setup/build.py": {
+  "sha256": "a48cbeb05c243f4259e4d93a5cbbc69385bf49cfc5a01a095290ea6fe8e802e0",
+  "changes": [
+   [
+    7,
+    8,
+    [
+     "VERSION='0.2.9'\n"
+    ]
+   ],
+   [
+    24,
+    25,
+    [
+     "    app='LivingWorldLauncher\\\\app-'+VERSION\n"
+    ]
+   ],
+   [
+    81,
+    82,
+    [
+     "    intro='Install Living World '+VERSION+' and Java 11 for this Windows account?\\n\\n'+desc+'\\n\\nClose Living World before continuing. Existing worlds and saves are preserved.'\n"
+    ]
+   ],
+   [
+    101,
+    102,
+    [
+     "    version=tuple(int(s) for s in VERSION.split('.'))+(0,)\n"
+    ]
+   ],
+   [
+    105,
+    106,
+    [
+     "        'ProductVersion':VERSION,'FileVersion':VERSION+'.0','InternalName':'LivingWorldSetup',\n"
+    ]
+   ]
+  ]
+ },
+ "setup/README.md": {
+  "sha256": "29102c682c756cd526928eada7638e229db9b43647d91797ae6ca0a263ca6b85",
+  "changes": [
+   [
+    0,
+    1,
+    [
+     "# Living World 0.2.9 Windows setup\n"
+    ]
+   ],
+   [
+    6,
+    7,
+    [
+     "Use an x86-64 Linux build host with Python 3.11+, GCC and GNU binutils. The mock tests use OpenSSL headers and libcrypto. Keep these sources in a writable setup directory. From the parent directory, supply the compiled LivingWorldLauncher.jar, the windows directory, first-run/install.json for the Stable channel and prior.exe. That last file must be the official Living-World-Setup-0.2.8-r2-x64.exe. The staging script checks its pinned SHA-256 and copies only the unchanged Java runtime and notices. It verifies every Java file against the new launcher's runtime.sha256.\n"
+    ]
+   ],
+   [
+    9,
+    12,
+    [
+     "python3 setup/stage.py . STAGE\n",
+     "python3 setup/build.py STAGE Living-World-Setup-0.2.9-x64.exe\n",
+     "python3 setup/verify.py STAGE Living-World-Setup-0.2.9-x64.exe\n",
+     "python3 setup/mock_test.py STAGE Living-World-Setup-0.2.9-x64.exe\n"
+    ]
+   ],
+   [
+    20,
+    21,
+    [
+     "The verifier checks Windows executable headers, launcher path, the expected application folder suffix derived from the public key hash, every decompressed file against the stage, and the native decoder against zlib. For a second check on a host without GCC, append --portable to the verification command. That check uses only zlib. The mock script recompiles the source, requires the rebuilt EXE to match the supplied EXE byte for byte, and links the identical native installer code and data into an isolated x64 test with Windows calls replaced by Microsoft ABI test doubles. Run it before adding a Windows code signature. Neither script validates operating system dialogs, an actual Windows install, a remote GitHub response or the Java installer's own checks.\n"
+    ]
+   ]
+  ]
+ },
+ "setup/runtime.py": {
+  "sha256": "21f534827d3c0522453bd5ab7d0a896439025f151d6aff19a77771abc36f177c",
+  "changes": [
+   [
+    0,
+    0,
+    [
+     "#!/usr/bin/env python3\n",
+     "\"\"\"Recover the unmodified Java 11 runtime from the pinned previous release.\"\"\"\n",
+     "import argparse\n",
+     "from pathlib import Path\n",
+     "import struct\n",
+     "import zlib\n",
+     "from build import check_path, req, sha, wide\n",
+     "\n",
+     "PRIOR = '4b23a1f06292521abbaa77bcddbf1617767671c7304f3a3b9f526fc1d001f50a'\n",
+     "\n",
+     "def previous(path):\n",
+     "    pe = path.read_bytes()\n",
+     "    req(sha(pe).hex() == PRIOR, 'Expected the published Living World 0.2.8 revision 2 online setup')\n",
+     "    data = pe[6144:6144+115872]\n",
+     "    packed = pe[139776:139776+46061934]\n",
+     "    req(sha(packed) == data[-32:], 'Invalid prior data')\n",
+     "    req(data.index(wide('LivingWorldLauncher.jar')) == 4428, 'Unexpected installer layout')\n",
+     "    return pe, data, packed\n",
+     "\n",
+     "def catalog(data):\n",
+     "    for i in range(344):\n",
+     "        start, size, original, digest, raw = struct.unpack_from('<III32s280s', data, 4384 + i*324)\n",
+     "        name = raw.decode('utf-16le').split('\\0')[0].replace('\\\\','/')\n",
+     "        check_path(name)\n",
+     "        yield name, start, size, original, digest\n",
+     "\n",
+     "def extract(installer, stage):\n",
+     "    _, data, packed = previous(installer)\n",
+     "    stage.mkdir(parents=True, exist_ok=True)\n",
+     "    stage = stage.resolve()\n",
+     "    checked = 0\n",
+     "    for name, start, size, original, digest in catalog(data):\n",
+     "        if not name.startswith('runtime/'):\n",
+     "            continue\n",
+     "        dest = stage/name\n",
+     "        req(dest.resolve() == dest, 'Unexpected link in runtime staging area')\n",
+     "        if dest.exists():\n",
+     "            req(dest.is_file() and sha(dest.read_bytes()) == digest, 'Existing file differs: '+name)\n",
+     "        else:\n",
+     "            raw = packed[start:start+size]\n",
+     "            raw = zlib.decompress(raw, -15) if size < original else raw\n",
+     "            req(len(raw) == original and sha(raw) == digest, 'Runtime extraction failed: '+name)\n",
+     "            dest.parent.mkdir(parents=True, exist_ok=True)\n",
+     "            with dest.open('xb') as handle:\n",
+     "                handle.write(raw)\n",
+     "        checked += 1\n",
+     "    req(checked == 337, 'Incomplete Java runtime')\n",
+     "    print(f'PASS {checked} Java 11 files including legal notices verified under {stage}')\n",
+     "\n",
+     "if __name__ == '__main__':\n",
+     "    cli = argparse.ArgumentParser(description=__doc__)\n",
+     "    cli.add_argument('prior_setup', type=Path)\n",
+     "    cli.add_argument('stage', type=Path)\n",
+     "    args = cli.parse_args()\n",
+     "    extract(args.prior_setup, args.stage)\n"
+    ]
+   ]
+  ]
+ },
+ "setup/stage.py": {
+  "sha256": "d75cf27e6712db08d1abcf6c5eb3a025e7a79afafa05336cdff86d024e5a271b",
+  "changes": [
+   [
+    0,
+    0,
+    [
+     "#!/usr/bin/env python3\n",
+     "\"\"\"Stage only verified components for the Living World online installer.\"\"\"\n",
+     "import argparse\n",
+     "import json\n",
+     "from pathlib import Path\n",
+     "from zipfile import ZipFile\n",
+     "from build import FIXED, VERSION, sha, req, check_path\n",
+     "from runtime import extract\n",
+     "\n",
+     "def stage(root, dest):\n",
+     "    root, dest = root.resolve(), dest.resolve()\n",
+     "    req(dest != root and not root.is_relative_to(dest), 'Choose a dedicated staging directory')\n",
+     "    launcher = root/FIXED[0]\n",
+     "    with ZipFile(launcher) as jar:\n",
+     "        req(('app-'+VERSION).encode() in jar.read('lw/OfflineInstall.class'), 'Wrong launcher version')\n",
+     "        hashes = [(bytes.fromhex(h), name) for h,name in\n",
+     "                  (line.split('  ',1) for line in jar.read('runtime.sha256').decode().splitlines())]\n",
+     "    spec = json.loads((root/'first-run/install.json').read_text(encoding='utf-8'))\n",
+     "    req((spec['schema'],spec['mode'],spec['channel']) == (1,'github','Stable'), 'Expected signed Stable download mode')\n",
+     "    extract(root/'prior.exe', dest)\n",
+     "    for digest, name in hashes:\n",
+     "        check_path(name)\n",
+     "        req(name.startswith('runtime/') and sha((dest/name).read_bytes()) == digest, 'Wrong runtime file '+name)\n",
+     "    req(len(hashes)==337, 'Missing runtime entry')\n",
+     "    for name in FIXED+['first-run/install.json']:\n",
+     "        src = root/'windows'/name if name in FIXED[1:] else root/name\n",
+     "        path = dest/name\n",
+     "        req(src.is_file() and src.resolve()==src and path.resolve()==path, 'Invalid file '+name)\n",
+     "        path.parent.mkdir(exist_ok=True,parents=True)\n",
+     "        if path.exists():\n",
+     "            req(sha(path.read_bytes())==sha(src.read_bytes()), 'Staged input changed, choose a new staging path: '+name)\n",
+     "        else:\n",
+     "            with path.open('xb') as handle:\n",
+     "                handle.write(src.read_bytes())\n",
+     "    print(f'PASS Living World {VERSION}, download mode, launcher SHA-256 {sha(launcher.read_bytes()).hex()}')\n",
+     "\n",
+     "if __name__=='__main__':\n",
+     "    cli=argparse.ArgumentParser(description=__doc__)\n",
+     "    cli.add_argument('root',type=Path)\n",
+     "    cli.add_argument('stage',type=Path)\n",
+     "    args=cli.parse_args()\n",
+     "    stage(args.root,args.stage)\n"
+    ]
+   ]
+  ]
+ },
+ "setup/verify.py": {
+  "sha256": "926ae1c2d35de98af2bb0bfaabc0fcf7cd4fe43458cde5f549cff6333dc106a3",
+  "changes": [
+   [
+    6,
+    7,
+    [
+     "def verify(stage,file,version,portable=False):\n"
+    ]
+   ],
+   [
+    28,
+    28,
+    [
+     "        req(wide(version+'.0') in section('.rsrc') and ('version=\"'+version+'.0\"').encode() in section('.rsrc'),'Wrong application version')\n"
+    ]
+   ],
+   [
+    30,
+    31,
+    [
+     "        app='LivingWorldLauncher\\\\app-'+version\n"
+    ]
+   ],
+   [
+    40,
+    41,
+    [
+     "        req(wide(app) in metadata and ('Install Living World '+version+' and Java 11').encode('utf-16le') in metadata,'Installed path or setup version mismatch')\n"
+    ]
+   ],
+   [
+    44,
+    48,
+    [
+     "            if not portable:\n",
+     "                so=Path(tmp)/'inf.so'\n",
+     "                subprocess.run(['gcc','-shared','-fPIC','-O2','-o',so,HERE/'inflate.c'],check=True)\n",
+     "                decoder=ctypes.CDLL(str(so)).decode_entry\n",
+     "                decoder.argtypes=[ctypes.c_char_p,ctypes.c_uint,ctypes.c_char_p,ctypes.c_uint]\n"
+    ]
+   ],
+   [
+    60,
+    63,
+    [
+     "                    if not portable:\n",
+     "                        dest=ctypes.create_string_buffer(sz)\n",
+     "                        req(decoder(data,n,dest,sz) and sha(dest.raw)==digest, 'Failed C inflate '+name)\n",
+     "                    raw=zlib.decompress(data,wbits=-15)\n",
+     "                    req(len(raw)==sz and sha(raw)==digest, 'Independent inflate '+name)\n"
+    ]
+   ],
+   [
+    70,
+    71,
+    [
+     "        engine='zlib' if portable else 'dual'\n",
+     "        print(f'PASS {len(names)} files matched staged data, {count} {engine} decompressions, {expanded} bytes')\n"
+    ]
+   ],
+   [
+    76,
+    76,
+    [
+     "    parser.add_argument('--portable',action='store_true',help='Validate a previously built installer with zlib only, without GCC')\n"
+    ]
+   ],
+   [
+    77,
+    78,
+    [
+     "    verify(args.stage,args.exe,VERSION,args.portable)\n"
+    ]
+   ]
+  ]
+ },
+ "setup/portable/pack.py": {
+  "sha256": "dc09963d1cadb51ed19e405c6b6b11f397b5b8839b479ec935330573d7036f58",
+  "changes": [
+   [
+    0,
+    0,
+    [
+     "#!/usr/bin/env python3\n",
+     "\"\"\"Package 0.2.9 using the prior release's fixed-size, unmodified C bootstrap.\n",
+     "For a clean C rebuild on Linux use ../build.py instead.\n",
+     "\"\"\"\n",
+     "import base64\n",
+     "import json\n",
+     "from pathlib import Path\n",
+     "from struct import pack\n",
+     "import sys\n",
+     "from zipfile import ZipFile\n",
+     "import zlib\n",
+     "\n",
+     "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))\n",
+     "import build\n",
+     "from build import FIXED, req, sha, wide\n",
+     "from runtime import previous, catalog\n",
+     "from verify import verify\n",
+     "\n",
+     "def produce(prior, stage, target):\n",
+     "    req(build.VERSION == '0.2.9', 'Only for the online 0.2.9 build')\n",
+     "    original, data, old_payload = previous(prior)\n",
+     "    req(sha((build.HERE/'setup.c').read_bytes()).hex()=='2bb2e2c7de46abecdd961dc01110a0fddc4e473e6af7f5842ffbc59748538026','Bootstrap source mismatch')\n",
+     "    req(sha((build.HERE/'inflate.c').read_bytes()).hex()=='c696e5d4d8233787143dd4403cd3decd879b574367e586bc06d3aeab323d3bc8','Decoder source mismatch')\n",
+     "    spec = json.loads((stage/'first-run/install.json').read_bytes())\n",
+     "    req((spec['schema'],spec['mode'],spec['channel'])==(1,'github','Stable'),'Expected Stable download edition')\n",
+     "    key = base64.b64decode(spec['publicKey'],validate=True)\n",
+     "    app = 'LivingWorldLauncher\\\\app-0.2.9-github-'+sha(key).hex()[:12]\n",
+     "    intro = ('Install Living World 0.2.9 and Java 11 for this Windows account?\\n\\n'\n",
+     "             'The launcher will download verified game files from GitHub for a new world. An internet connection is required.\\n\\n'\n",
+     "             'Close Living World before continuing. Existing worlds and saves are preserved.')\n",
+     "    with ZipFile(stage/FIXED[0]) as jar:\n",
+     "        req(b'app-0.2.9' in jar.read('lw/OfflineInstall.class'),'Installer path mismatch')\n",
+     "        runtime = {name:bytes.fromhex(digest) for digest,name in\n",
+     "                   (line.split('  ',1) for line in jar.read('runtime.sha256').decode().splitlines())}\n",
+     "    files = list(catalog(data))\n",
+     "    req([row[0] for row in files]==FIXED+['first-run/install.json']+sorted(runtime),'Bootstrap file list mismatch')\n",
+     "    # Compiled constants for the published stub. The code, headers, imports and\n",
+     "    # section sizes must remain identical. Only resources and payload data vary.\n",
+     "    req(max(len(row[0]) for row in files)==73,'Path width mismatch')\n",
+     "    content, blocks = [], []\n",
+     "    for name, start, size, plain, digest in files:\n",
+     "        path = stage/name\n",
+     "        req(path.resolve() == path and path.is_file(),'Unsafe or missing file '+name)\n",
+     "        raw = path.read_bytes()\n",
+     "        if name.startswith('runtime/'):\n",
+     "            req(sha(raw) == digest == runtime[name], 'Java file changed '+name)\n",
+     "        if sha(raw) == digest:\n",
+     "            block = old_payload[start:start+size]\n",
+     "        elif name.endswith('.jar'):\n",
+     "            block = raw\n",
+     "        else:\n",
+     "            codec=zlib.compressobj(6,zlib.DEFLATED,-15)\n",
+     "            block=min(raw,codec.compress(raw)+codec.flush(),key=len)\n",
+     "        content.append(raw)\n",
+     "        blocks.append(block)\n",
+     "    req(max(map(len,content)) == 94695027, 'Maximum file size mismatch')\n",
+     "    req(2*sum(map(len,content))+(50<<20) <= 310021018, 'Insufficient compiled free-space check')\n",
+     "    # Select raw storage for some small files instead of DEFLATE. All files\n",
+     "    # remain byte-identical after extraction. No filler or trailing bytes.\n",
+     "    gap = len(old_payload)-sum(map(len,blocks))\n",
+     "    req(0<=gap<=32768, 'Recompile from source for this payload size')\n",
+     "    choices = {0:()}\n",
+     "    for i,(raw,block) in enumerate(zip(content,blocks)):\n",
+     "        diff = len(raw)-len(block)\n",
+     "        if 0<diff<=gap and len(raw)<=32768:\n",
+     "            for size, idx in list(choices.items()):\n",
+     "                if size+diff<=gap:\n",
+     "                    choices.setdefault(size+diff,idx+(i,))\n",
+     "        if gap in choices:\n",
+     "            break\n",
+     "    req(gap in choices, 'Recompile from source for this package size')\n",
+     "    for idx in choices[gap]:\n",
+     "        blocks[idx]=content[idx]\n",
+     "    payload=b''.join(blocks)\n",
+     "    req(len(payload)==len(old_payload),'Invalid packed size')\n",
+     "    table=bytearray()\n",
+     "    offset=0\n",
+     "    for row,raw,block in zip(files,content,blocks):\n",
+     "        path=wide(row[0].replace('/','\\\\'))\n",
+     "        table.extend(pack('<III32s280s',offset,len(block),len(raw),sha(raw),path))\n",
+     "        offset+=len(block)\n",
+     "    meta=bytearray(data)\n",
+     "    meta[1394:1932]=wide(intro).ljust(1932-1394,b'\\0')\n",
+     "    meta[2254:2360]=wide(app).ljust(2360-2254,b'\\0')\n",
+     "    meta[4384:115840]=table\n",
+     "    meta[115840:]=sha(payload)\n",
+     "    req(len(meta)==len(data) and '0.2.8'.encode('utf-16le') not in meta,'Wrong metadata')\n",
+     "    rsrc=build.resources(163840,(stage/'LivingWorld.ico').read_bytes())\n",
+     "    req(len(rsrc)==15236 and original[122368:122368+1370]==build.imports(159744)[0],'Source or resource mismatch')\n",
+     "    result=bytearray(original)\n",
+     "    result[6144:6144+len(meta)]=meta\n",
+     "    result[123904:123904+len(rsrc)]=rsrc\n",
+     "    result[139776:139776+len(payload)]=payload\n",
+     "    req(result[:6144]==original[:6144] and len(result)==len(original),'Bootstrap changed')\n",
+     "    with target.open('xb') as out:\n",
+     "        out.write(result)\n",
+     "    print('PASS original Windows bootstrap unchanged, archived content SHA-256',sha(payload).hex())\n",
+     "    verify(stage,target,'0.2.9',portable=True)\n",
+     "\n",
+     "if __name__ == '__main__':\n",
+     "    import argparse\n",
+     "    cli=argparse.ArgumentParser(description=__doc__)\n",
+     "    cli.add_argument('prior',type=Path)\n",
+     "    cli.add_argument('stage',type=Path)\n",
+     "    cli.add_argument('target',type=Path)\n",
+     "    args=cli.parse_args()\n",
+     "    produce(args.prior,args.stage.resolve(),args.target)\n"
+    ]
+   ]
+  ]
+ }
+}
