@@ -10,7 +10,7 @@ The Windows EXE has no Authenticode signature and may show an unknown publisher 
 Get-FileHash -Algorithm SHA256 -LiteralPath .\Living-World-Setup-0.2.9-x64.exe
 ```
 
-Expected SHA-256 is `8952402787f67cdec64718f29c5a148698ca1864c412ee568b6a46cf21ba6304`.
+Expected SHA-256 is `ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe`.
 
 ## What changed
 
