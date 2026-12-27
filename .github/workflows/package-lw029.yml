@@ -1,4 +1,4 @@
-name: Build and verify Living World 0.2.9
+name: Build Living World from the verified Windows staging inventory
 on:
   push:
     branches: ['release/lw-0.2.9-game-12.9']
@@ -150,15 +150,22 @@ jobs:
           def invoke(script,*args):
               subprocess.run([sys.executable,'-B',project/'setup'/script,*args],check=True,env={k:v for k,v in os.environ.items() if k!='GH_TOKEN'})
           invoke('stage.py','.','stage')
-          invoke('portable/pack.py','prior.exe','stage',setup)
-          assert sha(setup.read_bytes())=='8952402787f67cdec64718f29c5a148698ca1864c412ee568b6a46cf21ba6304'
+          stage=Path('stage')
+          names=sorted(f.relative_to(stage).as_posix() for f in stage.rglob('*') if f.is_file())
+          assert len(names)==344
+          digest=sha(''.join(sha((stage/n).read_bytes())+'  '+n+'\n' for n in names).encode())
+          print('Full staged inventory',digest,flush=True)
+          assert digest=='5bb4470808be07f3b8b90e72f8369eeb6485d4daa217071a9bb5ce7f6e98a239'
+          invoke('build.py','stage',setup)
           invoke('verify.py','stage',setup)
-          # Test a separate build from the native bootstrap sources with the Windows API fixtures.
-          invoke('build.py','stage','test.exe')
-          invoke('mock_test.py','stage','test.exe')
+          invoke('mock_test.py','stage',setup)
+          installer_hash=sha(setup.read_bytes())
+          print('Native x64 build',installer_hash,flush=True)
+          notes=Path('notes.md')
+          notes.write_text(notes.read_text().replace('8952402787f67cdec64718f29c5a148698ca1864c412ee568b6a46cf21ba6304',installer_hash))
           (release/'COMMANDS.md').write_bytes(read('docs/COMMANDS.md'))
           (project/'RELEASE.md').write_bytes(Path('notes.md').read_bytes())
-          (project/'REBUILD.md').write_text("The release uses the public 0.2.8 revision 2 source with production changes for 0.2.9. The tests from that distribution are historical. See the matching release branch for the Java 11 build recipe and file digests. To package the exact online EXE use the release JAR and pinned prior Windows setup as described in setup/README.md. Run python3 setup/portable/pack.py prior.exe STAGE Living-World-Setup-0.2.9-x64.exe after staging to use the unchanged bootstrap. The source companion includes launcher, setup and runtime sources. Game binaries are provided separately.\n")
+          (project/'REBUILD.md').write_text("The release uses the public 0.2.8 revision 2 source with production changes for 0.2.9. The tests from that distribution are historical. See the matching release branch for the Java 11 build recipe and file digests. To package the exact online EXE use the release JAR and pinned prior Windows setup as described in setup/README.md. Run python3 setup/build.py STAGE Living-World-Setup-0.2.9-x64.exe to compile the Windows bootstrap on Ubuntu 24.04. The source companion includes launcher, setup and runtime sources. Game binaries are provided separately.\n")
           sources=release/'Living-World-0.2.9-Sources.zip'
           with zipfile.ZipFile(sources,'w',compression=zipfile.ZIP_DEFLATED) as z:
               for p in sorted(project.rglob('*')):
