@@ -59,19 +59,23 @@ jobs:
               sections[key.rstrip(b'\0')]=exe[ptr:ptr+sz]
           raw=sections[b'.rdata']
           packed=sections[b'.payload']
-          start=raw.index('LivingWorldLauncher.jar'.encode('utf-16le'))-44
+          start=raw.index('LivingWorldLauncher.jar\0'.encode('utf-16le'))-44
           assert hashlib.sha256(packed).digest() in raw
           stage=Path('app')
+          consumed=0
           for i in range(344):
               pos,sz,v,h,key=struct.unpack_from('<III32s280s',raw,start+i*324)
               name=key.decode('utf-16le').split('\0')[0].replace('\\','/')
               target=stage/name
               assert target.resolve().is_relative_to(stage.resolve())
+              assert pos==consumed and sz<=v and pos+sz<=len(packed),name
+              consumed+=sz
               b=packed[pos:pos+sz]
               if sz<v:b=zlib.decompress(b,-15)
               assert len(b)==v and hashlib.sha256(b).digest()==h
               target.parent.mkdir(exist_ok=True,parents=True)
               with target.open('xb') as f:f.write(b)
+          assert consumed==len(packed)
           names=sorted(f.relative_to(stage).as_posix() for f in stage.rglob('*') if f.is_file())
           assert len(names)==344
           assert sha(''.join(sha((stage/n).read_bytes())+'  '+n+'\n' for n in names).encode())=='5bb4470808be07f3b8b90e72f8369eeb6485d4daa217071a9bb5ce7f6e98a239'
