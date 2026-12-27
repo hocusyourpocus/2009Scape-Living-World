@@ -1,8 +1,15 @@
 # Living World — project changelog
 
-**History reviewed through December 26, 2026.**
+**History reviewed through December 27, 2026.**
 
 Living World began as a set of additions to a locally installed 2009Scape single-player game. It has grown into a local-world project with bot activity, economy and progression systems, bug fixes, client improvements and a separate Windows launcher. This is a retrospective of the development builds and testing records, not a list of published GitHub Releases or a claim that every requested feature is complete.
+
+## [V12.9 · Launcher 0.2.9 · Client V4 R3 · Cognitive Bots 1.6](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9)
+
+- New Windows installations receive the complete matched game. Existing Stable V12.8 worlds can update both JARs in one operation. Testing copies use the separate [Testing 2 release](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/releases/tag/lw-12.9-v4-r3-testing-2).
+- Added XP tracking and skill goals, a visible money pouch, UI scaling, camera options, improved menus, banking, skill guides, activity animations, chat wrapping and Taverley mapping. The launcher recognizes V4 for remembered graphics and bug screenshots.
+- Integrated the resident population, social and trading changes with the updated client. Adjust the target with `::worldbots 50` in a private world. Read [permissions and examples](docs/COMMANDS.md#set-the-world-bot-count).
+- Fixed Taverley walking time limits, the Waterbirth route choice and shared bank and pouch interactions. Read [the remaining coverage and performance limits](docs/TESTING-AND-KNOWN-ISSUES.md#v129-release-checks).
 
 ## [Launcher 0.2.8 revision 2](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8)
 

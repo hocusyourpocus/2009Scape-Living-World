@@ -110,3 +110,11 @@ Versions 0.2.4 and 0.2.5 were tested using actual native handlers and controlled
 The installer preserves the previous application. This version adds a separate embedded update verification key and keeps the original first-run package and signature. Compatibility checks protect modified installations, existing worlds and unsupported save formats. The [installation guide](INSTALLATION.md) covers the one-time upgrade, offline play and recovery.
 
 Revision 2 corrects the Windows exit status after moving a temporary shortcut into place. Setup keeps the old launcher folder and reuses the registered worlds.
+
+## Client V4 R3 and Launcher 0.2.9
+
+The [V12.9 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9) matches the client with its companion server. F6 toggles the money pouch, F7 opens the XP tracker and F8 opens display and interface preferences. The interface changes include skill goals, zoom and camera controls, scrollable menus, bank search and withdrawal history, skill guide navigation, chat wrapping and activity gestures. The Taverley chart is included. Other supported areas may show only locally observed terrain.
+
+The launcher recognizes the new pair by both file hashes. A fresh V12.9 world uses Stable sequence 1. A Testing copy of the same build uses sequence 2. The display adapter supports the V3 and V4 R3 builds. Existing 0.2.8 installations can verify the new launcher with their packaged public key. Reopen the desktop shortcut to use 0.2.9 after installation.
+
+[Installation and recovery](INSTALLATION.md) · [Command reference](COMMANDS.md) · [Test scope](TESTING-AND-KNOWN-ISSUES.md#v129-release-checks)

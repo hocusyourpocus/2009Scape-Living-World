@@ -4,22 +4,44 @@
 
 ## Install on a new Windows x64 PC
 
-1. Download [Living-World-Setup-0.2.8-r2-x64.exe](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-r2-game-12.8/Living-World-Setup-0.2.8-r2-x64.exe). This single file includes the launcher and its private Java 11 runtime. You can leave the other [release files](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8) on GitHub.
+1. Download [Living-World-Setup-0.2.9-x64.exe](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.9-game-12.9/Living-World-Setup-0.2.9-x64.exe). This single file includes the launcher and its private Java 11 runtime. You can leave the other [release files](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9) on GitHub.
 2. Verify the installer hash before running the EXE. Windows may show an unknown publisher warning because the installer is unsigned.
-3. Double-click the EXE. Confirm setup and let the launcher open. Leave the internet connected for the first game download. The launcher checks the signature and SHA-256 before creating a world. You can play offline afterward.
+3. Double-click the EXE. Confirm setup and let the launcher open. Leave the internet connected for the first game download. This creates a V12.9 world with Client V4 R3 and Cognitive Bots 1.6. The launcher checks the signature and SHA-256 before creating a world. You can play offline afterward.
 4. Select **Single Player → Start game**. The local server can take several minutes to start. The launcher window closes when the game window opens. Log out and choose **Quit** to save and stop the local server.
 
 ### Check the installer
 
 Open PowerShell in the download folder and run the following command.
 
-    Get-FileHash -Algorithm SHA256 -LiteralPath .\Living-World-Setup-0.2.8-r2-x64.exe
+    Get-FileHash -Algorithm SHA256 -LiteralPath .\Living-World-Setup-0.2.9-x64.exe
 
-The expected SHA-256 for this version is `4b23a1f06292521abbaa77bcddbf1617767671c7304f3a3b9f526fc1d001f50a`. If it differs, discard the download and fetch a fresh copy from the release page.
+The expected SHA-256 for this version is `ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe`. If it differs, discard the download and fetch a fresh copy from the release page.
 
 ## Upgrade an existing launcher
 
-Run revision 2 once if you have 0.2.7 or the first 0.2.8 installer. Both 0.2.8 builds share a version number, so the initial build will not automatically replace itself with this correction. Revision 2 prevents a false error after a successful Windows shortcut switch. Log out, quit and wait for the local server to stop. Back up your worlds, run the new EXE and open the updated shortcut. Existing registered worlds keep their game files, saves and settings. If a compatible game is detected on a fresh profile, you can import it or create a new world. To roll back the launcher, use the previous version’s installed Run-Living-World.cmd after closing all sessions. Keep your backups separate from the installation.
+Log out and quit. Wait for the local server to finish saving. Keep a separate backup of the whole world, including your settings and saves.
+
+| Starting point | What to do |
+| --- | --- |
+| Launcher 0.2.8 with a managed Stable V12.8 world | Open the launcher online. Allow the signed updates to finish. If automatic checks are off, choose **Updates → Update selected** for the game. Reopen the desktop shortcut to start 0.2.9. |
+| Launcher 0.2.7 or earlier, or a missing or disabled launcher update | Run the [0.2.9 installer](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.9-game-12.9/Living-World-Setup-0.2.9-x64.exe) once. Select the existing world and check **Updates**. |
+| Paused or imported world | Resume updates when ready. For an imported installation, select **Update selected** and confirm creation of a managed copy. |
+| Existing Testing clone | Keep the Testing channel selected for that clone. Testing 1 updates to Testing 2. A V12.8 Testing copy can take both signed steps. |
+| Private patches, mods or unknown files | The updater checks both installed JARs. If it declines a build, leave the original alone. Preserve a complete backup and use a separate supported copy. Avoid mixing individual JARs or overwriting played saves. |
+
+The EXE installs the launcher alongside prior versions. Existing registrations skip the fresh game download. The Stable game update starts from the published V12.8 pair with Client V3 and installs both new JARs in one managed copy. Manual V4 or 1.4/1.5/1.6 patch steps are unnecessary.
+
+For launcher recovery, close all sessions and open the prior version’s installed `Run-Living-World.cmd`. For game rollback and save recovery, see [Updates and saves](#updates-and-saves).
+
+## Set the population
+
+1. With the game stopped, select your private world in **Single Player** and open **World Settings**. Check **enable bots**. For an ordinary local character, also check **i want to cheat**. This grants access to other administrator commands, so use it only in a private offline world.
+2. Set **Legacy adventure bot cap** at least as high as the count you want. New worlds default to 100. Choose **Save world settings**, then start the game.
+3. Type `::worldbots 50` in chat and press **Enter**. Replace 50 with your target. After the world finishes loading, use `::worldbots` to see the saved target and the current count.
+
+The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit applies. Minigame participants count toward the same population. Schedules affect arrivals, and lowering the target lets current sessions finish. Use `::worldbots 0` to stop new arrivals. You can turn **i want to cheat** back off after the change saves.
+
+See [In-game commands](COMMANDS.md) for examples, aliases and required permissions.
 
 ## Remember HD or SD
 

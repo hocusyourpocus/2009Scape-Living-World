@@ -6,13 +6,30 @@ Living World is a single-player project built from the 2009Scape community proje
 
 ## Windows x64 download
 
-[**Download Living World 0.2.8 revision 2**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.8-r2-game-12.8/Living-World-Setup-0.2.8-r2-x64.exe) · [Release notes, checksums and source](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8)
+[**Living-World-Setup-0.2.9-x64.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.9-game-12.9/Living-World-Setup-0.2.9-x64.exe) · [Release notes and checksums](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9) · [In-game commands](docs/COMMANDS.md)
 
-Run the EXE and confirm setup. Java 11 is included. On a clean PC the launcher downloads the signed V12.8 game with client V3. Once your world is ready, select **Single Player → Start game**. No GitHub account is needed to install or play.
+**Living World V12.9** combines **Client V4 R3** and **Cognitive Bots 1.6**. One installer includes Launcher 0.2.9 and Java 11. New worlds download the signed game on first use. No GitHub account is required. You can play offline once the download finishes.
 
-Windows may display an unknown publisher warning because the installer is unsigned. See the [installation guide](docs/INSTALLATION.md) to verify SHA-256 before running it. Back up existing worlds before upgrading.
+- **New players** can [verify the EXE](docs/INSTALLATION.md#check-the-installer), run it, then select **Single Player → Start game**. Windows may show an unknown publisher warning because the EXE is unsigned.
+- **On Launcher 0.2.8**, log out, quit and back up your world. Open the launcher online with **Stable** selected. If needed, choose **Updates → Update selected**. Reopen the desktop shortcut for the new launcher. The game update replaces the client and server together.
+- **On older launchers**, run the new EXE once. [Read the upgrade guide](docs/INSTALLATION.md#upgrade-an-existing-launcher) for paused, imported or modified worlds. Keep your existing installation and saves.
 
-**Upgrading from 0.2.7 or the first 0.2.8 build** requires this installer once. Revision 2 corrects a false error after a successful Windows shortcut update. Afterward, the launcher checks for signed updates automatically. In **Updates**, choose which worlds to include, pause updates or roll back. [Learn how updates protect your saves](docs/INSTALLATION.md#updates-and-saves).
+## Change the world bot count
+
+1. With the game stopped, select your private world in **Single Player** and open **World Settings**. Check **enable bots**. For an ordinary local character, also check **i want to cheat**. This grants access to other administrator commands, so use it only in a private offline world.
+2. Set **Legacy adventure bot cap** at least as high as the count you want. New worlds default to 100. Choose **Save world settings**, then start the game.
+3. Type `::worldbots 50` in chat and press **Enter**. Replace 50 with your target. After the world finishes loading, use `::worldbots` to see the saved target and the current count.
+
+The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit applies. Minigame participants count toward the same population. Schedules affect arrivals, and lowering the target lets current sessions finish. Use `::worldbots 0` to stop new arrivals. You can turn **i want to cheat** back off after the change saves.
+
+[Browse all 358 command names and aliases](docs/COMMANDS.md) for syntax, permissions, examples and retired commands. Start with a modest population. Large populations can slow down the world.
+
+## What’s new in V12.9
+
+- **F6** toggles the money pouch. **F7** opens XP tracking and skill goals. **F8** opens interface preferences.
+- The client adds interface scaling, adjustable camera controls, scrollable context menus, improved banking, skill guides and chat wrapping.
+- Taverley Dungeon has a floor map. Other areas can show local terrain and supported exit previews. Coverage varies by location.
+- Shared residents participate in the economy, conversations, trading and activities. [Known limitations](docs/TESTING-AND-KNOWN-ISSUES.md#v129-release-checks) include long bot journeys and high-population delays.
 
 ## Features
 

@@ -4,6 +4,17 @@
 
 Snapshot reviewed December 26, 2026. The [live Testing repository issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue) is the source of current issue status. This is a public summary of historical QA, not an assertion that every issue is fixed or a new test run.
 
+## V12.9 release checks
+
+- Launcher 0.2.9 passed 47 signed first-run and registration checks, 45 world update and recovery checks, 26 automatic game update checks and 42 launcher update checks. A separate upgrade exercise used the shipping 0.2.8 revision 2 updater with the final signed launcher, a simulated release feed and a substitute shortcut. It retained the previous application, save, registry and HD choice.
+- [The release build](https://github.com/hocusyourpocus/2009Scape-Living-World/actions/runs/52147711163) checked all 344 installer files, both decompression paths and ten simulated setup scenarios. The Windows setup backend installed and reinstalled the staged files with a private profile. A hidden SD startup reached the local server, loaded all six plugins and shut down cleanly. This did not exercise a full interactive installer on another PC, audio, player login or HD rendering. Some Windows link tests could not run.
+- The [public Testing upgrade](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/actions/runs/52147135151) passed on Windows using the original 0.2.8 updater. The checks cover automatic discovery, the V12.8 path through Testing 1, file preservation, repeat checks, rollback and restoration of newer progress.
+- In the paired client and server evaluation, 63 of 67 cases passed and four were partial. Windows 125% scaling was exercised. The 100% and 150% checks, physical 720p exclusive fullscreen, broader dungeon access checks and full sign-off remain open.
+- A two-hour monitored run with 500 residents and two clients completed. Two checks needed intervention. The 95th-percentile server tick interval increased from 640 ms in the quieter run to 1,127 ms with 500 residents. Start small and monitor response time.
+- The Taverley entrance worked for the player. Long-distance bot travel remains unreliable. Only five arrivals were recorded across 101 observed Taverley-bound starts, with 85 death interruptions. Local maps can be incomplete.
+
+[Installation](INSTALLATION.md) · [Commands](COMMANDS.md) · [Report a problem](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose)
+
 ## 1. GitHub issue inventory
 
 At review, the Testing repository contained **20 issues: 11 closed, 9 open**. The V10.10 maintenance patch addressed many of the original tester reports. Resolved reports sometimes have remaining validation outside the reported symptom. Partial fixes intentionally remain open.

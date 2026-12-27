@@ -127,3 +127,8 @@ The 30-, 90- and 365-day market experiments were abstract planning models, not a
 - [Latest stable release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/latest)
 - [Live issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues)
 
+## V12.9 and Cognitive Bots 1.6
+
+This release integrates Client V4 R3, the companion server and local resident behavior. Residents can participate in trading, social activity and minigames within a shared world population. Adjust the saved population target using [the world bot command](COMMANDS.md#set-the-world-bot-count). Use `::worldbots` to compare the target with the current population, including participants in activities.
+
+The update adjusts long-walk time budgets, treats moving residents as busy for trading and corrects Waterbirth route selection. Combat and environmental hazards still affect residents. Long trips across White Wolf Mountain can end in death. Large populations can also increase server tick times. See [V12.9 release checks](TESTING-AND-KNOWN-ISSUES.md#v129-release-checks).

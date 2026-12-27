@@ -21,6 +21,17 @@ Keep these names and repository addresses compatible with installed launchers. S
 - [ ] Prepare the release notes and source companion. The Windows installer is not presently code-signed, so disclose that clearly.
 - [ ] Prepare a draft release with the matching assets. Publish only when the package is approved for the intended audience.
 
+## Launcher 0.2.9 and game V12.9
+
+Keep the [V12.9 Stable release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9) and its exact tag `lw-0.2.9-game-12.9` intact. The online EXE includes Java 11 and looks up that tag for first-run installation. The three separate signatures cover the base package, launcher and game update. The Windows EXE itself is unsigned.
+
+| Channel | Source | Target |
+| --- | --- | --- |
+| Stable | Public V12.8, sequence 0 | V12.9, sequence 1 |
+| Testing | V12.8 Bot Fixes Testing 1, sequence 1 | [V12.9 Testing 2](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/releases/tag/lw-12.9-v4-r3-testing-2), sequence 2 |
+
+The two channels use the same payload and separate signed manifests. Stable sequence 1 is the next public baseline. Testing sequence 2 is the next preview baseline. Start from the corresponding published game, verify both JAR hashes and advance the correct sequence. Keep older required releases online. Use a launcher version above 0.2.9 and new tags for future updates. The examples below describe the previous release cycle.
+
 ## Launcher 0.2.8 revision 2 and game V12.8
 
 Keep [the published release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8) and its nine matching files together. The Windows installer looks up the exact stable tag `lw-0.2.8-r2-game-12.8` through the public API. A draft or prerelease cannot serve new profiles.
