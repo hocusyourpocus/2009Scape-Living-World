@@ -109,6 +109,10 @@ public final class DungeonTest {
         check("Upper-floor dungeon opens on its own floor",mode==LOCAL&&plane==2&&floor==2&&current().whole&&current().covers(px,pz));
         check("Upper-floor dungeon is named",name(px,pz).equals("God Wars Dungeon"));
         captured("godwars");
+        stand(1760,5185,0);
+        check("The mole lair leaves out its unrelated neighbours",name(px,pz).equals("Falador Mole Lair")
+            &&current().whole&&current().x==1728&&current().z==5120&&current().w==64&&current().h==128);
+        captured("mole");
         stand(2884,9797,0);
         check("Taverley keeps its own chart",mode==TAVERLEY);
         stand(3207,3222,1);

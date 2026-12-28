@@ -17,4 +17,4 @@ Known limits: places not in `names.txt` are titled "Dungeon map" or "Area map"; 
 
 Windows play-test: compile `windows/WinCheck.java` against the new client into `windows/tool`, put `client.jar` and a finished `maptester.json` beside `Run.ps1`, then `Run.ps1 TEST_WORLD JAVA_11_HOME`. It works on a copy.
 
-Two builds are not byte-identical: the client paints ground with a small random tint, so a few chart colours shift by one step (8 of 255). Shapes, names and ways out are the same. Ship the exact `client.jar` that was tested.
+Two builds are not byte-identical: the client picks a slightly random brightness at start, so some chart colours shift by one step (8 of 255). Shapes, names and ways out are the same. Ship the exact `client.jar` that was tested.

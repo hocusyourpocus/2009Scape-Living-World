@@ -80,6 +80,8 @@ public final class DungeonAtlasBuild {
             if(surface(rx,rz))continue;
             byte[] terrain=open("m"+rx+"_"+rz,null);
             if(terrain==null || terrain.length==0)continue;
+            // The client tints the ground at random. Leave that out of the chart.
+            SceneGraph.anInt2293=SceneGraph.anInt4272=0;
             try { CandidateScenes.load(rx,rz,terrain); }
             catch(RuntimeException bad) { failed++; System.out.println("Unreadable terrain "+rx+"_"+rz); continue; }
             try {

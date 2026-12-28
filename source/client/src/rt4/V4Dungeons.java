@@ -40,10 +40,29 @@ final class V4Dungeons {
             return from==null?0:data[from+(z&63)*64+(x&63)]&255;
         }
         /** Unrelated squares are often packed side by side, and some are filled to the
-         * edge. A filled edge only continues into a square that is filled there too. */
+         * edge. A filled edge only continues into a square that is filled there too,
+         * with some of the same floor on both sides. */
         boolean joined(int x,int z,int i,int j,int p) {
-            if(x>>6!=i>>6 && filled(x>>6,z>>6,p,i>x?1:0)!=filled(i>>6,z>>6,p,i>x?0:1))return false;
-            return z>>6==j>>6 || filled(x>>6,z>>6,p,j>z?3:2)==filled(x>>6,j>>6,p,j>z?2:3);
+            if(x>>6!=i>>6 && !open(Math.min(x,i)>>6,z>>6,p,true))return false;
+            return z>>6==j>>6 || open(x>>6,Math.min(z,j)>>6,p,false);
+        }
+        final HashMap<Integer,Boolean> borders=new HashMap<>();
+        /** Whether a square continues into its eastern, else northern, neighbour. */
+        boolean open(int rx,int rz,int p,boolean east) {
+            return borders.computeIfAbsent(p<<17|rx<<9|rz<<1|(east?1:0),k->{
+                int nx=east?rx+1:rx,nz=east?rz:rz+1;
+                boolean full=filled(rx,rz,p,east?1:3);
+                if(full!=filled(nx,nz,p,east?0:2))return false;
+                if(!full)return true;
+                int alike=0;
+                for(int i=0;i<64;i++) {
+                    int a=palette[east?at(rx*64+63,rz*64+i,p):at(rx*64+i,rz*64+63,p)];
+                    int b=palette[east?at(nx*64,nz*64+i,p):at(nx*64+i,nz*64,p)];
+                    if(Math.abs((a>>16&255)-(b>>16&255))<=16 && Math.abs((a>>8&255)-(b>>8&255))<=16
+                            && Math.abs((a&255)-(b&255))<=16)alike++;
+                }
+                return alike>=16;
+            });
         }
         final HashMap<Integer,Boolean> edges=new HashMap<>();
         /** Sides are west, east, south, north. */

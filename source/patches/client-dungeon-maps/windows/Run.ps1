@@ -1,10 +1,11 @@
 # Play-tests the packed client on Windows against a disposable copy of a test world.
-# Run.ps1 SOURCE_WORLD JAVA_HOME. Everything is written beside this script.
-param([string]$source,[string]$javaHome)
+# Run.ps1 SOURCE_WORLD JAVA_HOME [SERVER_JAR]. Everything is written beside this script.
+param([string]$source,[string]$javaHome,[string]$serverJar)
 $ErrorActionPreference='Stop'
 $here=$PSScriptRoot;$w="$here\world";$java="$javaHome\bin\java.exe"
 if(Get-NetTCPConnection -State Listen -EA 0|?{$_.LocalPort -in 43594,43595}){throw 'Game port in use'}
 if(!(Test-Path $w)){robocopy $source $w /E /XD home logs /NFL /NDL /NJH /NJS|Out-Null;if($LASTEXITCODE -ge 8){throw 'Copy failed'}}
+if($serverJar){Copy-Item $serverJar "$w\server.jar" -Force}
 Copy-Item "$here\client.jar" "$w\client.jar" -Force
 Copy-Item "$here\maptester.json" "$w\data\players\maptester.json" -Force
 New-Item -ItemType Directory -Force "$w\home","$w\data\logs","$here\results"|Out-Null

@@ -56,6 +56,7 @@ public class WinCheck {
         boolean dungeon=name!=null;
         check(label,open()&&V4Map.mode==mode&&(!dungeon||V4Map.local.whole&&V4Map.local.covers(x,z)&&name.equals(V4Dungeons.name(x,z)))
             &&(sx==0||V4Map.surfaceX==sx&&V4Map.surfaceZ==sz));
+        if(label.equals("Falador Mole Lair"))check("the mole lair leaves out its neighbours",V4Map.local.w==64&&V4Map.local.h==128);
         shot(label);
         if(sx!=0){
             click(V4Map.buttonX(5)+8,18);Thread.sleep(700);check(label+": Surface button",V4Map.browsingSurface&&open());shot(label+"-surface");
@@ -83,11 +84,12 @@ public class WinCheck {
         visit("Varrock Sewers",3237,9860,0,3,"Varrock Sewers",3236,3458);
         visit("Brimhaven Dungeon",2713,9565,0,3,"Brimhaven Dungeon",2745,3152);
         visit("Falador Mole Lair",1760,5185,0,3,"Falador Mole Lair",0,0);
-        visit("God Wars Dungeon",2882,5310,2,3,"God Wars Dungeon",2915,3746);
         visit("Taverley Dungeon",2884,9800,0,2,null,0,0);
         visit("Lumbridge",3222,3218,0,1,null,0,0);
         visit("Upstairs in Lumbridge",3207,3222,1,3,null,0,0);
         check("upstairs keeps the nearby map",V4Map.local==null||!V4Map.local.whole);
+        // Last, because its monsters attack and the game keeps the map shut in combat.
+        visit("God Wars Dungeon",2882,5310,2,3,"God Wars Dungeon",2915,3746);
     }
     public static void main(String[] a)throws Exception{
         run=a[0];out=a[1];new File(out).mkdirs();
