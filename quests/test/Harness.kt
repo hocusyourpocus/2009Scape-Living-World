@@ -176,7 +176,7 @@ object Main {
     @JvmStatic fun main(a: Array<String>) {
         val want = (System.getProperty("lwq.only") ?: "").split(",").filter { it.isNotBlank() }
         core.Server.main(arrayOf())
-        Thread { var last = -1; while (true) { Thread.sleep(8000); if (GameWorld.ticks == last) { println("LWQ STALLED"); Thread.sleep(200); Runtime.getRuntime().halt(3) }; last = GameWorld.ticks } }.apply { isDaemon = true }.start()
+        Thread { var last = -1; while (true) { Thread.sleep(8000); if (GameWorld.ticks == last && System.getProperty("lwq.dump") == null) { println("LWQ STALLED"); Thread.sleep(200); Runtime.getRuntime().halt(3) }; last = GameWorld.ticks } }.apply { isDaemon = true }.start()
         GameWorld.Pulser.submit(object : Pulse(1) {
             var up = 0; var list: Iterator<QuestTest>? = null; var t: T? = null; var cur: QuestTest? = null; var good = 0; var bad = 0; var began = 0L
             override fun pulse(): Boolean {
