@@ -1,9 +1,11 @@
 # Virus scan results
 
-The files attached to the six Living World releases were scanned on 28 December 2026 (UTC).
+The files attached to Living World releases were scanned on 28 December 2026 (UTC). Results for [Game 12.11](#game-1211) and [Game 12.10](#game-1210) come first, followed by the six earlier releases.
 
-- **ClamAV** reported no detections in any of the 44 files.
-- **VirusTotal**, which runs many antivirus engines, had 5 to 8 engines flag each of the four setup EXEs. One engine flagged the Testing 1 update. None flagged the game downloads. **We believe the setup EXE detections are false positives.** See [the reasons](#why-we-believe-these-are-false-positives) and [VirusTotal results](#virustotal-results).
+- **Game 12.11:** no VirusTotal engine flagged any of the six files. Microsoft Defender on a Windows PC found nothing.
+- **Game 12.10:** 6 of 57 VirusTotal engines flagged the 0.2.10 setup EXE. None flagged the game update.
+- **Earlier releases, ClamAV:** no detections in any of the 44 files.
+- **Earlier releases, VirusTotal:** 5 to 8 engines flagged each of the four setup EXEs. One engine flagged the Testing 1 update. None flagged the game downloads. **We believe the setup EXE detections are false positives.** See [the reasons](#why-we-believe-these-are-false-positives) and [VirusTotal results](#virustotal-results).
 
 No scan can guarantee that a file is safe. Use the steps below to check your own download.
 
@@ -24,6 +26,34 @@ The setup EXEs are unsigned, so Windows may show an unknown publisher warning. Y
 
 Each link opens the public report. Counts cover the engines that gave a verdict. Engines that timed out, failed or don't support the file type are left out. Reports can change when files are scanned again.
 
+### Game 12.11
+
+These are all the files in the [12.11 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.11). It has no setup EXE.
+
+| File | What it is | Flagged by | SHA-256 |
+| --- | --- | --- | --- |
+| [payload.zip](https://www.virustotal.com/gui/file/54f81aa991269d3ba1973db314094b601ef0807b46c8aa17c098357b57e11e79) | The game update | 0 of 51 | `54f81aa991269d3ba1973db314094b601ef0807b46c8aa17c098357b57e11e79` |
+| [Living-World-Fast-Forward-12.11.cmd](https://www.virustotal.com/gui/file/fecbb990ae2c42e5957e94b8f7acb59766ca22853f7e5657b89afe288af7bace) | Optional fast-forward tool | 0 of 62 | `fecbb990ae2c42e5957e94b8f7acb59766ca22853f7e5657b89afe288af7bace` |
+| [Living-World-12.11-Game-Sources.zip](https://www.virustotal.com/gui/file/31e5f0c45021be7c7fec81e5469947b1b674e7e00523d544821baac33efeb98f) | Source files | 0 of 65 | `31e5f0c45021be7c7fec81e5469947b1b674e7e00523d544821baac33efeb98f` |
+| [manifest.json](https://www.virustotal.com/gui/file/c48d57aec8011b8112a66460db3cc02a9892a3efbfbe848318afb30822b736c0) | Update details | 0 of 60 | `c48d57aec8011b8112a66460db3cc02a9892a3efbfbe848318afb30822b736c0` |
+| [manifest.sig](https://www.virustotal.com/gui/file/9aa1a1c9c1d0033bd9fe746ad0cd90045ffb324a641a3a9fb632d1df1af5491a) | Signature | 0 of 61 | `9aa1a1c9c1d0033bd9fe746ad0cd90045ffb324a641a3a9fb632d1df1af5491a` |
+| [SHA256SUMS.txt](https://www.virustotal.com/gui/file/5af7e3cb41d1e1a24f9a4a6ff4c6b5bfbbf915f12c355529640ed40a5a7a147f) | Checksums | 0 of 58 | `5af7e3cb41d1e1a24f9a4a6ff4c6b5bfbbf915f12c355529640ed40a5a7a147f` |
+
+Microsoft Defender on a Windows PC also found nothing in these files before they were published.
+
+### Game 12.10
+
+These are the setup EXE and game update from the [12.10 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10).
+
+| File | Flagged by | Detections |
+| --- | --- | --- |
+| [Living-World-Setup-0.2.10-x64.exe](https://www.virustotal.com/gui/file/88dc960d01394ba6634dd5baaf9ee57ba0b9d327d37aeca6b43de96f3bb69366) | 6 of 57 | Bkav (W32.Malware.8413AC7A), Elastic (malicious (high confidence)), APEX (Malicious), Trapmine (malicious.high.ml.score), Gridinsoft (Trojan.Heur!.02212123), Microsoft (Trojan:Win32/Wacatac.C!ml) |
+| [payload.zip (12.10 update)](https://www.virustotal.com/gui/file/6a77385228202ac9a3dfa721f28e8a5d360cb271917f7fbdea6fbd0bc310a5d5) | 0 of 51 | None |
+
+We believe the setup EXE detections are false positives. They are generic or machine-learning verdicts on an unsigned installer, and all six engines also flagged the 0.2.9 setup EXE.
+
+### Earlier releases
+
 | File | Flagged by | Detections |
 | --- | --- | --- |
 | [Living-World-Setup-0.2.9-x64.exe](https://www.virustotal.com/gui/file/ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe) | 7 of 70 | Bkav (W32.Malware.ECA8ED94), Elastic (malicious (high confidence)), Symantec (ML.Attribute.HighConfidence), APEX (Malicious), Trapmine (malicious.high.ml.score), Gridinsoft (Trojan.Heur!.02212123), Microsoft (Trojan:Win32/Wacatac.C!ml) |
@@ -37,7 +67,7 @@ Each link opens the public report. Counts cover the engines that gave a verdict.
 
 ### Why we believe these are false positives
 
-This covers the four setup EXEs. It is our judgement and Microsoft has not confirmed it. It is based on these checks:
+This covers the four setup EXEs in the earlier releases. It is our judgement and Microsoft has not confirmed it. It is based on these checks:
 
 - The detections are mostly generic or machine-learning verdicts on an unsigned installer with an uncommon format.
 - Compiling the 0.2.9 setup program from the source archive in that release, and repacking the files taken from the EXE, gave a byte-for-byte identical EXE. The three older EXEs did not reproduce exactly. Their compiled code differs, possibly because of a different compiler version. This has not been confirmed.
