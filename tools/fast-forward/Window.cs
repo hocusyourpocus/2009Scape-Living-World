@@ -74,7 +74,7 @@ public sealed class Window : Form
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
-        Caption("LIVING WORLD     /     GAME 12.10", 21, 23, 10, Gold, true);
+        Caption("LIVING WORLD     /     GAME " + FastForward.Game, 21, 23, 10, Gold, true);
         Caption(undo ? "Undo fast-forward" : "Fast-forward a world", 47, 45, 23, Paper, true);
         Caption(undo ? "Restore the original database only if this world is unchanged since the run."
                      : "Advance resident schedules, skills and trade. Player characters and orders stay intact.",
@@ -137,10 +137,10 @@ public sealed class Window : Form
         int hours = FastForward.ParseHours(duration.Text);
         preview.Text = hours > 0 ? FastForward.Duration(hours) : "Enter a positive whole duration";
         var w = worlds.SelectedItem as World;
-        start.Enabled = hours > 0 && w != null && w.releaseVersion == "12.10";
-        if (w != null) status.Text = w.releaseVersion == "12.10"
+        start.Enabled = hours > 0 && w != null && w.releaseVersion == FastForward.Game;
+        if (w != null) status.Text = w.releaseVersion == FastForward.Game
             ? "Close the game and launcher first. A full backup is made before saving."
-            : "Update this world to Game 12.10 in the launcher first.";
+            : "Update this world to Game " + FastForward.Game + " in the launcher first.";
     }
 
     async void Begin(object sender, EventArgs e)

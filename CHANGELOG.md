@@ -10,6 +10,12 @@ Living World began as a set of additions to a locally installed 2009Scape single
 - The world map shows the whole connected dungeon, with names for 55 places and a Surface button at 191 ways out.
 - New worlds, and worlds in their first 24 hours, start with 900 beginner residents at the default bot limit. Older worlds with residents don't change.
 
+## 12.12 · Optional Windows fast-forward
+
+- Rebuilt the standalone [fast-forward application](README.md#optional-world-fast-forward) for 12.12 worlds. The earlier EXE only accepts 12.10.
+- It recognizes the save format that 12.11 introduced for interrupted saves, and asks you to start and close the world normally first.
+- [Build instructions and verification](tools/fast-forward/README.md) list the Windows and server tests.
+
 ## [12.11](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.11)
 
 - Added 7 playable quests: Icthlarin's Little Helper, A Tail of Two Cats, Meeting History, Eadgar's Ruse, Fairytale I, The Feud and Shadow of the Storm.

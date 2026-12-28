@@ -70,7 +70,7 @@ class Tests
             Directory.CreateDirectory(Path.GetDirectoryName(target));
             File.Copy(Path.Combine(input,rel), target);
         }
-        Register("12.10",folder);
+        Register(FastForward.Game,folder);
         using (var database = new WorldDB(db))
         {
             database.Run("INSERT INTO player_offers (uid,player_uid,item_id,amount_total,amount_complete,offered_value,is_sale) VALUES(-17,-1,1511,777,3,211,1)");
@@ -87,7 +87,7 @@ class Tests
             for (int i=0;i<good.Length;i++) Check(FastForward.ParseHours(good[i])==hours[i], "duration " + good[i]);
             foreach (var bad in new[] {"","0","0d","-1","1.5h","1m","2h 0d","1 day!","12345678d","555556h","365y",new string('1',121)})
                 Check(FastForward.ParseHours(bad)==0, "reject duration " + bad.Substring(0, Math.Min(10,bad.Length)));
-            if(args.Length==0) { Console.WriteLine("Duration tests only. Supply a small closed 12.10 test world for integration."); return 0; }
+            if(args.Length==0) { Console.WriteLine("Duration tests only. Supply a small closed " + FastForward.Game + " test world for integration."); return 0; }
             Setup(Path.GetFullPath(args[0]));
             Console.WriteLine("Disposable test files in " + root);
             string original = Digest(db), save = Digest(player), server = Digest(jar);
@@ -106,11 +106,14 @@ class Tests
                 field.Text="3d 6h";
                 Check(review.Enabled, "valid duration enables review");
             }
-            Register("12.9", folder);
-            Refuse("wrong release","Game 12.10",Day);
-            Register("12.10",root);
+            foreach (var old in new[] {"12.9","12.10","12.11"})
+            {
+                Register(old, folder);
+                Refuse("wrong release " + old,"Game " + FastForward.Game,Day);
+            }
+            Register(FastForward.Game,root);
             Refuse("out of tree","local world",Day);
-            Register("12.10",folder);
+            Register(FastForward.Game,folder);
             using (File.Open(Path.Combine(data,"launcher.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None))
                 Refuse("open launcher","Close Living World",Day);
             using (File.OpenRead(db)) Refuse("busy economy","Close Living World",Day);
@@ -127,12 +130,18 @@ class Tests
             File.Delete(jar);
             File.Move(jar+".good",jar);
             File.Copy(db,db+".good");
-            using (var database = new WorldDB(db)) database.Run("CREATE TABLE hybrid_profiles_v1 (k TEXT,state TEXT)");
-            Refuse("unmerged rows","Unmerged",Day);
-            File.Copy(db+".good",db,true);
-            using (var database = new WorldDB(db)) database.Save("LW-ROWS-1:3:{}");
-            Refuse("interrupted save","Interrupted",Day);
-            File.Copy(db+".good",db,true);
+            foreach (var table in new[] {"hybrid_profiles_v1","hybrid_base_v2"})
+            {
+                using (var database = new WorldDB(db)) database.Run("CREATE TABLE " + table + " (k TEXT,state TEXT)");
+                Refuse("unmerged " + table,"Unmerged",Day);
+                File.Copy(db+".good",db,true);
+            }
+            foreach (var mark in new[] {"LW-ROWS-1:","LW-ROWS-2:"})
+            {
+                using (var database = new WorldDB(db)) database.Save(mark + "3:{}");
+                Refuse("interrupted save " + mark,"Interrupted",Day);
+                File.Copy(db+".good",db,true);
+            }
             using (var database = new WorldDB(db)) database.Run("INSERT INTO bot_offers(item_id,amount) VALUES(1000,-1)");
             Refuse("negative amounts","Invalid stock",Day);
             File.Copy(db+".good",db,true);

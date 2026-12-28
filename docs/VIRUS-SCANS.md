@@ -3,6 +3,7 @@
 The files attached to Living World releases were scanned on 28 December 2026 (UTC). Results for [Game 12.12](#game-1212), [12.11](#game-1211) and [12.10](#game-1210) come first, followed by the six earlier releases.
 
 - **Game 12.12:** no VirusTotal engine flagged any of the six files. Microsoft Defender on a Windows PC found nothing.
+- **Optional fast-forward EXE for 12.12:** 2 of 69 VirusTotal engines flagged it, including Microsoft. Microsoft Defender on a Windows PC found nothing. See [the details](#fast-forward-exe-for-1212).
 - **Game 12.11:** no VirusTotal engine flagged any of the six files. Microsoft Defender on a Windows PC found nothing.
 - **Game 12.10:** 6 of 57 VirusTotal engines flagged the 0.2.10 setup EXE. None flagged the game update.
 - **Earlier releases, ClamAV:** no detections in any of the 44 files.
@@ -41,6 +42,16 @@ These are all the files in the [12.12 release](https://github.com/hocusyourpocus
 | [SHA256SUMS.txt](https://www.virustotal.com/gui/file/ee861835e94fc566b9139d765a14a744daa75bf1c6f93826ef887fd66a709f1b) | Checksums | 0 of 61 | `ee861835e94fc566b9139d765a14a744daa75bf1c6f93826ef887fd66a709f1b` |
 
 Microsoft Defender on a Windows PC also found nothing in these files before they were published.
+
+### Fast-forward EXE for 12.12
+
+This is [tools/Living-World-Fast-Forward.exe](../tools/fast-forward/README.md) in this repository. It is not attached to a release.
+
+| File | Flagged by | Detections | SHA-256 |
+| --- | --- | --- | --- |
+| [Living-World-Fast-Forward.exe](https://www.virustotal.com/gui/file/210cfed8ecf8a06bb596da81d99de83c55f2e50a45ddedef27f08747b95df8ce) | 2 of 69 | APEX (Malicious), Microsoft (Trojan:Win32/Wacatac.C!ml) | `210cfed8ecf8a06bb596da81d99de83c55f2e50a45ddedef27f08747b95df8ce` |
+
+We believe these are false positives. The EXE is new and unsigned, and Microsoft's name ends in `!ml`, which marks a machine-learning match. The [source and build steps](../tools/fast-forward/README.md#rebuild-and-test) produce this exact file. Microsoft Defender on a Windows PC found nothing in it on 28 December 2026, but Defender on your PC may still warn about it or block it. If it does, don't turn off your antivirus.
 
 ### Game 12.11
 
