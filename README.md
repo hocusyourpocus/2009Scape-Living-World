@@ -6,14 +6,14 @@ Living World is a single-player project built from the 2009Scape community proje
 
 ## Windows x64 download
 
-[**Living-World-Setup-0.2.10-x64.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.10/Living-World-Setup-0.2.10-x64.exe) · [12.10 release notes, checksums and scan results](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) · [Optional fast-forward tool](#optional-world-fast-forward) · [In-game commands](docs/COMMANDS.md)
+[**Living-World-Setup-0.2.10-x64.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.10/Living-World-Setup-0.2.10-x64.exe) · [12.12 release notes](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12) · [Installer checksum and scan results](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) · [Optional fast-forward tool](#optional-world-fast-forward) · [In-game commands](docs/COMMANDS.md)
 
-**Living World 12.10** includes Launcher 0.2.10, Client V4 R3 and Cognitive Bots 1.8. The optional fast-forward tool requires a world updated to **12.10**.
+**Living World 12.12** includes Launcher 0.2.10, Client V4 R3 with whole-dungeon maps, and Cognitive Bots 1.8. If you play 12.11, please update. It can lose character progress after a quick logout on Windows, and 12.12 fixes that.
 
-- **New players** can run the setup EXE, which includes Java 11. Stay online for the initial game download and the 12.10 update. After setup you can play offline.
+- **New players** can run the setup EXE, which includes Java 11. Stay online for the initial game download and the 12.12 update. After setup you can play offline.
 - **Existing players** should log out, close the game and let the server save. Select **Updates → Stable → Update selected** if needed. After the launcher updates, close and reopen it from the desktop shortcut. Play the updated world once and exit normally before using fast-forward.
 
-The installer is unsigned. Windows may show an unknown publisher warning. Check the [12.10 release notes](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) for the installer hash and antivirus findings. Keep your antivirus enabled. [Earlier 0.2.9 scan results](docs/VIRUS-SCANS.md) apply only to that installer.
+The installer is unsigned. Windows may show an unknown publisher warning. Check the [12.10 release notes](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) for the installer hash and antivirus findings. Keep your antivirus enabled. See [all virus scan results](docs/VIRUS-SCANS.md).
 
 ## Change the world bot count
 
@@ -29,7 +29,13 @@ The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit 
 
 [**Download Living-World-Fast-Forward.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/raw/refs/heads/main/tools/Living-World-Fast-Forward.exe) · [Source, build steps and test results](tools/fast-forward/README.md)
 
-This optional Windows x64 app advances **one local Game 12.10 world**. It runs separately from the launcher and automatic updates. The EXE replaces the batch tool. No script, installation or administrator access is needed.
+**Each tool works with one game version** and refuses the others:
+
+- **12.12 worlds:** use [Living-World-Fast-Forward-12.12.cmd](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.12/Living-World-Fast-Forward-12.12.cmd). Close the game and launcher, double-click it and follow the questions in its window. It makes a backup and includes an undo.
+- **12.11 worlds:** update to 12.12 first.
+- **12.10 worlds:** use the EXE above and the steps below.
+
+The EXE is an optional Windows x64 app that advances **one local Game 12.10 world**. It runs separately from the launcher and automatic updates. No script, installation or administrator access is needed.
 
 1. Play the updated world once. Close the game and launcher and wait for the server to finish saving. After a crash, start the world in 12.10 and exit normally first.
 2. Double-click the EXE, select your world and enter the time to add. Use positive whole units. A number alone means days.
@@ -52,6 +58,10 @@ The tool verifies a complete backup and simulates play sessions on a copy. It us
 The optional EXE is unsigned. Its SHA-256 is `701fe1b1f8c2c0cb5cfbb1cd1ee8817251a2464199f49b5cce74cec7b0d3499e`.
 
 ## Release highlights
+
+[12.12](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12) shows whole dungeons on the world map, starts new worlds with 900 beginner residents and fixes character saves that could fail on Windows in 12.11.
+
+[12.11](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.11) adds 7 more playable quests and much shorter save pauses in large worlds.
 
 [12.10](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) adds resident goals and shopping, expanded exchange production, 18 playable quests and shorter save pauses in large worlds.
 
@@ -94,7 +104,7 @@ All public bug and feature reports should go through Testing so feedback stays t
 
 ## Attribution and distribution
 
-The [12.10 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) includes source archives for the game changes and launcher. The V12.9 client and server source is in [source](source/README.md) under [AGPL-3.0](LICENSE). That folder explains which 2009Scape versions it starts from and what is not included.
+The [12.12 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12) includes the source for the game changes, and the [12.10 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) includes the source for Launcher 0.2.10. The V12.9 client and server source is in [source](source/README.md) under [AGPL-3.0](LICENSE). That folder explains which 2009Scape versions it starts from and what is not included.
 
 The project builds on the open-source [2009Scape server](https://gitlab.com/2009scape/2009scape), which is licensed under [AGPL-3.0](https://gitlab.com/2009scape/2009scape/-/blob/master/LICENSE), and retains applicable upstream attribution and notices. Individual components may have separate licensing terms. Release only materials that can be redistributed under their applicable terms. The launcher distribution is accompanied by runtime notices and corresponding source materials.
 

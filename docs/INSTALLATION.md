@@ -6,7 +6,7 @@
 
 1. Download [Living-World-Setup-0.2.10-x64.exe](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.10/Living-World-Setup-0.2.10-x64.exe). This single file includes the launcher and its private Java 11 runtime. You can leave the other [release files](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) on GitHub.
 2. Verify the installer hash before running the EXE. Windows may show an unknown publisher warning because the installer is unsigned.
-3. Double-click the EXE. Confirm setup and let the launcher open. Leave the internet connected for the first game download. This creates a V12.9 world with Client V4 R3, then updates it to 12.10. The launcher checks the signature and SHA-256 of both downloads. You can play offline afterward.
+3. Double-click the EXE. Confirm setup and let the launcher open. Leave the internet connected for the first game download. This creates a V12.9 world with Client V4 R3, then updates it to 12.12. The launcher checks the signature and SHA-256 of every download. You can play offline afterward.
 4. Select **Single Player → Start game**. The local server can take several minutes to start. The launcher window closes when the game window opens. Log out and choose **Quit** to save and stop the local server.
 
 ### Check the installer
@@ -27,7 +27,7 @@ You don't need to download anything from GitHub. Launcher 0.2.8 or later updates
 2. Keep a separate backup of your world on another drive if you can. The launcher also keeps its own copy from before the update.
 3. Open Living World from the desktop shortcut while online. With the default settings, the update starts by itself. Large worlds take longer, because the launcher copies and checks the whole world. Leave the window open until **What's new** appears.
 4. If nothing happens, open **Updates**. Check that **Game channel** is **Stable**, then choose **Update selected** for the world and **Update launcher** for the launcher.
-5. Close the launcher and open it again from the desktop shortcut. The window title shows the launcher version. **Updates** shows your world's version. For this release they are **0.2.10** and **12.10**.
+5. Close the launcher and open it again from the desktop shortcut. The window title shows the launcher version. **Updates** shows your world's version. For this release they are **0.2.10** and **12.12**.
 
 Characters, items, orders and settings are kept. To go back, use **Updates → Roll back**. See [Updates and saves](#updates-and-saves) for what happens to newer progress.
 
@@ -44,7 +44,7 @@ Characters, items, orders and settings are kept. To go back, use **Updates → R
 
 | Starting point | What to do |
 | --- | --- |
-| V12.8 world | Follow the steps above. The launcher installs 12.9 and 12.10 together. |
+| V12.8 world | Follow the steps above. The launcher installs every update up to 12.12 together. |
 | Launcher 0.2.7 or earlier | Run the [0.2.10 installer](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.10/Living-World-Setup-0.2.10-x64.exe) once. Select your existing world and check **Updates**. |
 | Existing Testing clone | Keep the Testing channel selected for that clone. Testing 1 updates to Testing 2. A V12.8 Testing copy can take both signed steps. |
 | Private patches, mods or unknown files | The updater checks both installed JARs. If it declines a build, leave the original alone. Preserve a complete backup and use a separate supported copy. Avoid mixing individual JARs or overwriting played saves. |

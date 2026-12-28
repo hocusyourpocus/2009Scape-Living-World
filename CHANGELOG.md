@@ -4,6 +4,18 @@
 
 Living World began as a set of additions to a locally installed 2009Scape single-player game. It has grown into a local-world project with bot activity, economy and progression systems, bug fixes, client improvements and a separate Windows launcher. This is a retrospective of the development builds and testing records, not a list of published GitHub Releases or a claim that every requested feature is complete.
 
+## [12.12](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12)
+
+- Fixed character saves that could fail on Windows after a quick logout in 12.11. The game left the character's file open after login, so Windows refused to replace it.
+- The world map shows the whole connected dungeon, with names for 55 places and a Surface button at 191 ways out.
+- New worlds, and worlds in their first 24 hours, start with 900 beginner residents at the default bot limit. Older worlds with residents don't change.
+
+## [12.11](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.11)
+
+- Added 7 playable quests: Icthlarin's Little Helper, A Tail of Two Cats, Meeting History, Eadgar's Ruse, Fairytale I, The Feud and Shadow of the Storm.
+- Large worlds pause far less while saving. In five minutes on a test PC, a world with 14,300 residents had 2 pauses over 0.6 seconds instead of 19.
+- Characters are written to a complete new file before the old one is replaced. On Windows this could fail after a quick logout. Update to 12.12.
+
 ## [12.10 · Optional Windows fast-forward](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10)
 
 - Replaced the batch download with a standalone Windows x64 [fast-forward application](README.md#optional-world-fast-forward) for 12.10 worlds. Choose a world, review the duration and follow progress in the window.
