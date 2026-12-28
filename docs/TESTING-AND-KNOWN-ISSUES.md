@@ -4,6 +4,13 @@
 
 Snapshot reviewed December 28, 2026. The [live Testing repository issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue) is the source of current issue status. This is a public summary of historical QA, not an assertion that every issue is fixed or a new test run.
 
+## 12.13 checks and known limits
+
+- Launchers 0.2.9, 0.2.10 and 0.2.11 updated 12.9, 12.10, 12.11 and 12.12 worlds to [12.13](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.13) with a test key, on Linux. Rollback worked, and damaged packages and signatures were refused.
+- On one Windows PC at 125% display scale, a small world and a copy of a world with about 14,500 residents started from the launcher, saved the character’s position and reopened. This was in SD. HD mode was not retested, and the client file has not changed since 12.12.
+- The 0.2.11 setup EXE passed its file checks and simulated setups. It was not run on a clean Windows PC before release.
+- After a crash, start the world in 12.13 and quit normally once. Until then, older versions and the fast-forward tool refuse to open it and leave it unchanged.
+
 ## 12.12 checks and known limits
 
 - The restored V10.10 fixes were rechecked on the published [12.12](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12) `server.jar`, on Linux with a test character. All 54 checks passed. They did not use the game client or Windows.
@@ -131,7 +138,7 @@ The current manual, user-consented bug-report workflow is retained. A hosted ano
 
 Signed fixture releases exercised two-step catch-up, single-world and batch installation, channel separation, rollback and preservation of subsequent progress. Tests also covered changed saves during copying, insufficient space, a live local port, broken signatures, incomplete update chains, corrupt downloads and unsupported save conversion. The base game remains V12.8 with client V3. No live player account or private world data was used.
 
-The launcher checks published releases while online. A failed check leaves the installed game available. Older local copies and backups require disk space. A rollback opens an earlier save. Restore later progress from Backups as a separate world. Keep a separate backup on another drive before testing experimental game releases.
+The launcher checks published releases while online. A failed check leaves the installed game available. Older local copies and backups require disk space. A rollback opens an earlier save. Restore later progress from **Worlds → Restore a backup** as a separate world. Keep a separate backup on another drive before testing experimental game releases.
 
 ### Revision 2
 

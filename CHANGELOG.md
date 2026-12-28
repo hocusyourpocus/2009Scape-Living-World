@@ -4,6 +4,14 @@
 
 Living World began as a set of additions to a locally installed 2009Scape single-player game. It has grown into a local-world project with bot activity, economy and progression systems, bug fixes, client improvements and a separate Windows launcher. This is a retrospective of the development builds and testing records, not a list of published GitHub Releases or a claim that every requested feature is complete.
 
+## [12.13 · Launcher 0.2.11](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.13)
+
+- Large worlds open much faster. A copy of a world with about 14,000 residents opened in 26 to 29 seconds on a Windows PC, down from 67 to 72 seconds in 12.12.
+- Saving no longer holds up the game. In 15 minutes on that world with 500 bots, one game update took 0.9 seconds, just after opening. After that, none took longer than 0.3 seconds.
+- Redesigned the launcher around four sections: Play, Worlds, Settings and Help. Settings save as you change them. See [where things moved](docs/INSTALLATION.md#where-things-moved).
+- Game folders imported from 12.10 or later can update again. Folders left over from an interrupted update are cleaned up, and updates try again when another program briefly holds a file.
+- The Windows fast-forward EXE stays on 12.12. For 12.13 worlds, use the [fast-forward tool attached to the release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.13/Living-World-Fast-Forward-12.13.cmd).
+
 ## [12.12](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12)
 
 - Fixed character saves that could fail on Windows after a quick logout in 12.11. The game left the character's file open after login, so Windows refused to replace it.

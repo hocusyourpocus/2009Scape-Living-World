@@ -1,7 +1,8 @@
 # Virus scan results
 
-The files attached to Living World releases were scanned on 28 December 2026 (UTC). Results for [Game 12.12](#game-1212), [12.11](#game-1211) and [12.10](#game-1210) come first, followed by the six earlier releases.
+The files attached to Living World releases were scanned on 28 December 2026 (UTC). Results for [Game 12.13](#game-1213), [12.12](#game-1212), [12.11](#game-1211) and [12.10](#game-1210) come first, followed by the six earlier releases.
 
+- **Game 12.13:** no VirusTotal engine flagged the game update, launcher file, fast-forward tool or source files. 8 of 70 engines flagged the 0.2.11 setup EXE, including Microsoft.
 - **Game 12.12:** no VirusTotal engine flagged any of the six files. Microsoft Defender on a Windows PC found nothing.
 - **Optional fast-forward EXE for 12.12:** 2 of 69 VirusTotal engines flagged it, including Microsoft. Microsoft Defender on a Windows PC found nothing. See [the details](#fast-forward-exe-for-1212).
 - **Game 12.11:** no VirusTotal engine flagged any of the six files. Microsoft Defender on a Windows PC found nothing.
@@ -27,6 +28,23 @@ The setup EXEs are unsigned, so Windows may show an unknown publisher warning. Y
 ## VirusTotal results
 
 Each link opens the public report. Counts cover the engines that gave a verdict. Engines that timed out, failed or don't support the file type are left out. Reports can change when files are scanned again.
+
+### Game 12.13
+
+These files are in the [12.13 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.13), which includes Launcher 0.2.11.
+
+| File | What it is | Flagged by | SHA-256 |
+| --- | --- | --- | --- |
+| [payload.zip](https://www.virustotal.com/gui/file/2f1b77b042b13611ebe05e6a654f85659925aee74a43c734bf949e9b9e08e0df) | The game update | 0 of 49 | `2f1b77b042b13611ebe05e6a654f85659925aee74a43c734bf949e9b9e08e0df` |
+| [LivingWorldLauncher.jar](https://www.virustotal.com/gui/file/45c47bff504578f5051c0dfadbfb9e2884e982c02034c68fe2904edd759efc78) | The launcher update | 0 of 65 | `45c47bff504578f5051c0dfadbfb9e2884e982c02034c68fe2904edd759efc78` |
+| [Living-World-Setup-0.2.11-x64.exe](https://www.virustotal.com/gui/file/bf7051358567876a937bb66d0d94bde144af4af9081ea0d70858d5e4a8bc595b) | Setup for new players | 8 of 70 | `bf7051358567876a937bb66d0d94bde144af4af9081ea0d70858d5e4a8bc595b` |
+| [Living-World-Fast-Forward-12.13.cmd](https://www.virustotal.com/gui/file/5e6cd7cdb8c11cffcc210f7fac87a6ddde47a21ffbac066f30f3ce9fc62f4b3e) | Optional fast-forward tool | 0 of 62 | `5e6cd7cdb8c11cffcc210f7fac87a6ddde47a21ffbac066f30f3ce9fc62f4b3e` |
+| [Living-World-12.13-Game-Sources.zip](https://www.virustotal.com/gui/file/872b46828713d2c4acd7b09c3596310472551082e1d50558dac70d74fbe60a97) | Source files for the game | 0 of 65 | `872b46828713d2c4acd7b09c3596310472551082e1d50558dac70d74fbe60a97` |
+| [Living-World-0.2.11-Sources.zip](https://www.virustotal.com/gui/file/d6f9fd1bd8ac46bd278354c5f651b7909f9f43d41693c730346c9239e722d179) | Source files for the launcher | 0 of 44 | `d6f9fd1bd8ac46bd278354c5f651b7909f9f43d41693c730346c9239e722d179` |
+
+The setup EXE was flagged by Elastic (malicious (high confidence)), CrowdStrike (win/malicious_confidence_60% (D)), Symantec (ML.Attribute.HighConfidence), Trapmine (malicious.high.ml.score), Gridinsoft (Trojan.Heur!.02212123), Microsoft (Trojan:Win32/Wacatac.C!ml), APEX (Malicious) and Tamiza (ML:Win64/Generic.T5). We believe these are false positives. They are generic or machine-learning verdicts on an unsigned installer, and all of these engines except CrowdStrike also flagged earlier Living World setup EXEs. Your antivirus may still warn about it or block it. If it does, don't turn off your antivirus.
+
+The small signature, details and checksum files in the release were not scanned.
 
 ### Game 12.12
 

@@ -1,20 +1,20 @@
 # Living World command guide
 
-**Living World V12.9 · Launcher 0.2.9 · Client V4 R3 · Cognitive Bots 1.6**
+**Command list from V12.9 · Client V4 R3. Menu names from Launcher 0.2.11**
 
 Type one command into the normal in-game chat box and press **Enter**. Include both colons. For example, `::loc` shows where you are and `::commandsearch loc` finds commands containing `loc`. To search this page, press **Ctrl+F** and type the command name.
 
 ## Set the world bot count
 
-1. Stop the game. Select your own offline world in **Single Player**, then open **World Settings**. Check **enable bots**. For an ordinary local character, also check **i want to cheat** to allow administrator commands. This setting grants broad powers. Use it only in a private offline world.
-2. Set the bot cap at least as high as your intended count, then choose **Save world settings**. The stock cap is 100. Launcher 0.2.9 labels this field **Legacy adventure bot cap** and accepts 0–500. Start the world again.
+1. Stop the game. Select your own offline world on **Worlds**, then open **Settings → This world**. Turn on **Residents**. For an ordinary local character, also turn on **Admin commands** to allow administrator commands. This setting grants broad powers. Use it only in a private offline world.
+2. Set the bot cap at least as high as your intended count, using **Adventure bot limit**. The stock cap is 100, and the launcher accepts 0–500. The change saves by itself. Start the world again.
 3. Once the world has loaded, enter `::worldbots` to check the current world’s active count and saved target.
 4. Enter `::worldbots 50` to request 50 bots. Replace `50` with any whole number from **0 to 1800**, without commas. For example, `::worldbots 100` requests 100. Wait for the queued-target message.
 5. Check `::worldbots` again after the world processes the request. To change the count, send the command again with another number. `::worldbots 0` stops new arrivals toward this target.
 
 **The number is a target.** Minigame participants share the same population. Logins follow schedules, and lowering the target lets existing sessions finish. Use the launcher’s normal shutdown and restart if you want a fresh population after lowering it. Start small and increase gradually if performance stays smooth.
 
-If you get no response just after login, wait for residents and the economy to finish loading. If commands still do nothing, check that you saved the setting for the right world and restarted. A higher chat target cannot override the bot cap or available player slots. Once the change has saved, you can stop the game normally and turn **i want to cheat** off again. Other worlds keep their own settings.
+If you get no response just after login, wait for residents and the economy to finish loading. If commands still do nothing, check that you saved the setting for the right world and restarted. A higher chat target cannot override the bot cap or available player slots. Once the change has saved, you can stop the game normally and turn **Admin commands** off again. Other worlds keep their own settings.
 
 ## How to read the tables
 
