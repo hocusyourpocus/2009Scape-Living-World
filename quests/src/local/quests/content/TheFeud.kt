@@ -3,7 +3,6 @@ package local.quests.content
 import core.game.interaction.IntType
 import content.data.Quests
 import core.api.*
-import core.game.interaction.DestinationFlag
 import core.game.interaction.InterfaceListeners
 import core.game.interaction.MovementPulse
 import core.game.node.entity.npc.NPC
@@ -515,7 +514,7 @@ object TheFeud : LwQuest(Quests.THE_FEUD, 1, 59) {
             p.setAttribute("feud:led", n)
             n.setAttribute("feud:with", GameWorld.ticks + 100)
             n.setAttribute("no-spawn-return", true)
-            n.pulseManager.run(object : MovementPulse(n, p, DestinationFlag.FOLLOW_ENTITY) {
+            n.pulseManager.run(object : MovementPulse(n, p, Pathfinder.SMART) { // finds the way round stalls and corners
                 override fun pulse() = false
                 override fun update(): Boolean = if (n.getAttribute("feud:with", 0) < GameWorld.ticks || !p.isActive) { n.removeAttribute("no-spawn-return"); stop(); true } else super.update()
             })

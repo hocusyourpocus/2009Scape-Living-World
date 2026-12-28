@@ -96,7 +96,7 @@ abstract class LwQuest(q: Quests, points: Int, vararg val buttons: Int) :
     override fun getConfig(p: Player, stage: Int) = intArrayOf(101, p.questRepository.points)
     override fun updateVarps(p: Player) {
         val s = at(p)
-        val colour = if (s >= 100) "00ff00" else if (s > 0) "ffff00" else if (Legacy.is_(p)) "00ff00" else "ff0000"
+        val colour = if (s >= 100) "00ff00" else if (s > 0) "ffff00" else if (Legacy.is_(p, this)) "00ff00" else "ff0000"
         for (b in buttons) p.packetDispatch.sendString("<col=$colour>${quest.questName}</col>", 274, b)
     }
     override fun drawJournal(p: Player, stage: Int) {
@@ -113,7 +113,7 @@ abstract class LwQuest(q: Quests, points: Int, vararg val buttons: Int) :
         }
         val s = at(p)
         if (s == 0) {
-            if (Legacy.is_(p)) {
+            if (Legacy.is_(p, this)) {
                 put("This character already had !!${quest.questName}?? marked as")
                 put("complete, so its areas and rewards stay open to you.")
                 put("You can still play the quest for its story and rewards.")
@@ -180,9 +180,17 @@ private const val KEPT = "played-stage"
 /** Separates characters that predate the patch from new ones. */
 object Legacy {
     const val INDEX = 29999
-    /** Residents, and any character without the marker, keep the completed state they had. */
-    fun is_(p: Player) = stages(p.questRepository.questList)
-    @JvmStatic fun stages(m: Map<Int, Int>) = m[INDEX] != 2
+    /**
+     * Game 12.10 supplied the first set of quests. Characters created there had the later ones completed for them,
+     * so those also need this second mark (2 = created when the later quests were already playable).
+     */
+    const val LATER = 29998
+    private val later: Set<Int> by lazy { Catalogue.later.map { it.index }.toSet() }
+    /** The rule for the first set: residents, and any character without the marker, keep the completed state they had. */
+    fun is_(p: Player) = p.questRepository.questList[INDEX] != 2
+    /** True when [q] was already completed for this character. Residents and unmarked characters keep everything. */
+    fun is_(p: Player, q: LwQuest) = stages(p.questRepository.questList, q.index)
+    @JvmStatic fun stages(m: Map<Int, Int>, index: Int) = m[INDEX] != 2 || (index in later && m[LATER] != 2)
     fun login(p: Player) {
         if (p.isArtificial) return
         val m = p.questRepository.questList
@@ -190,6 +198,7 @@ object Legacy {
         val file = java.io.File(core.ServerConstants.PLAYER_SAVE_PATH + p.name + ".json")
         val fresh = !file.exists() || (!getAttribute(p, "tutorial:complete", false) && p.skills.totalLevel <= 60)
         m[INDEX] = if (fresh) 2 else 1
+        m[LATER] = m.getValue(INDEX)
         p.questRepository.syncPoints()
     }
 }

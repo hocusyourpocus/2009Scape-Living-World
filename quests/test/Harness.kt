@@ -73,7 +73,7 @@ class T(val name: String) {
     suspend fun until(what: String, ticks: Int = 60, c: () -> Boolean) = suspendCoroutine<Unit> { until = c; left = ticks; timeout = what; next = it }
     fun ok(c: Boolean, what: String) { checks++; note((if (c) "PASS " else "FAIL ") + what); if (!c) throw Fail(what) }
     /** Playing as someone who already had every quest: they keep their points and are let in everywhere. */
-    val oldHand get() = Legacy.is_(p)
+    val oldHand get() = Legacy.is_(p, QuestPatch.all.first { it.key == name })
     fun points(before: Int, n: Int) = ok(p.questRepository.points == before + if (oldHand) 0 else n, if (oldHand) "no points counted twice" else "$n quest points")
     fun q(k: LwQuest) = k.at(p)
     fun stage(k: LwQuest, s: Int) = ok(k.at(p) == s, "${k.key} stage is $s (was ${k.at(p)})")
@@ -83,7 +83,7 @@ class T(val name: String) {
     fun clearInv() = p.inventory.clear()
     fun clearInvExcept(vararg keep: Int) { for (i in p.inventory.toArray().filterNotNull()) if (i.id !in keep) p.inventory.remove(i) }
     suspend fun tele(x: Int, y: Int, z: Int = 0) { note("-- moved by test to $x,$y,$z"); close(); p.pulseManager.clear(); p.walkingQueue.reset(); p.properties.teleportLocation = Location.create(x, y, z); wait(3); ok(p.location == Location.create(x, y, z), "arrived ${p.location}") }
-    suspend fun walk(x: Int, y: Int, max: Int = 60) { PacketProcessor.enqueue(Packet.WorldspaceWalk(p, x, y, true)); until("walk to $x,$y from ${p.location}", max) { p.location.x == x && p.location.y == y } }
+    suspend fun walk(x: Int, y: Int, max: Int = 60) { PacketProcessor.enqueue(Packet.WorldspaceWalk(p, x, y, true)); var n = 0; until("walk to $x,$y from ${p.location}", max) { if (++n % 6 == 0 && idle() && (p.location.x != x || p.location.y != y)) PacketProcessor.enqueue(Packet.WorldspaceWalk(p, x, y, true)); p.location.x == x && p.location.y == y } } // clicks again after being stopped, as a player would
     fun at(x: Int, y: Int, z: Int = 0, d: Int = 0) = ok(p.location.z == z && p.location.withinDistance(Location.create(x, y, z), d), "at $x,$y,$z (is ${p.location})")
     suspend fun close() { if (p.interfaceManager.isOpened) PacketProcessor.enqueue(Packet.CloseIface(p)); p.dialogueInterpreter.close(); p.interfaceManager.closeChatbox(); wait(1) }
     fun chat(): Int = p.interfaceManager.chatbox?.id ?: -1
@@ -213,7 +213,9 @@ object Main {
                 val c = list!!.next(); cur = c; began = System.currentTimeMillis()
                 val tt = T(c.quest.key); t = tt
                 val body: suspend T.() -> Unit = {
-                    login("lwq" + c.quest.key.take(8)); if (!c.legacy && System.getProperty("lwq.legacy") == null) p.questRepository.questList[Legacy.INDEX] = 2 else p.questRepository.questList[Legacy.INDEX] = 1
+                    login("lwq" + c.quest.key.take(8)); val mode = System.getProperty("lwq.legacy") ?: if (c.legacy) "1" else "" // "1": from before the quests, "1210": made on Game 12.10
+                    p.questRepository.questList[Legacy.INDEX] = if (mode == "1") 1 else 2
+                    when (mode) { "" -> p.questRepository.questList[Legacy.LATER] = 2; "1" -> p.questRepository.questList[Legacy.LATER] = 1; else -> p.questRepository.questList.remove(Legacy.LATER) }
                     p.location = Location.create(3222, 3218, 0); max(); 
                     for (r in c.quest.requirements) grant(this, r)
                     p.questRepository.syncPoints()

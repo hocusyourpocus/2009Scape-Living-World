@@ -52,7 +52,7 @@ object TEadgarsRuse : QuestTest(EadgarsRuse) {
                 // Clicks the crate and keeps going until thrown out, like a determined player.
                 try { obj(3822, 2856, 10074, "Search") } catch (e: Fail) {}
                 for (i in 1..40) { wait(1); if (isTalking() || p.location.y < 10085 && p.location.x > 2865) break }
-                if (isTalking()) say()
+                try { if (isTalking()) say() } catch (e: Fail) {} // a second guard can cut the conversation short
                 wait(1)
                 if (p.inventory.getAmount(3261) >= want) return
                 caught++

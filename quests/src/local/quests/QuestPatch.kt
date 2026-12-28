@@ -17,7 +17,7 @@ object QuestPatch {
         println("[Quest Patch] ${all.size} playable quests, ${Hooks.count} interactions")
     }
     @JvmStatic fun access(stages: Map<Int, Int>, index: Int): Int =
-        if (Legacy.stages(stages)) 100 else stages[index] ?: 0
+        if (Legacy.stages(stages, index)) 100 else stages[index] ?: 0
 }
 
 /** Found and registered by the server's own content scan. */

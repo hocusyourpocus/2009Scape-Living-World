@@ -19,7 +19,7 @@ object TIcthlarinsLittleHelper : QuestTest(IcthlarinsLittleHelper) {
         for (c in listOf(1980, 1981, 1982, 1983, 5279, 1988, 1986)) { when (c) { 1980 -> tele(3281, 2754); 1981 -> tele(3314, 2773); 1982 -> tele(3311, 2782); 1983 -> tele(3310, 2788); 5279 -> tele(3298, 2805); 1988 -> tele(3280, 2772); else -> tele(3281, 2770) }; talk(c) }
         tele(3293, 2789); talk(2014); p.inventory.remove(Item(j)); talk(2014); has(j)
         tele(3298, 2797); talk(1990); stage(k, 20)
-        tele(3283, 2808); obj(20391, 3283, 2809, "Open"); say(); ok(p.location.y <= 2809, "the gate stays shut")
+        if (!oldHand) { tele(3283, 2808); obj(20391, 3283, 2809, "Open"); say(); ok(p.location.y <= 2809, "the gate stays shut") }
         tele(3320, 2796); obj(6620, 3321, 2796, "Climb-through"); wait(3); at(3323, 2856); obj(6623, 3323, 2857, "Enter"); wait(3); at(3320, 2796)
         // First memory: the traps, the pit and the tile puzzle.
         tele(3294, 2782); obj(6614, 3294, 2778, "Touch"); wait(4); say(); at(3276, 9171)

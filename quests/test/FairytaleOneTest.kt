@@ -21,7 +21,7 @@ object TFairytaleOne : QuestTest(FairytaleOne) {
         give(952); tele(3106, 3382); item(952, "Dig"); say(); has(7408)
         tele(3001, 3266); talk(2713); stage(k, 80); hasNot(7408); talk(2713, 2, 1); talk(2713, 2, 2)
         relog(); stage(k, 80)
-        tele(2400, 4379); obj(11999, 2399, 4379, "Squeeze-through"); say(); at(2400, 4379, d = 1)
+        if (!oldHand) { tele(2400, 4379); obj(11999, 2399, 4379, "Squeeze-through"); say(); at(2400, 4379, d = 1) }
         tele(3441, 9739, 1); npc(1051); say(); give(552); equip(552); talk(1051); stage(k, 80)
         val need = (0..2).map { intArrayOf(239, 2974, 2972, 2970, 1462, 261, 259, 243, 247, 3138, 1633, 3000, 6034, 1532, 534, 1617, 5001, 403, 407, 973, 25, 223, 3379, 1987, 1619, 3125, 2162, 231, 2120)[k.flag(p, "want$it") - 1] }
         ok(need.toSet().size == 3, "three different offerings"); for (i in need) give(i)

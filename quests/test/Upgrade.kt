@@ -55,5 +55,5 @@ object UpgradeSteps {
         if (v == "done") q.complete(p) else q.to(p, v.toInt())
         q.flag(p, "probe", 7)
     }
-    fun show(p: Player) = println("UPG   played: legacy=${local.quests.Legacy.is_(p)} " + local.quests.QuestPatch.all.filter { it.at(p) > 0 }.joinToString(" ") { "${it.key}=${it.at(p)}/probe${it.flag(p, "probe")}" })
+    fun show(p: Player) = println("UPG   played: marks=${p.questRepository.questList[29999]}/${p.questRepository.questList[29998]} " + local.quests.QuestPatch.all.filter { it.at(p) > 0 }.joinToString(" ") { "${it.key}=${it.at(p)}/probe${it.flag(p, "probe")}" })
 }
