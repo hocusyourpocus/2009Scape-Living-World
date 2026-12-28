@@ -27,5 +27,6 @@ object Catalogue {
         MeetingHistory,
         EadgarsRuse,
         FairytaleOne,
+        TheFeud,
     )
 }
