@@ -1,0 +1,13 @@
+function slot(id){for(var i=0;i<28;i++)if(bag.get(i)&&bag.get(i).getId()===id)return i;return -1}
+command('auto');advance(10);assert(G.rule,'no game')
+go(2440,3086,0);use(4484,2439,3086);press(0);press(1)
+portal(4387,3096);press(0);advance(5)
+assert(bob.getInterfaceManager().getOverlay().getId()===58,'HUD')
+use(4469,2426,3080);assert(bob.getLocation().getY()===3082,'barrier')
+go(2400,3104,0);bag.add(new Item(4053));var actItem=J('core.net.packet.in.Packet$ItemAction')
+processBtn.invoke(proc.INSTANCE,new actItem(bob,0,4053,slot(4053),149,0));advance(3);assert(slot(4053)<0,'barricade')
+go(2429,3074,1);bag.add(new Item(4051));use(4406,2430,3072);assert(!bob.getInterfaceManager().getOverlay()&&slot(4051)<0&&G.rule,'leave')
+advance(240);use(4484,2439,3086);press(1)
+portal(4388,3082);press(0);advance(5);assert(bob.getInterfaceManager().getOverlay().getId()===59,'red HUD')
+go(2370,3133,1);use(4407,2368,3134);command('stop');advance(6);home();clean()
+portal(4408,3089);press(2);advance(4);assert(G.rule,'setup');command('leave');advance(4);assert(G.rule,'ended early');command('stop');advance(4);home();clean();print('PASS RELEASE')

@@ -1,0 +1,42 @@
+{
+  "server": {
+    "content/region/asgarnia/falador/dialogue/SirReniteeDialogue.class": [
+      "ck.  -You wish to represent yourself by a moneybag?  1I think to make that meaningful I shou",
+      "  0Thank you very much! You may now use a money-bag   as your symbol.  4Well we can't have ju",
+      "ell we can't have just any pauper using a money-bag  ,as a symbol, can we? You'll have to cho"
+    ],
+    "core/game/system/command/sets/LocalEconomy.class": [
+      "\"Withdrew.\"||why===\"Left practice.\")){var wallet=purse9(g.guest);wallet.games9.rating=max(",
+      "t practice.\")){var wallet=purse9(g.guest);wallet.games9.rating=max(0,wallet.games9.rating-",
+      "urse9(g.guest);wallet.games9.rating=max(0,wallet.games9.rating-10);g.guest.getSavedData().",
+      "avedData().getActivityData().setFogRating(wallet.games9.rating);keep6(g.guest,wallet)}msg6",
+      "ating(wallet.games9.rating);keep6(g.guest,wallet)}msg6(g.guest,why+' No payout.');return} "
+    ]
+  },
+  "configs": {
+    "object_configs.json": [
+      " \"examine\": \"A shield with a picture of a money bag.\",     \"ids\": \"13745\"   },   {     \"exami",
+      " \"examine\": \"A shield with a picture of a money bag.\",     \"ids\": \"13761\"   },   {     \"exami",
+      " \"examine\": \"A shield with a picture of a money bag.\",     \"ids\": \"13777\"   },   {     \"exami",
+      "\"   },   {     \"examine\": \"A picture of a money bag.\",     \"ids\": \"13809\"   },   {     \"exami",
+      "\"   },   {     \"examine\": \"A picture of a money bag.\",     \"ids\": \"13825\"   },   {     \"exami",
+      "don't think he'd mind us checking for his wallet now...\",     \"ids\": \"5359\"   },   {     \"",
+      "don't think he'd mind us checking for his wallet now...\",     \"ids\": \"6777\"   },   {     \"",
+      "don't think he'd mind us checking for his wallet now...\",     \"ids\": \"6893\"   },   {     \""
+    ]
+  },
+  "expanded world": {
+    "World25.js": [
+      "\"Withdrew.\"||why===\"Left practice.\")){var wallet=purse9(g.guest);wallet.games9.rating=max(",
+      "t practice.\")){var wallet=purse9(g.guest);wallet.games9.rating=max(0,wallet.games9.rating-",
+      "urse9(g.guest);wallet.games9.rating=max(0,wallet.games9.rating-10);g.guest.getSavedData().",
+      "avedData().getActivityData().setFogRating(wallet.games9.rating);keep6(g.guest,wallet)}msg6",
+      "ating(wallet.games9.rating);keep6(g.guest,wallet)}msg6(g.guest,why+' No payout.');return} "
+    ]
+  },
+  "cache12": {
+    "group 1383": [
+      "rofession   <br>   Royal Advisor   <br>   Wallet Relocator   <br>   Apprentice Blacksmith "
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "base": "046FFD26F02FEE6D76360CD9AFE9F1130D15CED214E03F8FEA241FE6356B00E0",
+  "files": [
+    {
+      "path": "content/region/fremennik/rellekka/handlers/RellekkaZone.class",
+      "original": "C625B92F00CD8D22765EB545655FC75D391FB64BB3B8973C074FC370F68BAA68",
+      "patched": "A94FCD2C6265F76FD6838207C304DDE8FE4EC49FF3DEA1FE58EC46F712493583",
+      "file": "change0.bin"
+    },
+    {
+      "path": "core/game/system/command/sets/LocalEconomy.class",
+      "original": "B72C9E0F4C938C5110A991FD4796ED954856AFE77CA9061557A4F2DAA79B1DBB",
+      "patched": "7BCE2DF989655A146445102ECC8CA870CF33FFCDCE18D3B6B5CF31AA71EB81A9",
+      "file": "change1.bin"
+    },
+    {
+      "path": "core/net/packet/PacketProcessor.class",
+      "original": "014464ED0A7BBE8A6F53954C3485CD0AB530F0128F45211FE244A2CFEAE6E441",
+      "patched": "400629244D1F48A96FCAD6F0FD9B76FD632C2C6DC2CD203F81159B8B1D4AF8DF",
+      "file": "change2.bin"
+    },
+    {
+      "path": "content/global/bots/CannonballSmelter.class",
+      "original": "EE85F596F6FB08A0984BD0A445BBEEAEA06BEDDBDB4CD8A4666A0FB11B5710B7",
+      "patched": "1B43D9F96CED1AE1A1BE84949D7E3C13E25DA7A078A501755E2D34ECA04D4A04",
+      "file": "change3.bin"
+    },
+    {
+      "path": "content/global/bots/VarrockSmither$tick$1.class",
+      "original": "23E6B654684C263B820B9C6139757F85A32DDE5D1039FA023CAAEC1C5D3E72E1",
+      "patched": "B38F91D032D4DFC0F60E07E4AD981E67CC1D3B2A301CBF990747A50BEABED499",
+      "file": "change4.bin"
+    },
+    {
+      "path": "content/global/bots/VarrockSmither.class",
+      "original": "8547AC2CE12A042C2F9A8814672AF7A8CF51F6DCCB8B896819B64CA905AA234E",
+      "patched": "EF015BCD4FBCE65710B2FF9FC74D84A8EE6B1826ECCE61972F323B1ED0A07046",
+      "file": "change5.bin"
+    }
+  ]
+}

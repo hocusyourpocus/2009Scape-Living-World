@@ -18,6 +18,7 @@ Keep these names and repository addresses compatible with installed launchers. S
 - [ ] Prepare the package from a clean working installation. Keep credentials, account records, private settings, saves, live economy state, raw logs and personal information out of both release assets and Git commits.
 - [ ] Run the regression tests, test an upgrade from an existing world, and test the full installation on a separate clean Windows x64 PC. Verify game startup, tutorial arrival, saving, logout, quitting, relaunch, screenshot/reporting controls and recoverable world deletion.
 - [ ] Test a public download with a blank token. Verify that invalid signatures, mismatched versions and corrupt downloads are rejected. Check recovery after interrupted downloads.
+- [ ] Update the client and server code in [source](../source/README.md) to match the release and run `source/verify.py` against it. Update the hashes in that script first.
 - [ ] Prepare the release notes and source companion. The Windows installer is not presently code-signed, so disclose that clearly.
 - [ ] Prepare a draft release with the matching assets. Publish only when the package is approved for the intended audience.
 

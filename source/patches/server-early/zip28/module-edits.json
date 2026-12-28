@@ -1,0 +1,16 @@
+{
+  "content/global/skill/farming/FarmingPatch.class": [
+    {
+      "after": "8C8620788E2BE19D1AEC53728BCBE1B139437A6FFE734BAF5BC5EAA36241F0F4",
+      "before": "17A47FE37F33B33032806678B39220D576675833311FAA94D763C4D23E0A4A00",
+      "module": "../seeds28/patch.py"
+    }
+  ],
+  "core/game/system/command/sets/LocalEconomy.class": [
+    {
+      "after": "A3B640FFCC38C813D38623A4AEF488F92FC03FB3BBE8FE2E1282B57C54DD0BA0",
+      "before": "D3706AFD6DEC280589473C3BB25739C00C7DDEC96D27E5560237B90823EC523C",
+      "module": "World28.js"
+    }
+  ]
+}

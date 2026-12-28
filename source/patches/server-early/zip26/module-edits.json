@@ -1,0 +1,16 @@
+{
+  "core/game/ge/GrandExchange$Companion.class": [
+    {
+      "after": "F54A808FE55137DA77BD538F5D105EFBE3B54A2E4DA83F2D1EC93438EF6690D4",
+      "before": "2121834745AB6271F90BB1C808A8DA025B35FA7E680473657B3525F9CCA1852B",
+      "module": "../supplies26/stats.py"
+    }
+  ],
+  "core/game/system/command/sets/LocalEconomy.class": [
+    {
+      "after": "8C5E985E73EBB8EB06CEA682F08943ECD07072A7645BCE169C417CB49B0205ED",
+      "before": "10C432F4185E6257024A70AEBBEB957B1243A6C79C0B40E23B0DFF0D945F2B66",
+      "module": "World26.js"
+    }
+  ]
+}

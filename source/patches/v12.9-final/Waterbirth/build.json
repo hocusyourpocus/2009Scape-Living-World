@@ -1,0 +1,7 @@
+{
+  "base": "15f3fb28c2f4387ba21c216af35bc21444a9ea3f08d0f0dff8b736f67585febf",
+  "result": "d8f5d865e6d9c1c40ed7b9b5d00c48e78631a783f0a03d50cf1a58c6696418bb",
+  "className": "content/region/fremennik/waterbirth/handlers/WaterBirthDungeonZone$2.class",
+  "classHash": "86db379dc5b324fb84aa1742050b027d69b8bfb5bf13236baa335691c26f5d0b",
+  "intent": "Options 2 and 3 route to the original Up and Down branches. Only two switch keys change."
+}
