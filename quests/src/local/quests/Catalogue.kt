@@ -29,5 +29,6 @@ object Catalogue {
         FairytaleOne,
         TheFeud,
         IcthlarinsLittleHelper,
+        ShadowOfTheStorm,
     )
 }
