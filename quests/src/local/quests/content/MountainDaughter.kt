@@ -449,7 +449,7 @@ object MountainDaughter : LwQuest(Quests.MOUNTAIN_DAUGHTER, 2, 89) {
             if (ask("Keep her, then.", "I humbly request to be given the remains.") == 1) { npc("I WILL."); return@talk }
             npc("NO. YOU WILL TELL THEM. NOBODY MUST KNOW. NOBODY.")
             if (ask("I will kill you myself!", "I won't tell a soul.") == 2) npc("LIAR!")
-            Foe(KENDAL_FIGHT, at(2788, 10087), p, hp = 50, levels = 55) { f ->
+            Foe(KENDAL_FIGHT, at(2788, 10087), p, hp = 85, levels = 55) { f ->
                 drop(p, CORPSE, f.location.x, f.location.y)
                 p.msg("The Kendal falls. The body of a young woman lies where he stood guard.")
             }.begin()

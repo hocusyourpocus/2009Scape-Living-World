@@ -48,6 +48,7 @@ fun place(id: Int, x: Int, y: Int, z: Int = 0, dir: Direction = Direction.SOUTH,
     n.isNeverWalks = roam == 0
     if (roam > 0) n.walkRadius = roam
     n.init()
+    n.isAggressive = false // people in quests talk first
     return n
 }
 /** A ground item that only this player can see. */

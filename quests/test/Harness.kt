@@ -132,7 +132,7 @@ class T(val name: String) {
             } else PacketProcessor.enqueue(Packet.ContinueOption(p, c, if (c in 241..244) c - 237 else 3, -1, 132))
             wait(1)
         }
-        if (guard >= 600) throw Fail("conversation never ended")
+        if (guard >= 600) throw Fail("conversation never ended: chatbox=${chat()} hp=${p.skills.lifepoints} combat=${p.inCombat()} near=${findLocalNPCs(p.location, 6).map { it.name + it.id + it.properties.combatPulse.isAttacking }}")
         ok(k == picks.size, "all ${picks.size} choices used")
     }
     suspend fun talk(id: Int, vararg picks: Int) { npc(id); say(*picks) }
