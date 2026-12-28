@@ -62,7 +62,9 @@ class Talk(val p: Player, val n: NPC?, private val script: suspend Talk.() -> Un
     /** Another character says something. */
     suspend fun npc(id: Int, text: String, face: FacialExpression? = null) =
         pages(text) { interpreter!!.sendDialogues(id, face ?: calm(id), *it) }
-    private fun calm(id: Int) = if (id > 8591) FacialExpression.OLD_NORMAL else FacialExpression.FRIENDLY
+    /** Expression used when a line gives none, for creatures whose chat heads need the older set. */
+    var mood: FacialExpression? = null
+    private fun calm(id: Int) = mood ?: if (id > 8591) FacialExpression.OLD_NORMAL else FacialExpression.FRIENDLY
     /** The player says something. */
     suspend fun me(text: String, face: FacialExpression? = null) =
         pages(text) { interpreter!!.sendDialogues(p, face, *it) }
@@ -125,6 +127,8 @@ fun talk(p: Player, n: NPC?, s: suspend Talk.() -> Unit): Boolean {
     else p.dialogueInterpreter.open(t)
     return true
 }
+/** Hands the click over to the character's everyday conversation once this one has closed. */
+fun usual(p: Player, n: NPC) = later(1) { if (p.isActive) p.dialogueInterpreter.open(n.id, n) }
 /** A scripted action with no other speaker. */
 fun scene(p: Player, s: suspend Talk.() -> Unit) = talk(p, null, s)
 

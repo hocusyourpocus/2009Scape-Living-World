@@ -22,5 +22,6 @@ object Catalogue {
         TaiBwoWannaiTrio,
         Wanted,
         BetweenARock,
+        TrollRomance,
     )
 }
