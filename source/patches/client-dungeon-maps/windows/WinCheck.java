@@ -78,11 +78,12 @@ public class WinCheck {
         page(381,339);for(int i=0;i<10;i++)key(8);type("test123");key(10);
         check("log in",await(40000,()->client.gameState==30));Thread.sleep(4000);shot("welcome");
         page(383,349);Thread.sleep(3000);
+        type("::god");key(10);Thread.sleep(1500); // Monsters attack in some of these places.
         visit("Edgeville Dungeon",3097,9869,0,3,"Edgeville Dungeon",3097,3469);
         visit("Varrock Sewers",3237,9860,0,3,"Varrock Sewers",3236,3458);
         visit("Brimhaven Dungeon",2713,9565,0,3,"Brimhaven Dungeon",2745,3152);
-        visit("God Wars Dungeon",2882,5310,2,3,"God Wars Dungeon",2915,3746);
         visit("Falador Mole Lair",1760,5185,0,3,"Falador Mole Lair",0,0);
+        visit("God Wars Dungeon",2882,5310,2,3,"God Wars Dungeon",2915,3746);
         visit("Taverley Dungeon",2884,9800,0,2,null,0,0);
         visit("Lumbridge",3222,3218,0,1,null,0,0);
         visit("Upstairs in Lumbridge",3207,3222,1,3,null,0,0);
