@@ -97,6 +97,6 @@ Version numbers refer to their own release streams. For example, Castle Wars V7,
 
 ## Where to go next
 
-Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for the Windows installer. The V10.10 maintenance fixes are not in the current installer. See [known issues](docs/TESTING-AND-KNOWN-ISSUES.md#1-github-issue-inventory). Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
+Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for the Windows installer. The V10.10 maintenance fixes were missing from V12.8 and V12.9 and returned in 12.10. See [known issues](docs/TESTING-AND-KNOWN-ISSUES.md#1-github-issue-inventory). Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
 
 Living World retains applicable upstream attribution and licensing notices. No original game/cache archive, player account, save data, private log or release credentials are included in this history.

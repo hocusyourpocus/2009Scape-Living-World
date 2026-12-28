@@ -4,6 +4,14 @@
 
 Snapshot reviewed December 28, 2026. The [live Testing repository issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue) is the source of current issue status. This is a public summary of historical QA, not an assertion that every issue is fixed or a new test run.
 
+## 12.12 checks and known limits
+
+- The restored V10.10 fixes were rechecked on the published [12.12](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12) `server.jar`, on Linux with a test character. All 54 checks passed. They did not use the game client or Windows.
+- The 25 quests added in [12.10](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) and [12.11](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.11) passed automatic play-throughs, but have had little or no testing by people.
+- Large worlds can still pause briefly at some saves.
+- Dungeons reached by rope, boat or talking to someone may have no Surface button on the world map. Dungeons without a known name are titled "Dungeon map".
+- After a crash, start the world in 12.12 and quit normally once. Until then, older versions and the fast-forward tool refuse to open it and leave it unchanged.
+
 ## V12.9 release checks
 
 - Launcher 0.2.9 passed 47 signed first-run and registration checks, 45 world update and recovery checks, 26 automatic game update checks and 42 launcher update checks. A separate upgrade exercise used the shipping 0.2.8 revision 2 updater with the final signed launcher, a simulated release feed and a substitute shortcut. It retained the previous application, save, registry and HD choice.
@@ -18,35 +26,36 @@ Snapshot reviewed December 28, 2026. The [live Testing repository issue tracker]
 
 ## 1. GitHub issue inventory
 
-At review, the Testing repository contained **21 issues: 1 closed, 20 open**. The V10.10 maintenance patch addressed many of the original tester reports, but it was not carried into the public V12.8 or V12.9 builds. Ten closed reports were reopened for that reason. Resolved reports sometimes have remaining validation outside the reported symptom. Partial fixes intentionally remain open.
+On December 28, 2026, the Testing repository contained **22 issues: 13 closed, 9 open**. The V10.10 maintenance fixes were missing from V12.8 and V12.9 and returned in 12.10. Partial fixes stay open.
 
-The following table summarizes the issue and recorded disposition in the tracker. It does not change the issue status.
+The table shows each issue's status on that date. The tracker is the current source.
 
 | Issue | Report or request | Recorded status and outcome |
 | --- | --- | --- |
-| [#1](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/1) | Port Sarim jail guard missing dialogue | Reopened, V10.10 patch only — native dialogue first, location-specific fallback if missing; isolated handler check passed. |
-| [#2](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/2) | Dungeon mapping | Closed in tracker; no confirming fix comment. Do not interpret closure as full dungeon map coverage (see Taverley limitation). |
-| [#3](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/3) | Expand Jatix's Herblore shop | Open, partial — 40 shop lines and purchase checks; three nontradeable/special ingredients excluded. Broader potion coverage remains. |
-| [#4](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/4) | Champions' Guild challenge hall | Reopened, V10.10 patch only — selected scroll authorization and single-scroll consumption, repeat/unauthorized entry denied. Every champion fight/reward not exercised. |
-| [#5](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/5) | Clay rock Prospect | Reopened, V10.10 patch only — depleted clay prospect cases corrected; 26 unique IDs checked. |
-| [#6](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/6) | Item despawn time | Open — no recorded resolution. |
-| [#7](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/7) | Stairs cannot be climbed with door open | Open — no recorded resolution. |
-| [#8](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/8) | Zamorak mage missing from Varrock altar room | Open — no recorded resolution. |
-| [#9](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/9) | Expand Aubury's rune shop | Reopened, V10.10 patch only — 20 standard rune types including six combination runes, limited stock, all purchase cases passed. |
-| [#10](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/10) | Varrock gate guard behavior | Open — no recorded resolution. |
-| [#11](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/11) | Exam Centre lost trowel | Reopened, V10.10 patch only — fixed repeat inventory grants across five Examiner callbacks; bank/ground possession not checked. |
-| [#12](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/12) | Exam Centre rock pick cupboard | Reopened, V10.10 patch only — repeated search no longer grants another rock pick when already held; native inventory handling retained. |
-| [#13](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/13) | Dig Site gnome glider NPC dialogue | Reopened, V10.10 patch only — native route/dialogue registered; prerequisite checks, menu and native flight tested. |
-| [#14](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/14) | Launa missing dialogue | Open, partial — location-specific original fallback added; quest progression not implemented. |
-| [#15](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/15) | Expand Lumber Yard inventory | Reopened, V10.10 patch only — 18 additional entries (23 total), all purchase cases passed. |
-| [#16](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/16) | Construction guide | Reopened, V10.10 patch only — replaced developer-test message with practical text in native book interface; visual pagination needs graphical check. |
-| [#17](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/17) | Grimesquit and Phingspet missing dialogue | Open, partial — both location-specific original fallbacks; missing Ratcatchers progression not implemented. |
-| [#18](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/18) | Food healing values in Examine | Open, partial — actual fixed native healing amount per serving; variable/special effects described rather than guessed numbers. |
-| [#19](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/19) | GE price in Examine | Reopened, V10.10 patch only — guide price per unit for tradeable items, noted items mapped, repeated examine does not duplicate suffix; prices are not guaranteed execution prices. |
-| [#20](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/20) | Quest items on GE for problem quests | Open — feature request, no recorded resolution. |
-| [#21](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/21) | Few items traded after fast-forward | Open — after a one-year fast-forward, only 14 items were being bought or sold on the Grand Exchange. |
+| [#1](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/1) | Port Sarim jail guard missing dialogue | Closed, fixed. He answers that he is on duty. |
+| [#2](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/2) | Dungeon mapping | Closed, added in 12.12. The world map shows the whole connected dungeon. Some dungeons have no Surface button. |
+| [#3](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/3) | Expand Jatix's Herblore shop | Open, partial. He sells 40 items. Three untradeable ingredients are left out: blamish snail slime, clean rogue's purse and cave nightshade. |
+| [#4](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/4) | Champions' Guild challenge hall | Closed, fixed. One scroll starts one fight and other scrolls are kept. Three champions tried, one beaten. |
+| [#5](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/5) | Clay rock Prospect | Closed, fixed. All 62 kinds of empty rock give the right message, even if the rock runs out during the click. |
+| [#6](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/6) | Item despawn time | Open. Dropped items last 200 game ticks, about two minutes, whatever their value. |
+| [#7](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/7) | Stairs cannot be climbed with door open | Open, still happens in 12.12. With the front door open, clicking the stairs from outside or the east side of the room walks you around the house. It works with the door closed. |
+| [#8](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/8) | Zamorak mage missing from Varrock altar room | Closed, not a bug. The mage appears in Varrock after you finish Rune Mysteries and talk to him in the Wilderness. |
+| [#9](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/9) | Expand Aubury's rune shop | Closed, fixed. Limited stock of 20 rune types, without essence. |
+| [#10](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/10) | Varrock gate guard behavior | Open, still happens in 12.12. The gate opens and the guard doesn't stop you. |
+| [#11](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/11) | Exam Centre lost trowel | Closed, fixed. No second trowel while one is in the inventory. One in the bank does not count. |
+| [#12](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/12) | Exam Centre rock pick cupboard | Closed, fixed. No second rock pick while one is in the inventory. |
+| [#13](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/13) | Dig Site gnome glider NPC dialogue | Closed, fixed. The pilot talks, and flies you after The Grand Tree. |
+| [#14](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/14) | Launa missing dialogue | Open, partial. She answers with one line. Her quest dialogue is missing. |
+| [#15](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/15) | Expand Lumber Yard inventory | Closed, fixed. 23 construction supplies, all buyable. |
+| [#16](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/16) | Construction guide | Closed, fixed. The guide opens as a book. How its pages look in the client is unchecked. |
+| [#17](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/17) | Grimesquit and Phingspet missing dialogue | Open, partial. Both answer with one line. Ratcatchers is missing. |
+| [#18](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/18) | Food healing values in Examine | Open, mostly done. 137 foods show the amount healed. 32 others say "variable or special". |
+| [#19](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/19) | GE price in Examine | Closed, fixed. Tradeable items show the exchange guide price. A sale at that price is not guaranteed. |
+| [#20](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/20) | Quest items on GE for problem quests | Open. Feature request, not in 12.10, 12.11 or 12.12. |
+| [#21](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/21) | Few items traded after fast-forward | Closed, fixed. A simulated year bought and sold 68 different items, up from the 14 reported. This ran the 12.12 script's simulation on a new world, not the Windows app. |
+| [#23](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/23) | `::botai` shows V12.8 | Open. The command's status line names an old version. |
 
-The V10.10 maintenance fixes were not carried into V12.8 or V12.9. The outcomes above describe the V10.10 patch, not the current download. Most issue-specific checks ran in isolation on the server. Follow the [installation guide](INSTALLATION.md) and record the game version you actually tested.
+Most fixes were checked on the server, not in the game client. Reopen an issue if the problem returns. Follow the [installation guide](INSTALLATION.md) and record the game version you tested.
 
 ## 2. Significant reports outside the tracker
 
@@ -64,7 +73,7 @@ The V10.10 maintenance fixes were not carried into V12.8 or V12.9. The outcomes 
 | Bot sales pitches outside banks/GE | V10.6 restricted advertising to designated customer areas while retaining normal chat/trade. |
 | Direct trading without commands; stale purchase or rounding | V10/V10.1 native listener and confirmation/settlement corrections; experimental V13–V18 extend actual inventory/coin handoffs but have open persistence gates. |
 | Duplicate bot names / inconsistent active counts | V12 detection and V12.1 identity/profile guard fix; later isolated tests check names and IDs separately from observations. |
-| Taverley Dungeon minimap changes but world map does not | Client V3 actual cache diagnosis; underground coverage absent at tested target. Guarded map initialization and coverage query, no asset repair. |
+| Taverley Dungeon minimap changes but world map does not | Client V3 actual cache diagnosis; underground coverage absent at tested target. Guarded map initialization and coverage query, no asset repair. 12.12 later added whole-dungeon world maps. |
 | Client stalls, plugin problems, XP/timer display, hard-coded resize | Client cumulative V1–V3 changes; see [client history](CLIENT-AND-LAUNCHER-HISTORY.md). |
 | Launcher remains open beside game; old title/icon | 0.2 game-window handoff and runtime branding; title/icon confirmed by owner. |
 | Exit after logout reports server error 3 | 0.2.1 exact benign stderr classifier repair; owner confirmed clean termination, restart, inventory and location persistence. |
