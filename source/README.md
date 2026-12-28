@@ -6,14 +6,16 @@ This folder holds the code Living World adds to the 2009Scape client and server,
 
 ## Starting point
 
-| Part | Upstream source | Original file SHA-256 |
+Living World started from the official 2009Scape Windows single-player release of 31 July 2026, commit [`f00fcb7e`](https://gitlab.com/2009scape/singleplayer/windows/-/tree/f00fcb7e8f8916ed016cc8eb7a9f0bb19f490b60). The original `server.jar` and `client.jar` match that release byte for byte.
+
+| Part | Closest upstream source | Original file SHA-256 |
 | --- | --- | --- |
 | Server | [2009scape `2419bdb6`](https://gitlab.com/2009scape/2009scape/-/tree/2419bdb65e344d6318972d6587d9b57d47032700), 31 July 2026 | `db550017851c6b0c610f451c8cbcd7777b15e93033e3892f7c477a958d2428eb` |
 | Client | [rt4-client `a7c7dea3`](https://gitlab.com/2009scape/rt4-client/-/tree/a7c7dea3c702069214e8e474fdeca62545bb6328), 14 March 2026 | `e128317d419f8fea353f04cda7ecc291d78ab9e88e9125e369b783d0af1b31d8` |
 
-The original files carry no version label, so these commits were matched by comparison:
+The release holds compiled files and does not name the source commits they were built from. The commits above were matched by comparison:
 
-- **Server:** the original JAR is dated 31 July 2026 and contains the change made in that day's commit. The next upstream commit is from 3 August. 15 of the 16 JSON configuration files shipped in V12.9 match this commit. `xteas.json` differs. The server was not rebuilt for this check.
+- **Server:** the original JAR is dated 31 July 2026 and contains the change made in that day's commit. The next upstream commit is from 3 August. 15 of the 16 JSON configuration files shipped in V12.9 match this commit. `xteas.json` differs because Living World changed it in a later map repair. The server was not rebuilt for this check.
 - **Client:** 373 of 384 classes compiled from this commit have the same code after ignoring redundant casts and null checks. The differences inspected in the other 11 came from the compiler used.
 
 ## Contents
