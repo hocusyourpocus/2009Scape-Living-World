@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Living World | Bot progress</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101917;color:#f3eedf;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;width:94%;margin:auto;padding:38px 0 55px}header{border-top:2px solid #d5ac6a;padding-top:17px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1,h2{font:normal clamp(32px,4vw,52px)/1.15 Georgia,serif;margin:8px 0 0}h2{font-size:29px;margin-bottom:12px}
+small,.muted,p{color:#abc1b7}p{margin:8px 0 14px}small{display:block;font-size:13px}strong{color:#e9ca8e}.over{letter-spacing:2px;color:#e2bf7b;font-size:12px;font-weight:600;text-transform:uppercase}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0 34px}#metrics>div{border-top:1px solid #40544a;padding-top:10px}
+b{font-size:28px;font-weight:500;display:block;letter-spacing:-.6px}
+nav,.tools,.paging{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{border-bottom:1px solid #46554c;margin-bottom:14px;gap:16px}
+button,select,input{font:inherit;color:#e6efe7;background:#1b2a25;border:1px solid #4b6356;border-radius:5px;padding:7px 12px;max-width:100%}
+button,select{cursor:pointer}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){color:#eac582;border-color:#b79863}
+nav button,.name{padding:8px 0;border:0;background:none;border-radius:0;color:#b0c9bd}
+nav button{border-bottom:2px solid transparent}nav .sel{color:#f6d292;border-color:#e6bd75}.name{color:#e6c282;font-weight:600;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.tools{margin-bottom:15px}#search{flex:1;min-width:155px}.sheet{overflow:auto;border:1px solid #31463d;border-radius:8px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{padding:10px 14px;border-bottom:1px solid #2e4037}
+tr:last-child td{border-bottom:0}th{color:#bdd0c4;font-weight:500;font-size:13px;background:#21352e}td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:#1b2823}.pos{color:#8ed5af}.neg{color:#ffaf91}.paging{justify-content:flex-end;margin:14px 0}.paging span{margin-right:auto}
+dialog{border:1px solid #72816e;border-radius:10px;color:inherit;background:#13221d;width:min(700px,95%);padding:22px;max-height:90vh}dialog::backdrop{background:#050b09c9}
+#close{position:sticky;top:0;float:right;z-index:2}#notes{border-top:1px solid #40544a;margin-top:25px;padding-top:15px;max-width:96ch;font-size:14px}
+.bar{height:5px;border-radius:2px;width:100%;background:#36473c;display:block;overflow:hidden}.bar i{display:block;height:100%;background:#d2b87c}
+#mini{height:60px;display:flex;align-items:end;gap:4px;margin:4px 0}#mini i{background:#74b696;width:12px;border-radius:2px 2px 0 0}
+@media(max-width:700px){#metrics{grid-template-columns:1fr 1fr}#mini{display:none}td,th{padding:9px}nav{gap:10px}body{font-size:14px}b{font-size:24px}}
+</style></head>
+<body><main><header><div><div class="over" id="world"></div><h1>Bot progress</h1><p id="caption"></p></div><div><div id="mini"></div><small>Residents over time</small></div></header>
+<div id="metrics"></div><nav id="tabs"></nav><div id="tools" class="tools">
+<input type="search" id="search" aria-label="Find a bot by name" placeholder="Find a bot by name">
+<select id="group" aria-label="Filter residents"><option value="all">All residents</option><option value="old">Original residents</option><option value="new">New arrivals</option><option>active</option><option>inactive</option><option>retired</option></select>
+<select id="sort" aria-label="Sort residents"><option value="xp">Most XP gained</option><option value="gain">Most levels gained</option><option value="lv">Highest total level</option><option value="cash">Largest GP gain</option><option value="soc">Most encounters</option><option value="abc">Name A to Z</option></select></div>
+<p id="help"></p><div class="sheet" id="table"></div><div class="paging"><span id="count"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+<section id="notes"><strong>How to read the results</strong>
+<p>This projection uses the world's schedules, breaks, absences and retirements. A resident can appear in the roster before their first session. New residents start with the game's initial skill minimums. The population target limits simultaneous play, so the roster can be larger.</p>
+<p>Each session segment models a training focus, travel, time spent gathering supplies and occasional recreation. The cognitive planner reviews goals every 12 segments. Estimated XP uses the world's default rate, level and time spent training. The market uses the same catalogue, recipes, stock limits and customers as the installed server. Player characters, player exchange orders, quests and minigame rewards are outside this projection. This is a session-based estimate. A short interval may contain no scheduled play. Workers trade every 10 minutes and prices update every 30 minutes of world time. Items marked Daily supply in game are imported only when someone buys them in live play.</p>
+<p>All-Bots.csv in this folder contains every resident and economy worker. The backup is in the World subfolder.</p></section>
+</main><dialog id="details"><button id="close">Close</button><div id="detail"></div></dialog>
+<script>
+const data=__PROGRESS_DATA__;
+const $=id=>document.getElementById(id),num=x=>Math.round(x).toLocaleString('en-US'),short=x=>new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(x);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),chg=v=>'<span class="'+(v>0?'pos':v<0?'neg':'')+'">'+(v>0?'+':'')+num(v)+'</span>';
+function grid(head,rows){return '<table><thead><tr>'+head.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const stat=data.stats;
+function clock(s){return 'Day '+num(Math.floor(s/86400))+' at '+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function span(h){const d=Math.floor(h/24);return [d?num(d)+' day'+(d===1?'':'s'):'',h%24?num(h%24)+' hour'+(h%24===1?'':'s'):''].filter(Boolean).join(' ')}
+const played=t=>t.toLocaleString('en-US',{maximumFractionDigits:2});
+$('world').textContent=data.world+'   /   '+span(data.elapsedHours)+' simulated';
+$('caption').textContent=clock(data.origin)+' to '+clock(data.end)+'   /   '+data.rate+'x default XP rate';
+$('mini').innerHTML=data.timeline.map(t=>'<i title="Elapsed '+t[0]+' &middot; '+num(t[1])+' residents" style="height:'+Math.max(3,t[1]*100/data.total)+'%"></i>').join('');
+$('metrics').innerHTML=[['Residents',num(data.total),num(data.first)+' original &middot; '+num(stat.added)+' new'],['Resident XP gained',short(stat.xp),num(stat.trained)+' gained XP'],['Market trades',num(stat.trades),short(stat.coins)+' GP exchanged'],['Social encounters',num(stat.contacts),num(stat.returns)+' returns from breaks']].map(a=>'<div><small>'+a[0]+'</small><b>'+a[1]+'</b><small>'+a[2]+'</small></div>').join('');
+let tab=0,page=0,limit=30;
+const names=['Residents','Economy workers','Exchange','Timeline'];
+$('tabs').innerHTML=names.map((x,i)=>'<button data-tab="'+i+'">'+x+'</button>').join('');
+function show(i){
+ const r=data.people[i];
+ $('detail').innerHTML='<div class="over">'+(r[1]?'New arrival':'Original resident')+' &middot; '+esc(r[3])+'</div><h2>'+esc(r[0])+'</h2><p>'+played(r[5])+' hours &middot; '+num(r[6])+' XP &middot; '+num(r[12])+' encounters &middot; '+num(r[13])+' to '+num(r[14])+' saved contacts</p><p>GP '+num(r[9])+' to '+num(r[10])+' &nbsp; &middot; &nbsp; Total level '+r[7]+' to '+r[8]+'</p><div class="sheet">'+grid(['Skill','Before','After','Levels','XP gained'],data.skills.map((s,k)=>[s,r[15][k],r[16][k],chg(r[16][k]-r[15][k]),num(r[17][k])+'<span class="bar"><i style="width:'+(100*r[17][k]/Math.max(1,...r[17]))+'%"></i></span>']))+'</div>';
+ $('details').showModal();$('details').scrollTop=0
+}
+function render(){
+ const f=$('group').value,s=$('sort').value,q=$('search').value.trim().toLowerCase();
+ Array.from($('tabs').children).forEach((b,i)=>b.className=i===tab?'sel':'');
+ $('tools').style.display=tab<2?'flex':'none';$('group').style.display=$('sort').style.display=tab?'none':'block';
+ const note=['Select a name to see all 24 skills. Levels show the starting and ending total.','Workers earn job XP separately from residents. Their levels reflect their individual professions.',num(data.stock.filter(r=>r[6]>0).length)+' of '+num(data.stock.length)+' items have stock at the end. '+(data.repair&&data.repair.gp?num(data.repair.gp)+' GP moved from the treasury to restart '+data.repair.workers+' stalled workers. ':'')+'Treasury changed from '+num(data.treasury[0])+' to '+num(data.treasury[1])+' GP.','Cumulative results from the start of this run. Overnight sessions are split at midnight.'];
+ $('help').textContent=note[tab]; let head,rows,fmt;
+ if(tab===0){
+ head=['Resident','Status','Hours','Levels','XP gained','GP change','Trades','Encounters'];
+ rows=data.people.map((r,i)=>[r,i]).filter(([r])=>r[0].toLowerCase().includes(q)&&(f==='all'||(f==='old'&&!r[1])||(f==='new'&&r[1])||f===r[2]));
+ const score=r=>s==='gain'?r[8]-r[7]:s==='cash'?r[10]-r[9]:s==='lv'?r[8]:s==='soc'?r[12]:r[6];
+ rows.sort(([a],[b])=>s==='abc'?a[0].localeCompare(b[0]):score(b)-score(a));
+ fmt=([r,i])=>['<button class="name" data-person="'+i+'">'+esc(r[0])+'</button><small>'+(r[1]?'New arrival':'Original')+'</small>',esc(r[2]),played(r[5]),num(r[7])+' &rarr; '+num(r[8]),num(r[6]),chg(r[10]-r[9]),num(r[11]),num(r[12])];
+ }else if(tab===1){
+ head=['Worker','Job','Shifts','Work XP','Job level','Trades','GP change'];
+ rows=data.workers.filter(r=>r[0].toLowerCase().includes(q));fmt=r=>[esc(r[0]),esc(r[1]),num(r[2]),num(r[3]),r[4]+' &rarr; '+r[5],num(r[6]),chg(r[8]-r[7])];
+ }else if(tab===2){
+ head=['Item','Start GP','End GP','Start stock','Added','Used','End stock','Source'];rows=data.stock;fmt=r=>[esc(r[0]),...r.slice(1,7).map(num),esc(r[7])];
+ }else{
+ head=['Elapsed','Residents','Not retired','Session segments','Resident XP','Trades','Encounters'];rows=data.timeline;fmt=r=>[esc(r[0]),...r.slice(1).map(num)]
+ }
+ let start=page*limit;
+ $('table').innerHTML=grid(head,rows.slice(start,start+limit).map(fmt));
+ $('count').textContent=rows.length?num(start+1)+' to '+num(Math.min(rows.length,start+limit))+' of '+num(rows.length):'No matches';
+ $('prev').disabled=page===0;$('next').disabled=start+limit>=rows.length;
+}
+$('tabs').onclick=e=>{if(e.target.dataset.tab!==undefined){tab=Number(e.target.dataset.tab);page=0;render()}};
+$('table').onclick=e=>{if(e.target.dataset.person!==undefined)show(Number(e.target.dataset.person))};
+$('close').onclick=()=>$('details').close();
+['search','sort','group'].forEach(id=>$(id).oninput=()=>{page=0;render()});
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};render()
+</script></body></html>

@@ -6,19 +6,14 @@ Living World is a single-player project built from the 2009Scape community proje
 
 ## Windows x64 download
 
-[**Living-World-Setup-0.2.9-x64.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.9-game-12.9/Living-World-Setup-0.2.9-x64.exe) · [Release notes and checksums](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9) · [Virus scan results](docs/VIRUS-SCANS.md) · [In-game commands](docs/COMMANDS.md)
+[**Living-World-Setup-0.2.10-x64.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.10/Living-World-Setup-0.2.10-x64.exe) · [12.10 release notes, checksums and scan results](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) · [Optional fast-forward tool](#optional-world-fast-forward) · [In-game commands](docs/COMMANDS.md)
 
-**Living World V12.9** combines **Client V4 R3** and **Cognitive Bots 1.6**. One installer includes Launcher 0.2.9 and Java 11. New worlds download the signed game on first use. No GitHub account is required. You can play offline once the download finishes.
+**Living World 12.10** includes Launcher 0.2.10, Client V4 R3 and Cognitive Bots 1.8. The optional fast-forward tool requires a world updated to **12.10**.
 
-- **New players** can [verify the EXE](docs/INSTALLATION.md#check-the-installer), run it, then select **Single Player → Start game**. Windows may show an unknown publisher warning because the EXE is unsigned.
-- **On Launcher 0.2.8**, log out, quit and back up your world. Open the launcher online with **Stable** selected. If needed, choose **Updates → Update selected**. Reopen the desktop shortcut for the new launcher. The game update replaces the client and server together.
-- **On older launchers**, run the new EXE once. [Read the upgrade guide](docs/INSTALLATION.md#upgrade-an-existing-launcher) for paused, imported or modified worlds. Keep your existing installation and saves.
+- **New players** can run the setup EXE, which includes Java 11. Stay online for the initial game download and the 12.10 update. After setup you can play offline.
+- **Existing players** should log out, close the game and let the server save. Select **Updates → Stable → Update selected** if needed. After the launcher updates, close and reopen it from the desktop shortcut. Play the updated world once and exit normally before using fast-forward.
 
-### If your antivirus flags the installer
-
-Some antivirus products, including Microsoft Defender's engine on VirusTotal, flag the 0.2.9 setup EXE. **We believe this is a false positive.** The [VirusTotal report](https://www.virustotal.com/gui/file/ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe) showed 7 of 70 engines flagging it on 28 December 2026, mostly with generic or machine-learning verdicts. The installer is unsigned, and rebuilding it from the published source gave an identical file.
-
-We reported it to Microsoft as incorrectly detected on 28 December 2026 (UTC) and are waiting for a reply. [See the full results and the checks behind this](docs/VIRUS-SCANS.md#why-we-believe-these-are-false-positives). If you are not comfortable running the file, please don't turn off your antivirus to install it.
+The installer is unsigned. Windows may show an unknown publisher warning. Check the [12.10 release notes](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) for the installer hash and antivirus findings. Keep your antivirus enabled. [Earlier 0.2.9 scan results](docs/VIRUS-SCANS.md) apply only to that installer.
 
 ## Change the world bot count
 
@@ -32,13 +27,12 @@ The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit 
 
 ## Optional world fast-forward
 
-[**Download Living-World-Fast-Forward.cmd**](https://github.com/hocusyourpocus/2009Scape-Living-World/raw/refs/heads/main/tools/Living-World-Fast-Forward.cmd) · [Review the script](tools/Living-World-Fast-Forward.cmd)
+[**Download Living-World-Fast-Forward.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/raw/refs/heads/main/tools/Living-World-Fast-Forward.exe) · [Source, build steps and test results](tools/fast-forward/README.md)
 
-This standalone Windows x64 tool advances **one saved V12.9 world**. It runs only when you open it. The installer and automatic updates leave it out.
+This optional Windows x64 app advances **one local Game 12.10 world**. It runs separately from the launcher and automatic updates. The EXE replaces the batch tool. No script, installation or administrator access is needed.
 
-1. Play the world once, then close the game and launcher. Wait for the server to finish saving. Keep enough disk space for a full world copy plus at least 2 GB.
-2. Double-click the downloaded `.cmd` file. If you have several worlds, select one by number. Check the displayed world name.
-3. Enter a duration using positive whole numbers. A number alone means days. You can combine units.
+1. Play the updated world once. Close the game and launcher and wait for the server to finish saving. After a crash, start the world in 12.10 and exit normally first.
+2. Double-click the EXE, select your world and enter the time to add. Use positive whole units. A number alone means days.
 
    | Example | Time added |
    | --- | --- |
@@ -48,17 +42,20 @@ This standalone Windows x64 tool advances **one saved V12.9 world**. It runs onl
    | `3mo` | 90 days |
    | `1 year` | 365 days |
 
-4. Check the total. Type **Y** to proceed, **E** to edit, or press **Enter** to cancel. Keep the game closed until you see **Save verified**. Each run starts from the current save.
+3. Choose **Review change**, check the world and duration, then confirm. Keep the launcher closed until you see **Save verified**. You can cancel before the final save.
+4. Choose **View report** to explore all 24 skills, economy workers, exchange stock and the timeline. **Open backup** shows the original world, HTML report, CSV and recovery tools.
 
-The tool verifies a full backup, advances the world clock on a copy, then checks the results before replacing the original database. It uses bot schedules and estimates training, social encounters, worker activity and trades in selected goods. Residents can join, take breaks, return or retire. A quiet hour can pass without any XP gain. Advancing time does not force bots online.
+The tool verifies a complete backup and simulates play sessions on a copy. It uses the installed server’s resident, income and market rules. Player characters and open player orders stay unchanged. Short intervals may have little activity. Longer jumps can increase the save size and [memory needed to play](docs/MEMORY-AND-POPULATION.md). Leave space for a full world copy plus at least 2 GB.
 
-The simulation skips individual game ticks. Player characters and open player orders stay unchanged. A month is 30 days. Larger populations and longer time jumps can take several minutes and increase save size.
+**Undo before playing again.** In the dated folder under `%USERPROFILE%\Living World Backups`, double-click `Undo-Fast-Forward.exe`. It refuses to overwrite later progress. See `Restore.txt` for manual recovery. A full restore rolls back any later play.
 
-**Known issue.** Long fast-forwards can leave few items trading on the Grand Exchange. See [#21](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/21).
+The optional EXE is unsigned. Its SHA-256 is `701fe1b1f8c2c0cb5cfbb1cd1ee8817251a2464199f49b5cce74cec7b0d3499e`.
 
-**Reports and recovery.** Open `%USERPROFILE%\Living World Backups` and find the dated folder shown by the script. `Bot-Progress.html` lets you search by name and compare all 24 skills. `All-Bots.csv` includes residents and economy workers. Before playing again, you can run `Undo-Fast-Forward.cmd` in that folder to reverse the change. If the world has changed since the run, automatic undo stops. Follow `Restore.txt` to restore the full `World` copy. Restoring that snapshot rolls back any later play.
+## Release highlights
 
-## What’s new in V12.9
+[12.10](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) adds resident goals and shopping, expanded exchange production, 18 playable quests and shorter save pauses in large worlds.
+
+### Earlier additions in V12.9
 
 - **F6** toggles the money pouch. **F7** opens XP tracking and skill goals. **F8** opens interface preferences.
 - The client adds interface scaling, adjustable camera controls, scrollable context menus, improved banking, skill guides and chat wrapping.
@@ -83,7 +80,7 @@ Read the [project changelog](CHANGELOG.md) for milestones from the original loca
 
 ## Getting started
 
-For upgrades, installation help and graphics recovery, use the [installation guide](docs/INSTALLATION.md). Select **Stable** for signed game updates. No separate patch downloads are needed. The V10.10 maintenance fixes are not in V12.9. See [known issues](docs/TESTING-AND-KNOWN-ISSUES.md#1-github-issue-inventory).
+For upgrades, installation help and graphics recovery, use the [installation guide](docs/INSTALLATION.md). Select **Stable** for signed game updates. No separate patch downloads are needed. 12.10 restores V10.10 maintenance fixes that were missing in V12.9. See [known issues](docs/TESTING-AND-KNOWN-ISSUES.md#1-github-issue-inventory).
 
 ## Project repositories
 
@@ -97,7 +94,7 @@ All public bug and feature reports should go through Testing so feedback stays t
 
 ## Attribution and distribution
 
-The V12.9 client and server source is in [source](source/README.md) under [AGPL-3.0](LICENSE). That folder explains which 2009Scape versions it starts from and what is not included.
+The [12.10 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10) includes source archives for the game changes and launcher. The V12.9 client and server source is in [source](source/README.md) under [AGPL-3.0](LICENSE). That folder explains which 2009Scape versions it starts from and what is not included.
 
 The project builds on the open-source [2009Scape server](https://gitlab.com/2009scape/2009scape), which is licensed under [AGPL-3.0](https://gitlab.com/2009scape/2009scape/-/blob/master/LICENSE), and retains applicable upstream attribution and notices. Individual components may have separate licensing terms. Release only materials that can be redistributed under their applicable terms. The launcher distribution is accompanied by runtime notices and corresponding source materials.
 

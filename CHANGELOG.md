@@ -1,8 +1,14 @@
 # Living World — project changelog
 
-**History reviewed through December 27, 2026.**
+**History reviewed through December 28, 2026.**
 
 Living World began as a set of additions to a locally installed 2009Scape single-player game. It has grown into a local-world project with bot activity, economy and progression systems, bug fixes, client improvements and a separate Windows launcher. This is a retrospective of the development builds and testing records, not a list of published GitHub Releases or a claim that every requested feature is complete.
+
+## [12.10 · Optional Windows fast-forward](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.10)
+
+- Replaced the batch download with a standalone Windows x64 [fast-forward application](README.md#optional-world-fast-forward) for 12.10 worlds. Choose a world, review the duration and follow progress in the window.
+- The application uses the installed server’s market and resident logic, verifies a backup before saving, and includes a matching undo EXE. Unmerged saves, version mismatches and changes since the last run stop the operation.
+- [Build instructions and verification](tools/fast-forward/README.md) include duration, data preservation, one-year and large-world tests.
 
 ## [V12.9 · Launcher 0.2.9 · Client V4 R3 · Cognitive Bots 1.6](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9)
 
