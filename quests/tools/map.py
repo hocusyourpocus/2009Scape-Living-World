@@ -1,22 +1,23 @@
 """m.py x y z [halfw halfh]: ASCII walk map plus named scenery/npcs with ids. # blocked, . open, | - walls, ~ no floor"""
 import sys,struct,json,collections
 x,y,z=map(int,sys.argv[1:4]); w=int(sys.argv[4]) if len(sys.argv)>4 else 25; h=int(sys.argv[5]) if len(sys.argv)>5 else w
-b=open('/home/user/w/clip.bin','rb').read(); S=4+16384*4; reg={struct.unpack_from('>i',b,i)[0]:i+4 for i in range(0,len(b),S)}
+import os; W=os.environ.get('W',os.path.expanduser('~/lwq')); R=W+'/ref'
+b=open(R+'/clip.bin','rb').read(); S=4+16384*4; reg={struct.unpack_from('>i',b,i)[0]:i+4 for i in range(0,len(b),S)}
 def f(X,Y):
     o=reg.get((X>>6)<<8|Y>>6)
     if o is None: return None
     return struct.unpack_from('>i',b,o+4*(z*4096+(X&63)*64+(Y&63)))[0]
-ob={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open('/tmp/w/obj.tsv')}
+ob={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open(R+'/obj.tsv')}
 names=collections.OrderedDict(); mark={}
-for l in open('/tmp/w/loc.tsv'):
+for l in open(R+'/loc.tsv'):
     i,X,Y,Z,t=l.split('\t'); X=int(X);Y=int(Y)
     if int(Z)==z and abs(X-x)<=w and abs(Y-y)<=h:
         r=ob.get(i)
         if r and (r[1]!='null' or r[3]!='null'):
             names.setdefault((i,r[1],r[3],r[4]),set()).add((X,Y)); mark[(X,Y)]='o'
 npc=collections.defaultdict(list)
-N={l.split('\t')[0]:l.split('\t')[1] for l in open('/tmp/w/npc.tsv')}
-for e in json.load(open('/home/user/w/game/data/configs/npc_spawns.json')):
+N={l.split('\t')[0]:l.split('\t')[1] for l in open(R+'/npc.tsv')}
+for e in json.load(open(W+'/game/data/configs/npc_spawns.json')):
     for q in e['loc_data'].split('-{'):
         q=q.strip('{}- ')
         if not q: continue

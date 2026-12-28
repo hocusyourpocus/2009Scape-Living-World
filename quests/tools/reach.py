@@ -1,6 +1,7 @@
 """r.py z x,y x,y ...: which of these points can walk to each other (doors shut), component size and bounds"""
 import sys,struct,collections
-b=open('/home/user/w/clip.bin','rb').read(); S=4+16384*4; reg={struct.unpack_from('>i',b,i)[0]:i+4 for i in range(0,len(b),S)}
+import os; W=os.environ.get('W',os.path.expanduser('~/lwq')); R=W+'/ref'
+b=open(R+'/clip.bin','rb').read(); S=4+16384*4; reg={struct.unpack_from('>i',b,i)[0]:i+4 for i in range(0,len(b),S)}
 z=int(sys.argv[1]); P=[tuple(map(int,a.split(','))) for a in sys.argv[2:]]
 def f(X,Y):
     o=reg.get((X>>6)<<8|Y>>6)

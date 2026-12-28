@@ -1,10 +1,11 @@
 #!/bin/bash
-# Builds build/server.jar (patched), build/fast.jar (short ticks, test only) and out-test.
-cd /home/user/w/quests; J=/home/user/w/jdk/lib/jvm/bin
+# Builds $W/build/server.jar (patched), $W/build/fast.jar (short ticks, test only) and the test classes.
+W=${W:-$HOME/lwq}; H=$(cd "$(dirname "$0")" && pwd); J=$W/jdk/bin; export W
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
-rm -rf out out-test; mkdir -p out out-test
-./kc.sh out "" $(find src -name '*.kt') src/local/quest/AutoCompletedQuest.java 2>&1 | head -40; [ ${PIPESTATUS[0]} = 0 ] || exit 1
-$J/javac -nowarn --release 11 -cp /home/user/w/game/server.jar:out -d out src/local/quest/AutoCompletedQuest.java 2>&1 | grep -v "^Note\|^warning"; [ ${PIPESTATUS[0]} = 0 ] || exit 1
-python3 mk.py /home/user/w/game/server.jar out build/server.jar ${MS:-3} build/fast.jar
-[ "$1" = notest ] || ./kc.sh out-test ":out" $(find test -name '*.kt') || exit 1
-echo built
+O=$(mktemp -d "$W/cls-XXXXXX"); mkdir -p "$O/main" "$O/test" "$W/build"
+"$H/kc.sh" "$O/main" "" $(find "$H/src" -name '*.kt') "$H/src/local/quest/AutoCompletedQuest.java" 2>&1 | head -60; [ ${PIPESTATUS[0]} = 0 ] || exit 1
+$J/javac -nowarn --release 11 -cp "$W/game/server.jar:$O/main" -d "$O/main" "$H/src/local/quest/AutoCompletedQuest.java" 2>&1 | grep -v "^Note\|^warning"
+[ -f "$O/main/local/quest/AutoCompletedQuest.class" ] || exit 1
+python3 "$H/mk.py" "$W/game/server.jar" "$O/main" "$W/build/server.jar" 3 "$W/build/fast.jar" || exit 1
+"$H/kc.sh" "$O/test" ":$O/main" $(find "$H/test" -name '*.kt') || exit 1
+ln -sfn "$O/test" "$W/build/test"; echo built

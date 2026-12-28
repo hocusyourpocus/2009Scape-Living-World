@@ -4,10 +4,10 @@ public class D{
  static int big(ByteBuffer b){int v=0,c;while((c=sm(b))==32767)v+=32767;return v+c;}
  static byte[] xt(byte[] d,int[] k){ByteBuffer b=ByteBuffer.wrap(d.clone());int n=(d.length-5)/8;for(int i=0;i<n;i++){int p=5+i*8,v0=b.getInt(p),v1=b.getInt(p+4),s=0x9E3779B9*32;for(int r=0;r<32;r++){v1-=(((v0<<4)^(v0>>>5))+v0)^(s+k[(s>>>11)&3]);s-=0x9E3779B9;v0-=(((v1<<4)^(v1>>>5))+v1)^(s+k[s&3]);}b.putInt(p,v0);b.putInt(p+4,v1);}return b.array();}
  public static void main(String[] a)throws Throwable{
-  Cache.init("/tmp/g/data/cache");
+  Cache.init(a[0]+"/cache");
   CacheFileManager[] ix=Cache.getIndexes();
   Map<Integer,int[]> keys=new HashMap<>();
-  Matcher m=Pattern.compile("\"regionId\":\\s*\"(\\d+)\",\\s*\"keys\":\\s*\"([^\"]+)\"").matcher(Files.readString(Path.of("/tmp/g/data/configs/xteas.json")));
+  Matcher m=Pattern.compile("\"regionId\":\\s*\"(\\d+)\",\\s*\"keys\":\\s*\"([^\"]+)\"").matcher(Files.readString(Path.of(a[0]+"/configs/xteas.json")));
   while(m.find())keys.put(Integer.parseInt(m.group(1)),Arrays.stream(m.group(2).split(",")).mapToInt(x->Integer.parseInt(x.trim())).toArray());
   PrintWriter o=new PrintWriter("npc.tsv");
   int n=Cache.getNPCDefinitionsSize();System.out.println("npcs "+n);
