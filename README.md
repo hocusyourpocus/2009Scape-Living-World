@@ -48,6 +48,8 @@ The tool verifies a full backup, advances the world clock on a copy, then checks
 
 The simulation skips individual game ticks. Player characters and open player orders stay unchanged. A month is 30 days. Larger populations and longer time jumps can take several minutes and increase save size.
 
+**Known issue.** Long fast-forwards can leave few items trading on the Grand Exchange. See [#21](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/21).
+
 **Reports and recovery.** Open `%USERPROFILE%\Living World Backups` and find the dated folder shown by the script. `Bot-Progress.html` lets you search by name and compare all 24 skills. `All-Bots.csv` includes residents and economy workers. Before playing again, you can run `Undo-Fast-Forward.cmd` in that folder to reverse the change. If the world has changed since the run, automatic undo stops. Follow `Restore.txt` to restore the full `World` copy. Restoring that snapshot rolls back any later play.
 
 ## What’s new in V12.9
@@ -75,7 +77,7 @@ Read the [project changelog](CHANGELOG.md) for milestones from the original loca
 
 ## Getting started
 
-For upgrades, installation help and graphics recovery, use the [installation guide](docs/INSTALLATION.md). Select **Stable** for signed game updates. The current release includes the earlier fixes. No separate patch downloads are needed.
+For upgrades, installation help and graphics recovery, use the [installation guide](docs/INSTALLATION.md). Select **Stable** for signed game updates. No separate patch downloads are needed. The V10.10 maintenance fixes are not in V12.9. See [known issues](docs/TESTING-AND-KNOWN-ISSUES.md#1-github-issue-inventory).
 
 ## Project repositories
 
@@ -83,11 +85,12 @@ For upgrades, installation help and graphics recovery, use the [installation gui
 | --- | --- |
 | [Living World](https://github.com/hocusyourpocus/2009Scape-Living-World) | Main project, release downloads, installation instructions and release documentation |
 | [Living World Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) | Bug reports, feature requests, retesting and eligible signed prerelease updates |
+| [Living World Cognitive Bots](https://github.com/hocusyourpocus/Living-World-Cognitive-Bots) | Bot source, test results and a portable kit |
 
 All public bug and feature reports should go through Testing so feedback stays together. Read the [contribution guide](CONTRIBUTING.md) before filing a report or preparing a change.
 
 ## Attribution and distribution
 
-The project builds on the open-source 2009Scape project and retains applicable upstream attribution and notices. Individual components may have separate licensing terms. Release only materials that can be redistributed under their applicable terms. The launcher distribution is accompanied by runtime notices and corresponding source materials.
+The project builds on the open-source [2009Scape server](https://gitlab.com/2009scape/2009scape), which is licensed under [AGPL-3.0](https://gitlab.com/2009scape/2009scape/-/blob/master/LICENSE), and retains applicable upstream attribution and notices. Individual components may have separate licensing terms. Release only materials that can be redistributed under their applicable terms. The launcher distribution is accompanied by runtime notices and corresponding source materials.
 
 The repositories are public. Do not commit player accounts, saves, private configuration, credentials, signing keys, raw logs or unreviewed game/cache archives.

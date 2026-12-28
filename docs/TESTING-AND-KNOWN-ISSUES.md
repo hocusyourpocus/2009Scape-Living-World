@@ -2,7 +2,7 @@
 
 [Back to changelog](../CHANGELOG.md) · [Gameplay history](GAMEPLAY-HISTORY.md) · [Client and launcher history](CLIENT-AND-LAUNCHER-HISTORY.md)
 
-Snapshot reviewed December 26, 2026. The [live Testing repository issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue) is the source of current issue status. This is a public summary of historical QA, not an assertion that every issue is fixed or a new test run.
+Snapshot reviewed December 28, 2026. The [live Testing repository issue tracker](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue) is the source of current issue status. This is a public summary of historical QA, not an assertion that every issue is fixed or a new test run.
 
 ## V12.9 release checks
 
@@ -18,34 +18,35 @@ Snapshot reviewed December 26, 2026. The [live Testing repository issue tracker]
 
 ## 1. GitHub issue inventory
 
-At review, the Testing repository contained **20 issues: 11 closed, 9 open**. The V10.10 maintenance patch addressed many of the original tester reports. Resolved reports sometimes have remaining validation outside the reported symptom. Partial fixes intentionally remain open.
+At review, the Testing repository contained **21 issues: 1 closed, 20 open**. The V10.10 maintenance patch addressed many of the original tester reports, but it was not carried into the public V12.8 or V12.9 builds. Ten closed reports were reopened for that reason. Resolved reports sometimes have remaining validation outside the reported symptom. Partial fixes intentionally remain open.
 
 The following table summarizes the issue and recorded disposition in the tracker. It does not change the issue status.
 
 | Issue | Report or request | Recorded status and outcome |
 | --- | --- | --- |
-| [#1](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/1) | Port Sarim jail guard missing dialogue | Closed — native dialogue first, location-specific fallback if missing; isolated handler check passed. |
+| [#1](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/1) | Port Sarim jail guard missing dialogue | Reopened, V10.10 patch only — native dialogue first, location-specific fallback if missing; isolated handler check passed. |
 | [#2](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/2) | Dungeon mapping | Closed in tracker; no confirming fix comment. Do not interpret closure as full dungeon map coverage (see Taverley limitation). |
 | [#3](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/3) | Expand Jatix's Herblore shop | Open, partial — 40 shop lines and purchase checks; three nontradeable/special ingredients excluded. Broader potion coverage remains. |
-| [#4](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/4) | Champions' Guild challenge hall | Closed — selected scroll authorization and single-scroll consumption, repeat/unauthorized entry denied. Every champion fight/reward not exercised. |
-| [#5](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/5) | Clay rock Prospect | Closed — depleted clay prospect cases corrected; 26 unique IDs checked. |
+| [#4](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/4) | Champions' Guild challenge hall | Reopened, V10.10 patch only — selected scroll authorization and single-scroll consumption, repeat/unauthorized entry denied. Every champion fight/reward not exercised. |
+| [#5](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/5) | Clay rock Prospect | Reopened, V10.10 patch only — depleted clay prospect cases corrected; 26 unique IDs checked. |
 | [#6](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/6) | Item despawn time | Open — no recorded resolution. |
 | [#7](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/7) | Stairs cannot be climbed with door open | Open — no recorded resolution. |
 | [#8](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/8) | Zamorak mage missing from Varrock altar room | Open — no recorded resolution. |
-| [#9](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/9) | Expand Aubury's rune shop | Closed — 20 standard rune types including six combination runes, limited stock, all purchase cases passed. |
+| [#9](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/9) | Expand Aubury's rune shop | Reopened, V10.10 patch only — 20 standard rune types including six combination runes, limited stock, all purchase cases passed. |
 | [#10](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/10) | Varrock gate guard behavior | Open — no recorded resolution. |
-| [#11](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/11) | Exam Centre lost trowel | Closed — fixed repeat inventory grants across five Examiner callbacks; bank/ground possession not checked. |
-| [#12](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/12) | Exam Centre rock pick cupboard | Closed — repeated search no longer grants another rock pick when already held; native inventory handling retained. |
-| [#13](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/13) | Dig Site gnome glider NPC dialogue | Closed — native route/dialogue registered; prerequisite checks, menu and native flight tested. |
+| [#11](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/11) | Exam Centre lost trowel | Reopened, V10.10 patch only — fixed repeat inventory grants across five Examiner callbacks; bank/ground possession not checked. |
+| [#12](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/12) | Exam Centre rock pick cupboard | Reopened, V10.10 patch only — repeated search no longer grants another rock pick when already held; native inventory handling retained. |
+| [#13](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/13) | Dig Site gnome glider NPC dialogue | Reopened, V10.10 patch only — native route/dialogue registered; prerequisite checks, menu and native flight tested. |
 | [#14](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/14) | Launa missing dialogue | Open, partial — location-specific original fallback added; quest progression not implemented. |
-| [#15](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/15) | Expand Lumber Yard inventory | Closed — 18 additional entries (23 total), all purchase cases passed. |
-| [#16](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/16) | Construction guide | Closed — replaced developer-test message with practical text in native book interface; visual pagination needs graphical check. |
+| [#15](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/15) | Expand Lumber Yard inventory | Reopened, V10.10 patch only — 18 additional entries (23 total), all purchase cases passed. |
+| [#16](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/16) | Construction guide | Reopened, V10.10 patch only — replaced developer-test message with practical text in native book interface; visual pagination needs graphical check. |
 | [#17](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/17) | Grimesquit and Phingspet missing dialogue | Open, partial — both location-specific original fallbacks; missing Ratcatchers progression not implemented. |
 | [#18](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/18) | Food healing values in Examine | Open, partial — actual fixed native healing amount per serving; variable/special effects described rather than guessed numbers. |
-| [#19](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/19) | GE price in Examine | Closed — guide price per unit for tradeable items, noted items mapped, repeated examine does not duplicate suffix; prices are not guaranteed execution prices. |
+| [#19](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/19) | GE price in Examine | Reopened, V10.10 patch only — guide price per unit for tradeable items, noted items mapped, repeated examine does not duplicate suffix; prices are not guaranteed execution prices. |
 | [#20](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/20) | Quest items on GE for problem quests | Open — feature request, no recorded resolution. |
+| [#21](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/21) | Few items traded after fast-forward | Open — after a one-year fast-forward, only 14 items were being bought or sold on the Grand Exchange. |
 
-The V10.10 fixes are included in V12.8. Most issue-specific checks ran in isolation on the server. Follow the [installation guide](INSTALLATION.md) and record the game version you actually tested.
+The V10.10 maintenance fixes were not carried into V12.8 or V12.9. The outcomes above describe the V10.10 patch, not the current download. Most issue-specific checks ran in isolation on the server. Follow the [installation guide](INSTALLATION.md) and record the game version you actually tested.
 
 ## 2. Significant reports outside the tracker
 
@@ -108,7 +109,7 @@ The remaining acceptance checklist follows.
 - Graphics on native Windows in supported fixed, resizable and fullscreen modes, HD/SD, DPI and multi-monitor changes, mouse/menu alignment, minimap and world-map behavior. Dense-world frame pacing and server tick latency should be measured separately.
 - All current local-world controls, backup/restore, deletion confirmation, external unlink and restart recovery on Windows.
 - Compatible private-server profile connection and version/endpoint behavior; don't assume arbitrary servers share the installed client/cache protocol or local features.
-- Final issue tracker retest with compatible builds, especially the nine open issues and any partially verified fixes. Review dialogue, route, NPC, minigame, dungeon and quest gates as distinct areas.
+- Final issue tracker retest with compatible builds, especially all open issues and any partially verified fixes. Review dialogue, route, NPC, minigame, dungeon and quest gates as distinct areas.
 - Extended gameplay and save/restart testing for V12.8, including end-to-end native activity/reward loops where only fixtures or partial routes exist.
 - Keep experimental V13–V18 out of the normal release until legal native all-skill progression, equivalent unified minigame coverage, completed native games with earned and correctly bounded spotlight rewards, full trade and persistence checks, native economy history/migration, and final long-duration load testing pass.
 - Verify distribution rights, upstream notices, correct source/runtime materials, signed manifests and absence of credentials, player saves and raw logs before publishing install assets.

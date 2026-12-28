@@ -48,13 +48,13 @@ Revision 2 uses a separate application folder. Keep the 0.2.7 and both 0.2.8 tag
 
 ## Game updates
 
-1. Work from two clean builds. Extract the current public game.zip for the first baseline. It is V12.8 with client V3, sequence 0. Build the proposed successor in a separate folder. Never package a player's world.
+1. Work from two clean builds. Extract the current public game.zip for the baseline. It is V12.9 with Client V4 R3, Stable sequence 1. Build the proposed successor in a separate folder. Never package a player's world.
 2. Test the successor, including actual loading, saving, shutdown and relaunch. Review every selected file for redistribution, compatibility, private data and credentials. Keep a UTF-8 list of exact relative paths, one per line using forward slashes. Write plain-text release notes of up to 4,096 characters.
-3. Sign on a trusted machine using Python 3.11+ and OpenSSL. The encrypted signing key must match resources/update-public.pem. Keep both private files outside the source and release directories. Omitting --pass-file allows OpenSSL to prompt. This example illustrates a possible future release.
+3. Sign on a trusted machine using Python 3.11+ and OpenSSL. The encrypted signing key must match resources/update-public.pem. Keep both private files outside the source and release directories. Omitting --pass-file allows OpenSSL to prompt. This example illustrates a possible future release. Replace NEXT with the new game version.
 
 ```sh
-python3 packaging/sign-game.py --before clean-12.8 --after clean-12.9 \
-  --from 0 --sequence 1 --version 12.9 --tag lw-game-12.9 \
+python3 packaging/sign-game.py --before clean-12.9 --after clean-NEXT \
+  --from 1 --sequence 2 --version NEXT --tag lw-game-NEXT \
   --files files.txt --notes notes.txt --channel Stable \
   --key /private/key.pem --output signed-game
 ```
@@ -70,15 +70,15 @@ Before first publication, verify the installation in a local world using Updates
 
 ## Launcher updates
 
-Compile a new versioned Java 11 launcher JAR with the same public key and runtime inventory. Update the app version in the manifest, installer, launch UI, scripts and tests together. Run the launcher, upgrade and world tests. Sign using a new tag.
+Compile a new versioned Java 11 launcher JAR with the same public key and runtime inventory. Update the app version in the manifest, installer, launch UI, scripts and tests together. Run the launcher, upgrade and world tests. Sign using a new tag. Replace NEXT with a launcher version above 0.2.9.
 
 ```sh
 python3 packaging/sign-launcher.py --jar LivingWorldLauncher.jar \
-  --tag lw-0.2.9-game-12.8 --notes launcher-notes.txt \
+  --tag lw-NEXT-game-12.9 --notes launcher-notes.txt \
   --key /private/key.pem --output signed-launcher
 ```
 
-Attach launcher.json, launcher.sig and LivingWorldLauncher.jar from this output to a single Stable release with that tag. Keep matching source, notices and checksums available. Never attach a player's data/launcher.json. The manifest binds the exact tag, key, version, JAR digest and size. The installed Windows launcher verifies the download, stages a separate application with its current runtime, checks the runtime and switches the desktop shortcut. The new version is active on the next shortcut launch. Keep the prior app folder for recovery. A new Java runtime, changed signing key or incompatible installer needs a separate verified installer. Launcher 0.2.7 users run the 0.2.8 installer once to enable this feature.
+Attach launcher.json, launcher.sig and LivingWorldLauncher.jar from this output to a single Stable release with that tag. Keep matching source, notices and checksums available. Never attach a player's data/launcher.json. The manifest binds the exact tag, key, version, JAR digest and size. The installed Windows launcher verifies the download, stages a separate application with its current runtime, checks the runtime and switches the desktop shortcut. The new version is active on the next shortcut launch. Keep the prior app folder for recovery. A new Java runtime, changed signing key or incompatible installer needs a separate verified installer. Launcher 0.2.7 users run the 0.2.9 installer once to enable this feature.
 
 ## Release notes checklist
 
