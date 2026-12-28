@@ -34,5 +34,5 @@ if '-q' not in sys.argv:
     print(Y,s)
   print('x from',x-w,'to',x+w)
 for k,v in names.items(): 
-    if k[3].replace('null','').strip('[], ') or k[2]!='null': print(*k,sorted(v)[:8],len(v))
+    if k[3].replace('null','').strip('[], ') or k[2]!='null': print(*[str(q)[:70] for q in k],sorted(v)[:8],len(v))
 for k,v in npc.items(): print('NPC',*k,v[:6])

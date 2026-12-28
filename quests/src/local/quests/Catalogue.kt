@@ -26,5 +26,6 @@ object Catalogue {
         TailOfTwoCats,
         MeetingHistory,
         EadgarsRuse,
+        FairytaleOne,
     )
 }
