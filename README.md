@@ -22,7 +22,7 @@ Living World is a single-player project built from the 2009Scape community proje
 
 The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit applies. Minigame participants count toward the same population. Schedules affect arrivals, and lowering the target lets current sessions finish. Use `::worldbots 0` to stop new arrivals. You can turn **i want to cheat** back off after the change saves.
 
-[Browse all 358 command names and aliases](docs/COMMANDS.md) for syntax, permissions, examples and retired commands. Start with a modest population. Large populations can slow down the world.
+[Browse all 358 command names and aliases](docs/COMMANDS.md) for syntax, permissions, examples and retired commands. Start with a modest population. Large populations can slow down the world. See [how much memory your world needs](docs/MEMORY-AND-POPULATION.md).
 
 ## Optional world fast-forward
 
