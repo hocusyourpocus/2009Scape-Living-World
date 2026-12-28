@@ -9,7 +9,8 @@ Measured on December 27, 2026 with the unmodified V12.9 server (`server.jar` SHA
 - **Total residents decide how much memory a world needs.** Every resident who has ever joined stays in the save, including those who have stopped playing.
 - **The launcher 0.2.9 default of 4,096 MB is enough for about 11,000 residents.** At about 14,300 it runs out of memory.
 - **A world that runs out of memory can stop saving while it still looks open.** In that test, about six minutes of play saved only 6 seconds of world progress. Raise the memory before you open a large world.
-- **Active bots mostly cost processor time.** 500 active bots ran 3 to 11% slower than full speed on 2, 4 and 8 processor threads.
+- **Large worlds pause briefly but often, whatever the hardware.** From about 5,500 residents, expect a pause of a second or more every 8 to 20 seconds. See [Short pauses](#short-pauses-in-large-worlds).
+- **Active bots mostly cost processor time.** On average, 500 active bots ran 3 to 11% slower than full speed on 2, 4 and 8 processor threads.
 
 ## What to set
 
@@ -66,9 +67,23 @@ The 14,300 resident results were repeated on a second PC (Ryzen 5 7235HS, 48 GB 
 
 Large worlds also freeze once for about 20 seconds shortly after they start. More memory does not remove this.
 
+## Short pauses in large worlds
+
+V12.9 writes the whole world to disk each time it saves, often several times a minute, and the game waits while it does. The bigger the world, the longer each pause. More memory, or fewer active bots, does not fix it.
+
+| Residents | Typical pause | How often |
+| --- | --- | --- |
+| 900 | Under 0.6 seconds | |
+| 2,700 | About 0.5 to 0.7 seconds | About every 8 seconds |
+| 5,500 | 1.1 to 1.5 seconds | About every 12 seconds |
+| 11,000 | 1.7 to 2.6 seconds | About every 14 seconds |
+| 14,300 | 1.7 seconds on the Windows PC, 2.1 to 2.4 seconds in the cloud | About every 10 to 20 seconds |
+
+If these pauses bother you, keep the world below about 2,700 residents, roughly six months of fast-forward.
+
 ## Active bot results
 
-The game aims for one tick every 600 ms. Higher numbers mean the world runs slower.
+The game aims for one tick every 600 ms. Higher numbers mean the world runs slower. These are averages, so they hide the short pauses described above.
 
 Second PC: Ryzen 5 7235HS, copy of a real world with 14,300 residents, 8,192 MB server heap.
 
