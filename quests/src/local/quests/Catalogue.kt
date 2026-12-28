@@ -25,5 +25,6 @@ object Catalogue {
         TrollRomance,
         TailOfTwoCats,
         MeetingHistory,
+        EadgarsRuse,
     )
 }

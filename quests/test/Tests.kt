@@ -66,4 +66,5 @@ object Tests { val all: List<QuestTest> = listOf(
     TTrollRomance,
     TTailOfTwoCats,
     TMeetingHistory,
+    TEadgarsRuse,
 ) }
