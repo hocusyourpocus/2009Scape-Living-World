@@ -28,5 +28,6 @@ object Catalogue {
         EadgarsRuse,
         FairytaleOne,
         TheFeud,
+        IcthlarinsLittleHelper,
     )
 }
