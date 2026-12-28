@@ -3,7 +3,7 @@
 The files attached to the six Living World releases were scanned on 28 December 2026 (UTC).
 
 - **ClamAV** reported no detections in any of the 44 files.
-- **VirusTotal**, which runs many antivirus engines, had 5 to 8 engines flag each of the four setup EXEs. One engine flagged the Testing 1 update. None flagged the game downloads. See [VirusTotal results](#virustotal-results).
+- **VirusTotal**, which runs many antivirus engines, had 5 to 8 engines flag each of the four setup EXEs. One engine flagged the Testing 1 update. None flagged the game downloads. **We believe the setup EXE detections are false positives.** See [the reasons](#why-we-believe-these-are-false-positives) and [VirusTotal results](#virustotal-results).
 
 No scan can guarantee that a file is safe. Use the steps below to check your own download.
 
@@ -35,14 +35,18 @@ Each link opens the public report. Counts cover the engines that gave a verdict.
 | [payload.zip (V12.9 update)](https://www.virustotal.com/gui/file/9d46ddf8b579e247ff727fd71e891854f91419f470c5103b8e17c12de838c4cf) | 0 of 55 | None |
 | [payload.zip (Testing 1)](https://www.virustotal.com/gui/file/6b506fb9a1711611944a68a541320767eaa8d3a3a99456dab82acdb46c360d5d) | 1 of 55 | Varist (Java/Heuristic-70!HC) |
 
-We believe the setup EXE detections are false alarms. This is a judgement, not proof. It is based on these checks:
+### Why we believe these are false positives
+
+This covers the four setup EXEs. It is our judgement and Microsoft has not confirmed it. It is based on these checks:
 
 - The detections are mostly generic or machine-learning verdicts on an unsigned installer with an uncommon format.
 - Compiling the 0.2.9 setup program from the source archive in that release, and repacking the files taken from the EXE, gave a byte-for-byte identical EXE. The three older EXEs did not reproduce exactly. Their compiled code differs, possibly because of a different compiler version. This has not been confirmed.
 - [LivingWorldLauncher.jar for 0.2.9](https://www.virustotal.com/gui/file/4bf38bcff057f298994cc302c0dfa03a2071e82ce5faec46f0c58f4564bf484f) was scanned separately and flagged by none of 66 engines. The same file is inside the 0.2.9 EXE.
 - `java.exe` and `javaw.exe` inside the 0.2.9 EXE were flagged by none, and carry the Eclipse Foundation's signature.
 
-The cause of the Testing 1 detection has not been traced.
+**Reported to Microsoft.** The 0.2.9 setup EXE was submitted to Microsoft as incorrectly detected (`Trojan:Win32/Wacatac.C!ml`) on 28 December 2026 (UTC). We are waiting for a reply and will update this page with the outcome.
+
+The cause of the Testing 1 detection has not been traced, so the reasons above do not cover it.
 
 ## How the ClamAV scan was done
 
