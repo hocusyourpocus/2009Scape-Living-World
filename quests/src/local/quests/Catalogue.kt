@@ -21,5 +21,6 @@ object Catalogue {
         MythsOfTheWhiteLands,
         TaiBwoWannaiTrio,
         Wanted,
+        BetweenARock,
     )
 }
