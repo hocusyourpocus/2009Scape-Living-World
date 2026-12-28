@@ -1,8 +1,11 @@
 # Virus scan results
 
-**ClamAV reported no detections in any of the 44 files attached to the six Living World releases listed below.** The files were scanned on 28 December 2026 (UTC).
+The files attached to the six Living World releases were scanned on 28 December 2026 (UTC).
 
-A clean result from one scanner on one date does not guarantee that a file is safe. Use the steps below to check your own download.
+- **ClamAV** reported no detections in any of the 44 files.
+- **VirusTotal**, which runs many antivirus engines, had 5 to 8 engines flag each of the four setup EXEs. One engine flagged the Testing 1 update. None flagged the game downloads. See [VirusTotal results](#virustotal-results).
+
+No scan can guarantee that a file is safe. Use the steps below to check your own download.
 
 ## Check your download
 
@@ -15,9 +18,33 @@ A clean result from one scanner on one date does not guarantee that a file is sa
 2. Compare it with the value in the tables below. If they differ, delete the file and download it again from the release page.
 3. Right-click the file in Windows and choose **Scan with Microsoft Defender**.
 
-The setup EXEs are unsigned, so Windows may show an unknown publisher warning. Some antivirus products may also flag unsigned installers by mistake. Please [report any detection](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose) with the product name, the detection name and the file's SHA-256.
+The setup EXEs are unsigned, so Windows may show an unknown publisher warning. Your antivirus may also warn you about them or block them. If you are not comfortable running the file, please don't turn off your antivirus to install it. Please [report any detection](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose) with the product name, the detection name and the file's SHA-256.
 
-## How the files were scanned
+## VirusTotal results
+
+Each link opens the public report. Counts cover the engines that gave a verdict. Engines that timed out, failed or don't support the file type are left out. Reports can change when files are scanned again.
+
+| File | Flagged by | Detections |
+| --- | --- | --- |
+| [Living-World-Setup-0.2.9-x64.exe](https://www.virustotal.com/gui/file/ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe) | 7 of 70 | Bkav (W32.Malware.ECA8ED94), Elastic (malicious (high confidence)), Symantec (ML.Attribute.HighConfidence), APEX (Malicious), Trapmine (malicious.high.ml.score), Gridinsoft (Trojan.Heur!.02212123), Microsoft (Trojan:Win32/Wacatac.C!ml) |
+| [Living-World-Setup-0.2.8-r2-x64.exe](https://www.virustotal.com/gui/file/4b23a1f06292521abbaa77bcddbf1617767671c7304f3a3b9f526fc1d001f50a) | 5 of 70 | Bkav (W32.Malware.86793929), Elastic (malicious (high confidence)), APEX (Malicious), Trapmine (malicious.high.ml.score), Gridinsoft (Trojan.Heur!.02212123) |
+| [Living-World-Setup-0.2.8-x64.exe](https://www.virustotal.com/gui/file/726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de) | 5 of 69 | Bkav (W32.Malware.B739E699), Elastic (malicious (high confidence)), APEX (Malicious), Trapmine (malicious.high.ml.score), Gridinsoft (Trojan.Heur!.02212123) |
+| [Living-World-Setup-0.2.7-x64.exe](https://www.virustotal.com/gui/file/64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c) | 8 of 70 | Bkav (W32.Malware.B5C8994B), Elastic (malicious (high confidence)), Symantec (ML.Attribute.HighConfidence), APEX (Malicious), Trapmine (malicious.high.ml.score), Gridinsoft (Trojan.Heur!.02212123), Microsoft (Trojan:Win32/Wacatac.B!ml), Tamiza (ML:Win64/Generic.T5) |
+| [game.zip (V12.9)](https://www.virustotal.com/gui/file/5fc241031a72db51e96cb0729421c26b9e6743ef0e05cb35afca213aa284eb17) | 0 of 50 | None |
+| [game.zip (V12.8)](https://www.virustotal.com/gui/file/a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777) | 0 of 53 | None |
+| [payload.zip (V12.9 update)](https://www.virustotal.com/gui/file/9d46ddf8b579e247ff727fd71e891854f91419f470c5103b8e17c12de838c4cf) | 0 of 55 | None |
+| [payload.zip (Testing 1)](https://www.virustotal.com/gui/file/6b506fb9a1711611944a68a541320767eaa8d3a3a99456dab82acdb46c360d5d) | 1 of 55 | Varist (Java/Heuristic-70!HC) |
+
+We believe the setup EXE detections are false alarms. This is a judgement, not proof. It is based on these checks:
+
+- The detections are mostly generic or machine-learning verdicts on an unsigned installer with an uncommon format.
+- Compiling the 0.2.9 setup program from the source archive in that release, and repacking the files taken from the EXE, gave a byte-for-byte identical EXE. The three older EXEs did not reproduce exactly. Their compiled code differs, possibly because of a different compiler version. This has not been confirmed.
+- [LivingWorldLauncher.jar for 0.2.9](https://www.virustotal.com/gui/file/4bf38bcff057f298994cc302c0dfa03a2071e82ce5faec46f0c58f4564bf484f) was scanned separately and flagged by none of 66 engines. The same file is inside the 0.2.9 EXE.
+- `java.exe` and `javaw.exe` inside the 0.2.9 EXE were flagged by none, and carry the Eclipse Foundation's signature.
+
+The cause of the Testing 1 detection has not been traced.
+
+## How the ClamAV scan was done
 
 | | |
 | --- | --- |
@@ -30,7 +57,7 @@ The setup EXEs are unsigned, so Windows may show an unknown publisher warning. S
 - The four setup EXEs pack their contents in a custom format. Each was unpacked, all 344 files inside were checked against the installer's own SHA-256 list, and those files were scanned separately.
 - As a check that the scanner was working, it detected the harmless EICAR test file inside a JAR inside a ZIP.
 
-## Results by release
+## ClamAV results by release
 
 ### [Launcher 0.2.9 · Game V12.9](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9)
 
