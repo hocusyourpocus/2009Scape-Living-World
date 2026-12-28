@@ -3,6 +3,7 @@ package rt4;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.*;
+import static rt4.V4Dungeons.name;
 import static rt4.V4Map.*;
 
 /** Checks the bundled chart and the map controls against the packed client. */
@@ -54,6 +55,20 @@ public final class DungeonTest {
         System.out.println("Areas "+areas+", at least 200 tiles "+large+", widest "+big+", slowest "+slowest/1000000+" ms");
         check("Every charted tile belongs to exactly one area",tiles==visited);
     }
+    /** Every bundled name shows where it is anchored, and every way out can be previewed. */
+    static void namesAndExits() {
+        V4Dungeons.Chart c=V4Dungeons.load();
+        for(var e:c.names.entrySet()) {
+            int at=e.getKey(),x=(at>>>14)&16383,z=at&16383;
+            V4Dungeons.area=V4Dungeons.find(c,x,z,at>>>28);
+            if(!e.getValue().equals(name(x,z)))throw new AssertionError("Name at "+x+","+z);
+        }
+        V4Dungeons.area=null;
+        check("All "+c.names.size()+" names show at their own place",c.names.size()>=80);
+        int off=0;
+        for(int to:c.exits.values())if(MapCoverage.containing((to>>>14)&16383,to&16383)==null)off++;
+        check("All "+c.exits.size()+" ways out land on the surface map",off==0&&c.exits.size()>=180);
+    }
     static void captured(String name) throws IOException {
         if(!Boolean.getBoolean("map.capture"))return;
         var image=new java.awt.image.BufferedImage(765,503,1);
@@ -64,6 +79,7 @@ public final class DungeonTest {
         Fixture.start(Path.of(args[0]).toAbsolutePath());
         reset();
         everyArea();
+        namesAndExits();
         stand(3097,9868,0);
         Layer whole=current();
         check("Edgeville Dungeon opens as a whole area",mode==LOCAL&&whole.whole&&whole.covers(px,pz));
@@ -71,10 +87,11 @@ public final class DungeonTest {
         check("Player is centred",CandidateScenes.playerPixel(px,pz)&&cx==px&&cz==pz);
         check("Unrelated caves are left out",!whole.covers(3054,9840));
         check("Ladder to the surface is marked",whole.marks.stream().anyMatch(m->m.type==1&&m.x==3097&&m.z==9867));
-        check("Nearest exit leads to Edgeville",surfaceX==3097&&surfaceZ==3468&&controls()==6);
+        check("Nearest exit leads to Edgeville",surfaceX==3097&&surfaceZ==3469&&controls()==6);
+        check("The place is named",name(px,pz).equals("Edgeville Dungeon")&&name(3237,9858).equals("Varrock Sewers"));
         captured("edgeville");
         click(buttonX(5)+3,top+10,1);CandidateScenes.drawNow();
-        check("Surface button previews that exit",browsingSurface&&cx==3097&&cz==3468&&!CandidateScenes.playerPixel(px,pz));
+        check("Surface button previews that exit",browsingSurface&&cx==3097&&cz==3469&&!CandidateScenes.playerPixel(px,pz));
         captured("surface");
         click(buttonX(5)+3,top+10,1);CandidateScenes.drawNow();
         check("Return goes back to the dungeon",!browsingSurface&&current()==whole);
@@ -86,8 +103,11 @@ public final class DungeonTest {
         check("Right-click returns to the player",floor==0&&current()==whole);
         stand(3168,9572,0);
         check("A different cave gets its own map",current().whole&&current()!=whole&&!current().covers(3097,9868));
+        stand(2713,9564,0);
+        check("Brimhaven Dungeon is named and has its way out",name(px,pz).equals("Brimhaven Dungeon")&&surfaceX==2745&&surfaceZ==3152);
         stand(2882,5310,2);
         check("Upper-floor dungeon opens on its own floor",mode==LOCAL&&plane==2&&floor==2&&current().whole&&current().covers(px,pz));
+        check("Upper-floor dungeon is named",name(px,pz).equals("God Wars Dungeon"));
         captured("godwars");
         stand(2884,9797,0);
         check("Taverley keeps its own chart",mode==TAVERLEY);

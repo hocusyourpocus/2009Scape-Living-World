@@ -15,7 +15,7 @@ ln -s "$game/data" "$out/game/data"; ln -s "$game/server.jar" "$out/game/server.
 cp="$out/game/client.jar:$game/server.jar:$out/tool"
 javac -cp "$cp" -d "$out/tool" "$here"/*.java "$here"/tests/*.java "$t"/installer/V4AtlasBuild.java "$t"/tests/{CandidateScenes,CandidateMapSweep,RunMapTests,MapTest,NativeCoverage,MapAudit}.java
 cd "$out"
-java -cp "$cp" rt4.DungeonAtlasBuild "$out/game" "$out/v4-dungeons.bin"
+java -cp "$cp" rt4.DungeonAtlasBuild "$out/game" "$out/v4-dungeons.bin" "$here"
 # The older map checks use made-up terrain, so they run without the new chart.
 javac -cp "$cp" -d "$out/older" "$t/tests/stubs/rt4/V4.java"
 java -cp "$out/older:$cp" RunMapTests "$out/game" | tail -1

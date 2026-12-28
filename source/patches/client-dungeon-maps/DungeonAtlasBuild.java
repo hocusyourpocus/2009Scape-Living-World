@@ -51,52 +51,27 @@ public final class DungeonAtlasBuild {
         });
     }
 
-    /** Ground-floor objects per surface square: 1 for any object, 2 for a ladder or trapdoor. */
-    static final java.util.Map<Integer,byte[]> above=new HashMap<>();
-    static int above(int x,int z) {
-        byte[] tiles=above.computeIfAbsent((x>>6)<<8|z>>6,key->{
-            byte[] found=new byte[4096];
-            int rx=key>>8,rz=key&255;
-            try {
-                byte[] data=open("l"+rx+"_"+rz,XteaParser.Companion.getRegionXTEA(key));
-                if(data!=null)placements(data,rx,rz,(id,i,j,p,shape,angle)->{
-                    if(p!=0 || shape<9)return;
-                    var d=core.cache.def.impl.SceneryDefinition.forId(id);
-                    boolean ladder="Trapdoor".equals(d.getName());
-                    if(d.getOptions()!=null)for(String o:d.getOptions())ladder|=o!=null && o.contains("Climb");
-                    int at=(j&63)*64+(i&63);
-                    found[at]=(byte)Math.max(found[at],ladder?2:1);
-                });
-            } catch(RuntimeException noKey) { /* No exit is claimed without its surface object. */ }
-            return found;
-        });
-        return tiles[(z&63)*64+(x&63)];
-    }
-
-    /** Follows the server's ordinary ladder rule (ClimbActionHandler.getLadder): an object
-     * on the same tile 6400 south, otherwise a ladder or trapdoor within five tiles. */
-    static int landing(int source) {
-        int x=(source>>>14)&16383,z=(source&16383)-6400;
-        if(source>>>28!=0 || z<0)return -1;
-        for(V4Map.Connection c:V4Map.links.values()) {
-            // A ladder on the next floor wins over the surface.
-            int i=(c.source>>>14)&16383,j=c.source&16383;
-            if(c.source>>>28==1 && Math.abs(i-x)<=5 && Math.abs(j-z-6400)<=5)return -1;
-        }
-        if(MapCoverage.containing(x,z)==null)return -1;
-        if(above(x,z)>0)return x<<14|z;
-        for(int i=x-5;i<=x+5;i++)for(int j=z-5;j<=z+5;j++)if(above(i,j)==2)return i<<14|j;
-        return -1;
-    }
-
     static boolean surface(int rx,int rz) {
         return MapCoverage.containing(rx*64+32,rz*64+32)!=null;
+    }
+
+    /** The drawn tile nearest a point, within the distance the map itself searches. */
+    static int charted(java.util.Map<Integer,byte[]> sheets,int x,int z,int p) {
+        int best=Integer.MAX_VALUE,at=-1;
+        for(int i=x-V4Dungeons.NEAR;i<=x+V4Dungeons.NEAR;i++)for(int j=z-V4Dungeons.NEAR;j<=z+V4Dungeons.NEAR;j++) {
+            byte[] sheet=sheets.get(p<<16|(i>>6)<<8|j>>6);
+            int away=(i-x)*(i-x)+(j-z)*(j-z);
+            if(sheet==null || sheet[(j&63)*64+(i&63)]==0 || away>=best)continue;
+            best=away;at=V4Map.point(i,j,p);
+        }
+        return at;
     }
 
     public static void main(String[] args) throws Throwable {
         Path game=Path.of(args[0]).toAbsolutePath();
         Fixture.start(game);
 
+        java.util.Map<Integer,byte[]> sheetAt=new HashMap<>();
         java.util.Map<Integer,Integer> palette=new LinkedHashMap<>();
         ByteArrayOutputStream body=new ByteArrayOutputStream();
         DataOutputStream out=new DataOutputStream(body);
@@ -138,18 +113,25 @@ public final class DungeonAtlasBuild {
                 }
                 if(count==0)continue;
                 out.writeByte(rx);out.writeByte(rz);out.writeByte(p);out.write(sheet);
+                sheetAt.put(p<<16|rx<<8|rz,sheet);
                 sheets++;tiles+=count;any=true;
             }
             if(any)squares++;
         }
         SortedMap<Integer,Integer> exits=new TreeMap<>();
-        int ladders=0;
-        for(V4Map.Connection c:V4Map.links.values()) {
-            int x=(c.source>>>14)&16383,z=c.source&16383;
-            if(c.type!=1 || c.evidence==2 || c.source>>>28!=0 || surface(x>>6,z>>6))continue;
-            ladders++;
-            int to=landing(c.source);
-            if(to>=0)exits.put(c.source,to);
+        for(String line:Files.readAllLines(Path.of(args[2],"exits.txt"))) {
+            if(line.startsWith("#"))continue;
+            String[] a=line.replace("-> ","").split(" ");
+            int from=V4Map.point(Integer.parseInt(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]));
+            int to=V4Map.point(Integer.parseInt(a[4]),Integer.parseInt(a[5]),0);
+            exits.put(from,to);
+        }
+        java.util.Map<Integer,String> names=new LinkedHashMap<>();
+        for(String line:Files.readAllLines(Path.of(args[2],"names.txt"))) {
+            if(line.startsWith("#"))continue;
+            String[] a=line.substring(0,line.indexOf(" | ")).split(" ",4);
+            int at=charted(sheetAt,Integer.parseInt(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]));
+            if(at<0)System.out.println("No drawn floor beside "+line); else names.put(at,a[3]);
         }
         ByteArrayOutputStream raw=new ByteArrayOutputStream();
         DataOutputStream head=new DataOutputStream(raw);
@@ -157,6 +139,11 @@ public final class DungeonAtlasBuild {
         for(int c:palette.keySet())head.writeInt(c);
         head.writeShort(exits.size());
         for(var e:exits.entrySet()){head.writeInt(e.getKey());head.writeInt(e.getValue());}
+        head.writeShort(names.size());
+        for(var e:names.entrySet()) {
+            byte[] text=e.getValue().getBytes("ISO-8859-1");
+            head.writeInt(e.getKey());head.writeByte(text.length);head.write(text);
+        }
         head.writeShort(sheets);
         body.writeTo(head);
         byte[] plain=raw.toByteArray();
@@ -168,7 +155,7 @@ public final class DungeonAtlasBuild {
         try(DeflaterOutputStream z=new DeflaterOutputStream(f,best)){z.write(plain);}
         Files.write(Path.of(args[1]),file.toByteArray());
         System.out.println("Map squares "+squares+", floors "+sheets+", tiles "+tiles+", colours "+palette.size()
-            +", surface exits "+exits.size()+" of "+ladders+" ladders up"
+            +", surface exits "+exits.size()+", names "+names.size()
             +", squares without readable walls "+noWalls+", unreadable "+failed+", bytes "+file.size()+" from "+plain.length);
     }
 

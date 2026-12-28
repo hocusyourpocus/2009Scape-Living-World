@@ -1,0 +1,91 @@
+# x z floor name | why this place is that one. The map shows the nearest name inside the same area.
+3097 9867 0 Edgeville Dungeon | way out leads to 3097,3469
+3116 9852 0 Edgeville Dungeon | way out leads to 3115,3452
+3088 9971 0 Edgeville Dungeon | way out leads to 3089,3571
+3237 9858 0 Varrock Sewers | way out leads to 3236,3458
+3230 9904 0 Varrock Sewers | way out leads to 3231,3504
+2714 9564 0 Brimhaven Dungeon | way out leads to 2745,3152
+2881 5311 2 God Wars Dungeon | way out leads to 2915,3746
+3169 9572 0 Lumbridge Swamp Caves | way out leads to 3169,3173
+3209 9616 0 Lumbridge Castle cellar | way out leads to 3210,3216
+2856 9569 0 Karamja Volcano | way out leads to 2856,3167
+2833 9657 0 Crandor Dungeon | way out leads to 2834,3258
+3019 9850 0 Dwarven Mine | way out leads to 3020,3450
+3059 9776 0 Dwarven Mine | way out leads to 3061,3376
+3018 9739 0 Mining Guild | way out leads to 3017,3339
+3020 9739 0 Mining Guild | way out leads to 3017,3339
+3008 9550 0 Asgarnian Ice Dungeon | way out leads to 3009,3150
+3103 9576 0 Wizards' Tower basement | way out leads to 3105,3162
+3118 9643 0 Draynor Sewers | way out leads to 3118,3243
+3084 9672 0 Draynor Sewers | way out leads to 3084,3271
+3149 9653 0 H.A.M. Hideout | way out leads to 3165,3251
+2809 10001 0 Fremennik Slayer Dungeon | way out leads to 2796,3615
+2440 10146 0 Waterbirth Island Dungeon | way out leads to 2523,3740
+3483 9510 2 Kalphite Lair | way out leads to 3229,3109
+3505 9496 2 Kalphite Lair | npc Kalphite Guardian lives here
+3480 9508 0 Kalphite Lair | npc Kalphite Guardian lives here
+1859 5244 0 Stronghold of Security | way out leads to 3081,3421
+1913 5226 0 Stronghold of Security | way out leads to 3081,3421
+2309 5240 0 Stronghold of Security | way out leads to 3081,3421
+2350 5215 0 Stronghold of Security | way out leads to 3081,3421
+3205 9379 0 Smoke Dungeon | way out leads to 3310,2963
+3749 9373 0 Mos Le'Harmless Caves | way out leads to 3749,2973
+3534 9705 3 Barrows crypt | way out leads to 3577,3283
+3546 9685 3 Barrows crypt | way out leads to 3565,3276
+3557 9718 3 Barrows crypt | way out leads to 3575,3298
+3558 9703 3 Barrows crypt | way out leads to 3565,3289
+3578 9703 3 Barrows crypt | way out leads to 3557,3298
+3565 9683 3 Barrows crypt | way out leads to 3553,3283
+2569 9522 0 Yanille Agility Dungeon | way out leads to 2569,3121
+2603 9478 0 Yanille Agility Dungeon | way out leads to 2606,3078
+2594 9485 0 Wizards' Guild basement | way out leads to 2594,3086
+3183 5470 0 Chaos Tunnels | way out leads to 3059,3549
+3234 5559 0 Chaos Tunnels | way out leads to 3107,3640
+3248 5490 0 Chaos Tunnels | way out leads to 3120,3571
+3291 5538 0 Chaos Tunnels | way out leads to 3165,3617
+3292 5479 0 Chaos Tunnels | way out leads to 3166,3561
+2696 9682 0 Witchaven Dungeon | way out leads to 2697,3283
+2677 9805 0 Temple of Ikov | way out leads to 2677,3404
+2566 9642 0 Clock Tower basement | way out leads to 2566,3241
+2566 9631 0 Clock Tower basement | way out leads to 2566,3230
+2561 9622 0 Clock Tower basement | way out leads to 2561,3221
+2533 9555 0 Tree Gnome Village Dungeon | way out leads to 2532,3155
+2714 9887 0 Elemental Workshop | way out leads to 2709,3498
+2509 10246 0 Miscellania Dungeon | way out leads to 2509,3847
+3017 10249 0 Lava Maze Dungeon | way out leads to 3069,3857
+3069 10256 0 Lava Maze Dungeon | way out leads to 3017,3850
+2273 4698 0 King Black Dragon's Lair | npc King Black Dragon lives here
+2892 10072 0 Troll Stronghold | way out leads to 2893,3671
+2831 10077 2 Troll Stronghold | way out leads to 2828,3678
+2892 9907 0 Heroes' Guild basement | way out leads to 2892,3508
+2205 4935 1 Burthorpe Games Room | way out leads to 2899,3565
+2463 9897 0 Grand Tree tunnels | way out leads to 2464,3497
+2848 9913 0 Ice Queen's Lair | way out leads to 2847,3513
+2823 9930 0 Ice Queen's Lair | way out leads to 2823,3529
+2857 9917 0 Ice Queen's Lair | way out leads to 2857,3516
+2866 9956 0 Ice Queen's Lair | npc Ice Queen lives here
+2820 9883 0 White Wolf Mountain tunnel | way out leads to 2820,3486
+2876 9880 0 White Wolf Mountain tunnel | way out leads to 2876,3482
+2799 5159 0 Sophanem Dungeon | way out leads to 3315,2796
+2913 4953 3 Jaldraocht Pyramid | way out leads to 3233,2898
+3352 9752 0 Digsite Dungeon | way out leads to 3370,3427
+3352 9816 0 Digsite Dungeon | way out leads to 3370,3427
+2962 9651 0 Port Sarim Rat Pits | way out leads to 3018,3231
+1759 5182 0 Falador Mole Lair | npc Giant Mole lives here
+2923 4443 0 Dagannoth Kings' Lair | npc Dagannoth Rex lives here
+3017 4821 0 The Abyss | npc Abyssal guardian lives here
+3270 4856 0 Ourania Cave | npc Eniola lives here
+2843 9767 0 Entrana Dungeon | npc Zombie lives here
+2485 5159 0 TzHaar City | npc TzHaar-Hur lives here
+2889 10207 0 Keldagrim | npc Black Guard lives here
+2827 10212 1 Keldagrim | npc Black Guard Berserker lives here
+2741 5334 1 Dorgesh-Kaan | npc Cave goblin child lives here
+2699 5329 0 Dorgesh-Kaan | npc Moths lives here
+1757 5358 0 Ancient Cavern | npc Waterfiend lives here
+1781 5340 1 Ancient Cavern | npc Mithril dragon lives here
+2438 4393 0 Evil Chicken's Lair | npc Baby black dragon lives here
+2381 4422 0 Zanaris | npc Otherworldly being lives here
+3146 4596 0 Tarn's Lair | npc Zombie lives here
+3155 4591 1 Tarn's Lair | npc Zombie lives here
+3188 4578 2 Tarn's Lair | npc Zombie lives here
+2993 4380 2 Corporeal Beast's Lair | npc Corporeal Beast lives here

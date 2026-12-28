@@ -4,9 +4,12 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.zip.CRC32;
 import java.util.zip.InflaterInputStream;
 
@@ -16,7 +19,7 @@ import java.util.zip.InflaterInputStream;
  * Only the connected area around the player is shown. Read-only, never saved.
  */
 final class V4Dungeons {
-    static final int MAGIC=0x56344431, MAX_FILE=1_500_000, MAX_RAW=16_000_000;
+    static final int MAGIC=0x56344432, MAX_FILE=1_500_000, MAX_RAW=16_000_000;
     static final int NEAR=4, MAX_SIDE=1024;
 
     /** Immutable tile colours, one 64 by 64 sheet per map square and floor. */
@@ -26,6 +29,8 @@ final class V4Dungeons {
         final HashMap<Integer,Integer> sheets=new HashMap<>();
         /** Ladder position to its landing on the surface map. */
         final HashMap<Integer,Integer> exits=new HashMap<>();
+        /** Place names by a point known to be there. */
+        final LinkedHashMap<Integer,String> names=new LinkedHashMap<>();
         Chart(int[] palette,byte[] data) { this.palette=palette;this.data=data; }
         static int key(int x,int z,int p) { return p<<16 | (x>>6)<<8 | z>>6; }
         /** Palette index, or 0 for no floor. */
@@ -95,6 +100,14 @@ final class V4Dungeons {
             if(from<0 || to<0 || from>=1<<30 || to>=1<<28)throw new IOException("Chart exit");
             result.exits.put(from,to);
         }
+        int names=b.getShort()&65535;
+        for(int i=0;i<names;i++) {
+            if(b.remaining()<7)throw new IOException("Chart names");
+            int at=b.getInt(),length=b.get()&255;
+            if(at<0 || at>=1<<30 || length==0 || length>40 || b.remaining()<length+2)throw new IOException("Chart name");
+            result.names.put(at,new String(raw,b.position(),length,StandardCharsets.ISO_8859_1));
+            b.position(b.position()+length);
+        }
         int count=b.getShort()&65535;
         if(b.remaining()!=count*4099)throw new IOException("Chart length");
         for(int i=0;i<count;i++) {
@@ -160,6 +173,20 @@ final class V4Dungeons {
         return new Area(p,tiles,box);
     }
 
+    /** The nearest named point inside the player's own area, or null. */
+    static String name(int x,int z) {
+        if(chart==null || area==null)return null;
+        String found=null;
+        long best=Long.MAX_VALUE;
+        for(Map.Entry<Integer,String> e:chart.names.entrySet()) {
+            int at=e.getKey(),i=(at>>>14)&16383,j=at&16383;
+            if(at>>>28!=area.plane || !area.holds(i,j))continue;
+            long away=(long)(i-x)*(i-x)+(long)(j-z)*(j-z);
+            if(away<best){best=away;found=e.getValue();}
+        }
+        return found;
+    }
+
     static V4Map.Layer draw(Chart c,Area a,int floor) {
         HashMap<Integer,BitSet> tiles=a.tiles;
         int[] box=a.box;
@@ -188,8 +215,8 @@ final class V4Dungeons {
             // A ladder hole can be an empty tile beside the floor.
             boolean beside=false;
             for(int i=x-1;i<=x+1;i++)for(int j=z-1;j<=z+1;j++)beside|=has(tiles,i,j);
-            Integer exit=link.type==1 && link.evidence<2?c.exits.get(link.source):null;
-            if(exit!=null)link=new V4Map.Connection(link.source,link.id,1,V4Map.EXIT,exit);
+            Integer exit=(link.type==1 || link.type==5) && link.evidence<2?c.exits.get(link.source):null;
+            if(exit!=null)link=new V4Map.Connection(link.source,link.id,link.type,V4Map.EXIT,exit);
             if(beside)pin(layer,new V4Map.Mark(x,z,link.type,link));
         }
         return layer;

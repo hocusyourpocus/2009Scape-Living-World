@@ -25,7 +25,7 @@ public final class V4Map {
     static final long TIMEOUT = 420_000_000L;
     static final int NONE = 0, NATIVE = 1, TAVERLEY = 2, LOCAL = 3, UNAVAILABLE = 4;
     static final int MAX_BYTES = 240000;
-    /** Evidence for a surface exit worked out from the server's ladder rule at build time. */
+    /** Evidence for a way out that was used on a running server; the chart records where it led. */
     static final int EXIT = 3;
     static int point(int x,int z,int p) { return (p<<28) | (x<<14) | z; }
     static final class Connection {
@@ -743,8 +743,9 @@ public final class V4Map {
             border(x, top + 7, w, 21, BRASS);
             text(labels[i], x + w / 2, top + 22, GOLD);
         }
+        String place = layer!=null && layer.whole ? V4Dungeons.name(px,pz) : null;
         String title = mode == TAVERLEY ? (browsingSurface ? "Taverley - surface" : "Taverley Dungeon - floor 0")
-            : preview ? "Surface exit" : (instance ? "Local area - instance" : surfaceX>=0 ? "Dungeon map" : layer!=null && layer.whole ? "Area map" : "Local area") + " - floor " + floor;
+            : preview ? "Surface exit" : (place!=null ? place : instance ? "Local area - instance" : surfaceX>=0 ? "Dungeon map" : layer!=null && layer.whole ? "Area map" : "Local area") + " - floor " + floor;
         if (width > 390) text(title, (buttonX(controls()) + left + width) / 2, top + 22, IVORY);
         int line = top + height - 22;
         box(left, line, width, 22, 0x2f291f); box(left, line, width, 1, BRASS);
