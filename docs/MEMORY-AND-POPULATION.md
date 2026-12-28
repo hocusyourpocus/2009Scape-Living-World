@@ -14,7 +14,7 @@ Measured on December 27, 2026 with the unmodified V12.9 server (`server.jar` SHA
 
 ## What to set
 
-Find your RAM, then check that your world fits. In the launcher, open **Launcher Settings → Server heap (MiB)**. The change applies at the next start.
+Find your RAM, then check that your world fits. The launcher picks a server limit by itself while **Settings → This PC → Automatic memory** is on. To set your own, turn it off, choose **Advanced** and change **Server memory (MiB)**. The change applies at the next start.
 
 | PC memory | Highest server heap we suggest | Largest world at that setting |
 | --- | --- | --- |

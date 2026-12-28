@@ -1,5 +1,7 @@
 # Living World Fast-Forward for Game 12.12
 
+**Playing 12.13?** This EXE refuses 12.13 worlds. Use [Living-World-Fast-Forward-12.13.cmd](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.13/Living-World-Fast-Forward-12.13.cmd) instead.
+
 [Download the standalone Windows x64 EXE](https://github.com/hocusyourpocus/2009Scape-Living-World/raw/refs/heads/main/tools/Living-World-Fast-Forward.exe) · [How to use it](../../README.md#optional-world-fast-forward) · [Game 12.12](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12)
 
 This is an optional offline utility. The launcher does not run, install or update it. The application is unsigned. Microsoft Defender found no threats in the tested EXE on December 28, 2026. On VirusTotal, [2 of 69 engines flagged it](../../docs/VIRUS-SCANS.md#fast-forward-exe-for-1212), including Microsoft. We believe these are false positives. A scan cannot guarantee safety. Keep protection enabled and compare the SHA-256 before running.

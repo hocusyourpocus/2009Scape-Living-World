@@ -67,7 +67,7 @@ The signature is binary RSA SHA-256 over the exact JSON bytes. A signed schema 2
 
 Allowed replacements are the two game JARs, listed plugin classes and plugin.properties, matching static JSON/XML tables and a complete set of 31 cache members. The only additions are absent plugin files. Save format 1 uses migration none. Unknown formats, conversions, deletes, arbitrary installer scripts and unlisted files are refused. A change requiring save conversion needs a new launcher with a reviewed, separately tested converter before publication. Never distribute character records, economy state, world settings, client preferences or credentials. The JAR compatibility checks do not replace a gameplay regression test.
 
-Before first publication, verify the installation in a local world using Updates → Load local update, then Install verified update. The packaged key is the default. Clear any old offline key override first. Verify rollback and recovery of newer progress in Backups. Unattended updates always use the packaged key. Legacy schema 1 files are only for explicitly selected local updates.
+Before first publication, verify the installation in a local world using Settings → This PC → Advanced → Offline updates → Load local update, then Install verified update. The packaged key is the default. Clear any old offline key override first. Verify rollback and recovery of newer progress with Worlds → Restore a backup. Unattended updates always use the packaged key. Legacy schema 1 files are only for explicitly selected local updates.
 
 ## Launcher updates
 
