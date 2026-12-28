@@ -55,4 +55,11 @@ object Tests { val all: List<QuestTest> = listOf(
     THorrorFromTheDeep,
     THauntedMine,
     TInSearchOfTheMyreque,
+    TElementalWorkshopTwo,
+    TGardenOfTranquillity,
+    TDeathToTheDorgeshuun,
+    TGhostsAhoy,
+    TMythsOfTheWhiteLands,
+    TTaiBwoWannaiTrio,
+    TWanted,
 ) }

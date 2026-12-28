@@ -14,5 +14,12 @@ object Catalogue {
         HorrorFromTheDeep,
         HauntedMine,
         InSearchOfTheMyreque,
+        ElementalWorkshopTwo,
+        GardenOfTranquillity,
+        DeathToTheDorgeshuun,
+        GhostsAhoy,
+        MythsOfTheWhiteLands,
+        TaiBwoWannaiTrio,
+        Wanted,
     )
 }
