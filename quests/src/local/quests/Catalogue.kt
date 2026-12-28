@@ -1,0 +1,10 @@
+package local.quests
+
+import local.quests.content.*
+
+/** Every quest in the patch, in no particular order. */
+object Catalogue {
+    val quests: List<LwQuest> = listOf(
+        MountainDaughter,
+    )
+}
