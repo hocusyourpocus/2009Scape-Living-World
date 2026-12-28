@@ -1,0 +1,107 @@
+# Virus scan results
+
+**ClamAV reported no detections in any of the 44 files attached to the six Living World releases listed below.** The files were scanned on 28 December 2026 (UTC).
+
+A clean result from one scanner on one date does not guarantee that a file is safe. Use the steps below to check your own download.
+
+## Check your download
+
+1. Get the SHA-256 of the file you downloaded. Change the file name if yours is different.
+
+   ```powershell
+   Get-FileHash -Algorithm SHA256 -LiteralPath .\Living-World-Setup-0.2.9-x64.exe
+   ```
+
+2. Compare it with the value in the tables below. If they differ, delete the file and download it again from the release page.
+3. Right-click the file in Windows and choose **Scan with Microsoft Defender**.
+
+The setup EXEs are unsigned, so Windows may show an unknown publisher warning. Some antivirus products may also flag unsigned installers by mistake. Please [report any detection](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues/new/choose) with the product name, the detection name and the file's SHA-256.
+
+## How the files were scanned
+
+| | |
+| --- | --- |
+| Scanner | ClamAV 1.5.5 |
+| Signatures | Daily database 28218, built 21 December 2026. 3,628,217 signatures loaded |
+| Files | 44 release files. 37 are unique because some releases share files |
+
+- Every file was downloaded from its GitHub release and matched the SHA-256 published by GitHub.
+- ZIP and JAR contents were scanned too. Size limits were raised, and the scanner was set to report encrypted files or anything over a limit. It reported none.
+- The four setup EXEs pack their contents in a custom format. Each was unpacked, all 344 files inside were checked against the installer's own SHA-256 list, and those files were scanned separately.
+- As a check that the scanner was working, it detected the harmless EICAR test file inside a JAR inside a ZIP.
+
+## Results by release
+
+### [Launcher 0.2.9 · Game V12.9](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9)
+
+| File | SHA-256 | Result |
+| --- | --- | --- |
+| base.json | `d87f85c8d2b71a60a436631186fee7880a31423cf3b66821e369e92a62c03856` | No detection |
+| base.sig | `38f1b2a404673cefdfb4d43738593f6a0da5274a145a0188e23df62a48b5b8ef` | No detection |
+| COMMANDS.md | `c148ab47e5a73209dadbcdaec063bf5385bf9c3e03876838ad78337fd6145bca` | No detection |
+| game.zip | `5fc241031a72db51e96cb0729421c26b9e6743ef0e05cb35afca213aa284eb17` | No detection |
+| launcher.json | `d6ed565cec6adecbcc33f2da3606c6635951e1801c0fdb0015b8860affce1017` | No detection |
+| launcher.sig | `11c94d72ae878d0fce0d81c31042dbc085a30d48faa7ef75524bd674207427da` | No detection |
+| Living-World-0.2.9-Sources.zip | `dfbbd2653c32e2a6ca98c8cb4b07ea97eaf98f351be11229f594e25207cb8397` | No detection |
+| Living-World-Setup-0.2.9-x64.exe | `ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe` | No detection |
+| LivingWorldLauncher.jar | `4bf38bcff057f298994cc302c0dfa03a2071e82ce5faec46f0c58f4564bf484f` | No detection |
+| manifest.json | `ff3ea63dc28a4a3e1a06e1954b8e642d09ae7f943f9adfe769673fc954d6a5a5` | No detection |
+| manifest.sig | `92c760b612e5d9c37dab51014e53a22e70029b8a84180443bd7bf74f44746e96` | No detection |
+| payload.zip | `9d46ddf8b579e247ff727fd71e891854f91419f470c5103b8e17c12de838c4cf` | No detection |
+| SHA256SUMS.txt | `1e68066537ce42105cb3d20b842021aa5680b80b18cd490cee9b3a9328005eaf` | No detection |
+
+### [Launcher 0.2.8 revision 2 · Game V12.8](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-r2-game-12.8)
+
+| File | SHA-256 | Result |
+| --- | --- | --- |
+| base.json | `3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4` | No detection |
+| base.sig | `456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896` | No detection |
+| game.zip | `a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777` | No detection |
+| launcher.json | `acbdce1e7d69b3c8479d667afdc3f6bd506c5e353e51fc9b422e8f2d803ad7c0` | No detection |
+| launcher.sig | `fb55c206ab407dddfc2bda7b0d4a2e43286b0d3e901574aa3502e197e2f5e7f4` | No detection |
+| Living-World-0.2.8-r2-Sources.zip | `3945390ea5211585f42b1101097e2da2ac88313d1f6b59190e3b8c5491cd95d9` | No detection |
+| Living-World-Setup-0.2.8-r2-x64.exe | `4b23a1f06292521abbaa77bcddbf1617767671c7304f3a3b9f526fc1d001f50a` | No detection |
+| LivingWorldLauncher.jar | `89ed78c983271388480edaef000f4e7fb0f1be44f8b519ac15ce1fbef3609f55` | No detection |
+| SHA256SUMS.txt | `df9340aad3212a5725da3552710b7efbc08e4b96206d80a7c6f64d8adbab91b0` | No detection |
+
+### [Launcher 0.2.8 · Game V12.8](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.8-game-12.8)
+
+| File | SHA-256 | Result |
+| --- | --- | --- |
+| base.json | `3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4` | No detection |
+| base.sig | `456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896` | No detection |
+| game.zip | `a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777` | No detection |
+| launcher.json | `4ff5d549f381a89fa9af41e33238d95c7c822d09c8ab34584a1131aec76382be` | No detection |
+| launcher.sig | `68423b3343f5450f88857acebd91c1f2702c6b91786797038493e4e74a9fa2a0` | No detection |
+| Living-World-0.2.8-Sources.zip | `a2b730ef80ca6d83fc8d925eb6d697e3019f52290715f591976aed24b8f730f2` | No detection |
+| Living-World-Setup-0.2.8-x64.exe | `726aa1673cbe9e5a8993c3f6a0a34048be84097ca93f53a1f0a64cb26081d4de` | No detection |
+| LivingWorldLauncher.jar | `c6785cf35d830c0832009db405c04bde16d8c41c9a684f208df06de62a874f81` | No detection |
+| SHA256SUMS.txt | `25eebef752a4129cfce19cf0bd69e9184769636dc8030c321122e6680a0e5ebe` | No detection |
+
+### [Launcher 0.2.7 · Game V12.8](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.7-game-12.8)
+
+| File | SHA-256 | Result |
+| --- | --- | --- |
+| base.json | `3b8e50a426210324ba02f3539a60fb46036f4cf263823e11e2d78e8eea4a59e4` | No detection |
+| base.sig | `456c16e44e88b625f2219e6de014c84b3901e3581d6230dad09bef55438fd896` | No detection |
+| game.zip | `a3052b28c8e89906ae13c9153f39c3f00c71af1e24d6671f741180876a68b777` | No detection |
+| Living-World-0.2.7-Sources.zip | `f53d15e23e94b2daa29e3f1917077dd1e54694c1e1786eade5066bfe8508bfa7` | No detection |
+| Living-World-Setup-0.2.7-x64.exe | `64e452ca523148f739199de0079b1d715be2f86280411902702c11fdf789949c` | No detection |
+| SHA256SUMS.txt | `a7a0413ab7a57357305cd61c26e013680abfe4634ce0696dbdc2c89c627c39d2` | No detection |
+
+### [V12.9 Testing 2](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/releases/tag/lw-12.9-v4-r3-testing-2)
+
+| File | SHA-256 | Result |
+| --- | --- | --- |
+| manifest.json | `10c662122e2be4aedbf3a0dd2fe220752e7909d350eebbcd35497531da01e0fd` | No detection |
+| manifest.sig | `d0b8257a6cdfe0d631a043c2567fa21859dc08fb2d7c14376f7bea6aa0e06dff` | No detection |
+| payload.zip | `9d46ddf8b579e247ff727fd71e891854f91419f470c5103b8e17c12de838c4cf` | No detection |
+| SHA256SUMS.txt | `9ab24f8fe99a6f0e61d59797f245bc9930a44965a3d27437437c9afdb18e2de0` | No detection |
+
+### [V12.8 Testing 1](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/releases/tag/lw-12.8-bots-testing-1)
+
+| File | SHA-256 | Result |
+| --- | --- | --- |
+| manifest.json | `8d64b26d8018cef36c83f3784a675107fdee18ca3530809e474d2270002fa51b` | No detection |
+| manifest.sig | `bd51c71495063eb3f82d16e163cb31298989c8a7c413048cef20b2b73bfae9a1` | No detection |
+| payload.zip | `6b506fb9a1711611944a68a541320767eaa8d3a3a99456dab82acdb46c360d5d` | No detection |

@@ -6,7 +6,7 @@ Living World is a single-player project built from the 2009Scape community proje
 
 ## Windows x64 download
 
-[**Living-World-Setup-0.2.9-x64.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.9-game-12.9/Living-World-Setup-0.2.9-x64.exe) · [Release notes and checksums](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9) · [In-game commands](docs/COMMANDS.md)
+[**Living-World-Setup-0.2.9-x64.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-0.2.9-game-12.9/Living-World-Setup-0.2.9-x64.exe) · [Release notes and checksums](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-0.2.9-game-12.9) · [Virus scan results](docs/VIRUS-SCANS.md) · [In-game commands](docs/COMMANDS.md)
 
 **Living World V12.9** combines **Client V4 R3** and **Cognitive Bots 1.6**. One installer includes Launcher 0.2.9 and Java 11. New worlds download the signed game on first use. No GitHub account is required. You can play offline once the download finishes.
 
