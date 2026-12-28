@@ -35,7 +35,7 @@ These files are in the [12.13 release](https://github.com/hocusyourpocus/2009Sca
 
 | File | What it is | Flagged by | SHA-256 |
 | --- | --- | --- | --- |
-| [payload.zip](https://www.virustotal.com/gui/file/9573ff0ab603e58ab97a97e7bfc3d8f5a8e9282b0edf6cd59f51ddf2581dbc48) | The game update | 0 of 49 | `9573ff0ab603e58ab97a97e7bfc3d8f5a8e9282b0edf6cd59f51ddf2581dbc48` |
+| [payload.zip](https://www.virustotal.com/gui/file/9573ff0ab603e58ab97a97e7bfc3d8f5a8e9282b0edf6cd59f51ddf2581dbc48) | The game update | 0 of 52 | `9573ff0ab603e58ab97a97e7bfc3d8f5a8e9282b0edf6cd59f51ddf2581dbc48` |
 | [LivingWorldLauncher.jar](https://www.virustotal.com/gui/file/45c47bff504578f5051c0dfadbfb9e2884e982c02034c68fe2904edd759efc78) | The launcher update | 0 of 65 | `45c47bff504578f5051c0dfadbfb9e2884e982c02034c68fe2904edd759efc78` |
 | [Living-World-Setup-0.2.11-x64.exe](https://www.virustotal.com/gui/file/bf7051358567876a937bb66d0d94bde144af4af9081ea0d70858d5e4a8bc595b) | Setup for new players | 8 of 70 | `bf7051358567876a937bb66d0d94bde144af4af9081ea0d70858d5e4a8bc595b` |
 | [Living-World-Fast-Forward-12.13.cmd](https://www.virustotal.com/gui/file/5e6cd7cdb8c11cffcc210f7fac87a6ddde47a21ffbac066f30f3ce9fc62f4b3e) | Optional fast-forward tool | 0 of 62 | `5e6cd7cdb8c11cffcc210f7fac87a6ddde47a21ffbac066f30f3ce9fc62f4b3e` |
