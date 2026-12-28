@@ -1,0 +1,8 @@
+{
+  "base": "d8f5d865e6d9c1c40ed7b9b5d00c48e78631a783f0a03d50cf1a58c6696418bb",
+  "jar": "81281c4ee3d149d6d5dbb30e9e0594f91c882a556af7aa49668ee1b137e8ef4a",
+  "className": "local/livingworld/Autonomy11.js",
+  "before": "6d559f474175e7467ff6ce12b5466d4e450dbdba00914e146334683ff7542e41",
+  "after": "05d315a5ae8a112770df70b98c013a4869c22531ad9019983103ef4e22fe37df",
+  "changed": "One extra hasPath() check in nativeTradeStart14 uses the existing busy reply. All other trade phases and movement behavior are unchanged."
+}

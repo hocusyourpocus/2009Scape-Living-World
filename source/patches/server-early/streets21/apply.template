@@ -1,0 +1,94 @@
+// V10.3 Windows installer, using the Java runtime shipped with Singleplayer.
+(function(){
+'use strict'
+var info=__MANIFEST__
+var J=Java.type, Sys=J('java.lang.System'), Files=J('java.nio.file.Files'), Paths=J('java.nio.file.Paths'), Option=J('java.nio.file.StandardCopyOption')
+var Zip=J('java.util.zip.ZipFile'), Entry=J('java.util.zip.ZipEntry'), Out=J('java.util.zip.ZipOutputStream'), BufferOut=J('java.io.BufferedOutputStream')
+var md=J('java.security.MessageDigest').getInstance('SHA-256'), Integer=J('java.math.BigInteger')
+function hash(bytes){return ('0000000000000000000000000000000000000000000000000000000000000000'+String(new Integer(1,md.digest(bytes)).toString(16))).slice(-64).toUpperCase()}
+function sha(f){return hash(Files.readAllBytes(f))}
+function check(a,msg){if(!a)throw Error(msg)}
+function bytes(j,e){var stream=j.getInputStream(e);try{return stream.readAllBytes()}finally{stream.close()}}
+function readText(f){return String(new java.lang.String(Files.readAllBytes(f),'UTF-8')).trim()}
+function copyZip(src,dest,replacements){
+ var j=new Zip(src.toFile())
+ try{
+  var out=new Out(new BufferOut(Files.newOutputStream(dest)))
+  try{
+   var items=j.entries(),count=0
+   while(items.hasMoreElements()){
+    var e=items.nextElement(),k=String(e.getName()),entry=new Entry(k),r=replacements[k]
+    entry.setTime(e.getTime());out.putNextEntry(entry)
+    if(r){check(hash(bytes(j,e))===r.original,'Unexpected original class '+k);out.write(r.payload);count++}
+    else{var stream=j.getInputStream(e);try{stream.transferTo(out)}finally{stream.close()}}
+    out.closeEntry()
+   }
+   check(count===info.files.length,'Incomplete server')
+  }finally{out.close()}
+ }finally{j.close()}
+}
+function verify(a,b,reps){
+ var original=new Zip(a.toFile())
+ try{
+  var patched=new Zip(b.toFile())
+  try{
+   check(original.size()===patched.size(),'Archive size changed')
+   var nodes=original.entries(),edits=0
+   while(nodes.hasMoreElements()){
+    var old=nodes.nextElement(),k=String(old.getName()),e=patched.getEntry(k),r=reps[k]
+    check(e!==null,'Missing '+k)
+    if(r)edits++
+    check(hash(bytes(patched,e))===(r?r.patched:hash(bytes(original,old))),'Check failed for '+k)
+   }
+   check(edits===info.files.length,'Missing patches')
+  }finally{patched.close()}
+ }finally{original.close()}
+}
+function main(){
+ var home=Paths.get(Sys.getenv('SHOP21_ROOT')).toAbsolutePath().normalize()
+ var game=home.resolve('game'),server=game.resolve('server.jar'),backup=game.resolve('Workshop-backup').resolve('V10.3'),old=backup.resolve('server-v10.1.jar'),note=backup.resolve('installed.sha256')
+ var folder=Paths.get(Sys.getenv('MARKET_PACKAGE')).toAbsolutePath().normalize().resolve('Files')
+ var op=String(Sys.getenv('SHOP21_MODE')),stage=null,edits=Object.create(null)
+ print('2009Scape Workshop V10.3   '+op);print('Selected folder   '+home)
+ check(['Install','Uninstall','Verify'].indexOf(op)>=0,'Invalid operation')
+ check(Files.isRegularFile(server)&&!Files.isSymbolicLink(server),'Missing or redirected server')
+ check(!Files.isSymbolicLink(backup.getParent())&&!Files.isSymbolicLink(backup)&&!Files.isSymbolicLink(old)&&!Files.isSymbolicLink(note),'Backup location is redirected')
+ var current=sha(server),base=current===info.base,known=!base&&Files.isRegularFile(note)&&readText(note)===current
+ check(base||known,'Unknown server. This update needs the matching Direct Trading V10.1 server. No changes were made.')
+ info.files.forEach(function(item){
+  if(op!=='Uninstall'){
+   item.payload=Files.readAllBytes(folder.resolve(item.file))
+   check(hash(item.payload)===item.patched,'Damaged package. Extract the full ZIP again.')
+  }
+  edits[item.path]=item
+ })
+ if(known){
+  check(Files.isRegularFile(old)&&sha(old)===info.base,'Original backup missing or damaged. Restore stopped.')
+  verify(old,server,edits)
+  if(op!=='Uninstall'){print('Verified. Workshop V10.3 is already installed.');return}
+ }else if(op!=='Install'){print('Verified. Direct Trading V10.1 is present.');return}
+ try{
+  stage=Files.createTempFile(game,'workshop-stage-','.jar')
+  var target
+  if(op==='Install'){
+   print('Preparing and checking the server archive...')
+   copyZip(server,stage,edits);verify(server,stage,edits);target=sha(stage)
+   Files.createDirectories(backup)
+   if(!Files.exists(old))Files.copy(server,old)
+   check(sha(old)===info.base,'An existing backup is damaged. Your server was left unchanged.')
+   print('Backup   '+old)
+   Files.write(note,new java.lang.String(target).getBytes('UTF-8'))
+   check(readText(note)===target,'Unable to record install')
+  }else{
+   Files.copy(old,stage,Option.REPLACE_EXISTING);target=info.base
+   check(sha(stage)===target,'Restore failed its integrity check')
+  }
+  check(sha(server)===current,'Server changed while working. Close the game and try again.')
+  Files.move(stage,server,Option.ATOMIC_MOVE,Option.REPLACE_EXISTING)
+  stage=null
+  check(sha(server)===target,'Server verification failed. Backup is at '+old)
+  print(op==='Install'?'Installed and verified Workshop V10.3. Start Singleplayer normally.':'Restored Direct Trading V10.1. Player saves and exchange data retained.')
+ }finally{if(stage!==null)Files.deleteIfExists(stage)}
+}
+try{main()}catch(e){print('Setup stopped. '+e);exit(1)}
+})()

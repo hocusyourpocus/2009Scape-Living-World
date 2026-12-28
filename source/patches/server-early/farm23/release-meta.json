@@ -1,0 +1,16 @@
+{
+  "length": 43220776,
+  "payload": "B44EF694C04B914220DF4C452CB9B44815EC901EAF51C2F6453B3AE8BCE2C315",
+  "decoded": 4635478,
+  "entries": 17822,
+  "folder": "Lumbridge-Farm-V10.4",
+  "current": "V10.4",
+  "milestone": "Lumbridge Farm Fix",
+  "hash": "9E60A27AE7CEF1C79AEDAC3ED900B043757D5BC3A6AF0578FB5760AFB5E65A1E",
+  "sources": {
+    "V10.3": "3253D6934048BA5BEA1952F9F17918163B719CF1EBE3A8C7179801FF6FBB3147"
+  },
+  "changes": {
+    "V10.3": 1
+  }
+}

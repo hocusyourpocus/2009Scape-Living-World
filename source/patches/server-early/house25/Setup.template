@@ -1,0 +1,205 @@
+param([ValidateSet('Install','Verify','Uninstall')][string]$Mode,[string]$Root,[string]$Target)
+$ErrorActionPreference='Stop'
+Set-StrictMode -Version 2
+Add-Type -AssemblyName System.IO.Compression
+$version='__CURRENT__'
+$release='__LABEL__'
+$pin='__HASH__'
+$keys=@(__KEYS__)
+$digests=@(__DIGESTS__)
+$expected='__PAYLOAD__'
+$payload=Join-Path $Root 'Files\Update.gz'
+function Get-PatchDigest([string]$Path){
+ $h=[Security.Cryptography.SHA256]::Create()
+ try{
+  $stream=[IO.File]::OpenRead($Path)
+  try{return [BitConverter]::ToString($h.ComputeHash($stream)).Replace('-','')}
+  finally{$stream.Dispose()}
+ }finally{$h.Dispose()}
+}
+function Get-PatchGame([string]$Path,[bool]$Expanded=$false){
+ if(!$Path){return}
+ $dir=[IO.Path]::GetFullPath($Path)
+ if([IO.File]::Exists($dir)){
+  if([IO.Path]::GetFileName($dir) -notin 'launch.bat','server.jar'){return}
+  $dir=[IO.Path]::GetDirectoryName($dir)
+ }
+ if(![IO.Directory]::Exists($dir)){return}
+ $options=@('.','game')
+ if($Expanded){$options+='singleplayer\game';$options+='2009scape\singleplayer\game'}
+ foreach($sub in $options){
+  $candidate=[IO.Path]::GetFullPath([IO.Path]::Combine($dir,$sub))
+  if([IO.File]::Exists([IO.Path]::Combine($candidate,'server.jar')) -and [IO.File]::Exists([IO.Path]::Combine($candidate,'worldprops\default.conf'))){return $candidate}
+ }
+}
+function Find-PatchGame {
+ if($Target){
+  $chosen=Get-PatchGame $Target $true
+  if(!$chosen){throw 'No compatible game folder at that location. Drag the singleplayer folder containing launch.bat onto the installer.'}
+  return $chosen
+ }
+ $p=$Root
+ for($i=0;$i -lt 3 -and $p;$i++){
+  $found=Get-PatchGame $p
+  if($found){return $found}
+  $parent=[IO.Directory]::GetParent($p)
+  if(!$parent){break}
+  $p=$parent.FullName
+ }
+ if($env:USERPROFILE){
+  $found=Get-PatchGame ([IO.Path]::Combine($env:USERPROFILE,'2009scape\singleplayer'))
+  if($found){return $found}
+ }
+ if($env:AIO_TEST_NOPAUSE){throw 'Select your singleplayer folder containing launch.bat.'}
+ Add-Type -AssemblyName System.Windows.Forms
+ $pick=New-Object System.Windows.Forms.FolderBrowserDialog
+ try{
+  $pick.Description="2009Scape $release  |  Select your singleplayer folder containing launch.bat."
+  $pick.ShowNewFolderButton=$false
+  if($pick.ShowDialog() -ne [Windows.Forms.DialogResult]::OK){throw 'Cancelled. No changes made.'}
+  $found=Get-PatchGame $pick.SelectedPath $true
+  if(!$found){throw 'Select the singleplayer folder containing launch.bat.'}
+  return $found
+ }finally{$pick.Dispose()}
+}
+function Assert-PatchPath([string]$Path){
+ if([IO.File]::Exists($Path) -or [IO.Directory]::Exists($Path)){
+  if([IO.File]::GetAttributes($Path) -band [IO.FileAttributes]::ReparsePoint){throw "A linked game or backup path was found. Use the real folder. $Path"}
+ }
+}
+function Assert-PatchClosed {
+ foreach($suffix in '-journal','-wal','-shm'){
+  if([IO.File]::Exists($db+$suffix)){throw 'An exchange database is active. Close Singleplayer cleanly, then try again.'}
+ }
+ $javaDir=[IO.Path]::Combine([IO.Path]::GetDirectoryName($game),'jre\')
+ foreach($proc in @(Get-Process -Name java,javaw -ErrorAction SilentlyContinue)){
+  if($proc.Path -and $proc.Path.StartsWith($javaDir,[StringComparison]::OrdinalIgnoreCase)){throw 'Close Singleplayer, its client and its server first.'}
+ }
+ foreach($item in $server,$db){
+  if([IO.File]::Exists($item)){
+   try{$lock=[IO.File]::Open($item,'Open','Read','None');$lock.Dispose()}
+   catch{throw "Close Singleplayer and the local server. The installer needs exclusive access to $item"}
+  }
+ }
+}
+function Show-PatchSettings {
+ try{
+  $settings=[IO.File]::ReadAllText([IO.Path]::Combine($game,'worldprops\default.conf'))
+  foreach($row in @('enable_bots=true','autostock_ge=false','bots_influence_ge_price=false','wild_pvp_enabled=true')){
+   $k,$v=$row.Split('=')
+   if($settings -notmatch ('(?im)^\s*'+$k+'\s*=\s*'+$v+'\b')){Write-Host "Optional settings check. Tested with $row." -ForegroundColor Yellow}
+  }
+ }catch{Write-Host 'Could not check the optional game settings.' -ForegroundColor Yellow}
+}
+function Write-PatchCandidate([int]$Index,[string]$Dest){
+ $source=[IO.File]::ReadAllBytes($server)
+ $stream=[IO.File]::OpenRead($payload)
+ try{
+  $gz=[IO.Compression.GzipStream]::new($stream,[IO.Compression.CompressionMode]::Decompress)
+  try{
+   $buf=New-Object byte[] __DECODED__
+   $offset=0
+   while($offset -lt $buf.Length){
+    $n=$gz.Read($buf,$offset,($buf.Length-$offset))
+    if($n -le 0){throw 'The update ended early.'}
+    $offset+=$n
+   }
+   if($gz.ReadByte() -ne -1){throw 'Unexpected update data.'}
+  }finally{$gz.Dispose()}
+ }finally{$stream.Dispose()}
+ $program=New-Object byte[] __LENGTH__
+ $p=0;$pos=0;$stride=4*$keys.Count
+ while($p -lt $buf.Length){
+  $n=[BitConverter]::ToInt32($buf,$p);$p+=4
+  if($n -gt 0){
+   $start=[BitConverter]::ToInt32($buf,($p+4*$Index));$p+=$stride
+   [Buffer]::BlockCopy($source,$start,$program,$pos,$n)
+  }elseif($n -lt 0){
+   $n=-$n
+   [Buffer]::BlockCopy($buf,$p,$program,$pos,$n);$p+=$n
+  }else{throw 'Invalid update record.'}
+  $pos+=$n
+ }
+ if($pos -ne $program.Length -or $p -ne $buf.Length){throw 'Incomplete update.'}
+ [IO.File]::WriteAllBytes($Dest,$program)
+}
+function Set-PatchServer([string]$Stage,[string]$SaveAs,[string]$From,[string]$To){
+ if((Get-PatchDigest $Stage) -ne $To){throw 'Verification failed before installation. The current server was kept.'}
+ Assert-PatchClosed
+ if((Get-PatchDigest $server) -ne $From){throw 'The game changed during installation. Close it and run the installer again.'}
+ if([IO.File]::Exists($SaveAs)){throw 'A backup already exists. No files were replaced.'}
+ [IO.File]::Replace($Stage,$server,$SaveAs)
+ if((Get-PatchDigest $server) -ne $To -or (Get-PatchDigest $SaveAs) -ne $From){throw "Check the server and backup before playing. Backup location $SaveAs"}
+}
+function Find-PatchBackup {
+ if(![IO.Directory]::Exists($backups)){return}
+ foreach($dir in @([IO.Directory]::GetDirectories($backups) | Sort-Object -Descending)){
+  if([IO.Path]::GetFileName($dir) -notmatch '^\d{8}-\d{6}-\d{3}-[a-f0-9]{12}$'){continue}
+  Assert-PatchPath $dir
+  $prior=[IO.Path]::Combine($dir,'previous.jar')
+  if(![IO.File]::Exists($prior) -or [IO.File]::Exists([IO.Path]::Combine($dir,'removed.jar'))){continue}
+  foreach($name in 'previous.jar','installed.sha256','original.sha256'){Assert-PatchPath ([IO.Path]::Combine($dir,$name))}
+  if([IO.File]::ReadAllText([IO.Path]::Combine($dir,'installed.sha256')).Trim() -ne $pin){throw 'The installation receipt does not match. No changes made.'}
+  return $dir
+ }
+}
+Write-Host "2009Scape Living World    $release    $version    $Mode"
+$game=Find-PatchGame
+$server=[IO.Path]::Combine($game,'server.jar')
+$db=[IO.Path]::Combine($game,'data\eco\grandexchange.db')
+$backupBase=[IO.Path]::Combine($game,'LivingWorld-Patches')
+$backups=[IO.Path]::Combine($backupBase,$version)
+Write-Host "Game folder    $game"
+foreach($path in $game,$server,$backupBase,$backups){Assert-PatchPath $path}
+if($Mode -ne 'Verify'){Assert-PatchClosed}
+$now=Get-PatchDigest $server
+$index=[Array]::IndexOf($digests,$now)
+if($now -ne $pin -and $index -lt 0){throw "Unknown server build. This release supports Living World V10.3 (Patch 01 or standalone) and V10.4. No changes made. SHA-256 $now"}
+if($Mode -ne 'Uninstall'){
+ if(![IO.File]::Exists($payload) -or (Get-PatchDigest $payload) -ne $expected){throw 'Missing or damaged update data. Extract the entire ZIP again.'}
+}
+if($now -eq $pin){
+ if($Mode -ne 'Uninstall'){
+  Write-Host "Verified. Living World $version is already installed. Nothing changed." -ForegroundColor Green
+  Show-PatchSettings
+  return
+ }
+ $restore=Find-PatchBackup
+ if(!$restore){throw "No matching $release backup. Use the installer that originally applied $version on this PC."}
+ $prior=[IO.Path]::Combine($restore,'previous.jar')
+ $old=[IO.File]::ReadAllText([IO.Path]::Combine($restore,'original.sha256')).Trim()
+ $oldIndex=[Array]::IndexOf($digests,$old)
+ if($oldIndex -lt 0 -or (Get-PatchDigest $prior) -ne $old){throw 'Missing or damaged backup. The current server was kept.'}
+ $stage=[IO.Path]::Combine($restore,('restore-'+[guid]::NewGuid().ToString('N')+'.tmp'))
+ try{
+  [IO.File]::Copy($prior,$stage)
+  Set-PatchServer $stage ([IO.Path]::Combine($restore,'removed.jar')) $pin $old
+ }finally{if([IO.File]::Exists($stage)){[IO.File]::Delete($stage)}}
+ Write-Host "Restored $($keys[$oldIndex]). Current saves, settings and market retained." -ForegroundColor Green
+ return
+}
+$detected=$keys[$index]
+Write-Host "Detected    $detected"
+if($Mode -eq 'Verify'){
+ Write-Host "Compatible with $release. Run Install.cmd to update to $version."
+ return
+}
+if($Mode -eq 'Uninstall'){Write-Host "$release is not installed. Nothing changed.";return}
+$stamp=(Get-Date -Format 'yyyyMMdd-HHmmss-fff')+'-'+[guid]::NewGuid().ToString('N').Substring(0,12)
+$work=[IO.Path]::Combine($backups,$stamp)
+[void][IO.Directory]::CreateDirectory($work)
+foreach($path in $backupBase,$backups,$work){Assert-PatchPath $path}
+$stage=[IO.Path]::Combine($work,'candidate.tmp')
+Write-Host "Updating $detected to $version. Preparing and verifying the server..."
+try{
+ Write-PatchCandidate $index $stage
+ [IO.File]::WriteAllText([IO.Path]::Combine($work,'original.sha256'),$now)
+ [IO.File]::WriteAllText([IO.Path]::Combine($work,'installed.sha256'),$pin)
+ [IO.File]::WriteAllText([IO.Path]::Combine($work,'version.txt'),"$detected to $version   /   $release")
+ Set-PatchServer $stage ([IO.Path]::Combine($work,'previous.jar')) $now $pin
+}finally{if([IO.File]::Exists($stage)){[IO.File]::Delete($stage)}}
+Write-Host "Installed and verified Living World $version." -ForegroundColor Green
+Write-Host "Backup    $work"
+Write-Host 'Saves, settings and market retained. Start Singleplayer normally.'
+Show-PatchSettings
+

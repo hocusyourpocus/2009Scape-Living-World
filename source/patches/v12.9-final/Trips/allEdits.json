@@ -1,0 +1,42 @@
+[
+  [
+    "function studyWalk17(v,dest){",
+    "// Budget for the ground route, including a turn through the resident\n// scheduler at each native waypoint. Never renew this estimate on retries.\nfunction allowTrail16(state,plan){\n if(state.limit16===undefined){\n  var tiles=plan.length()-1;\n  state.limit16=Math.max(450,Math.min(1600,120+2*tiles+24*Math.ceil(tiles/24)));\n }\n}\n// Server path quotas can defer an actor for an entire round of decisions.\n// Exclude only that wait, up to 240 ticks per leg, from the stall detector.\n// Quota waits never supply a waypoint or extend the hard deadline.\nfunction quota16(state,now){\n if(state.queuedAt16===undefined)return 0;\n return Math.min(240-(state.queued16||0),Math.max(0,now-state.queuedAt16));\n}\nfunction resumeTrail16(state,now){\n var skip=quota16(state,now);\n state.queuedAt16=undefined;\n if(!skip)return;\n state.queued16=(state.queued16||0)+skip;\n state.progress=Math.min(now,state.progress+skip);\n if(state.arrivedAt16!==undefined)state.idle16=(state.idle16||0)+skip;\n}\nfunction legExpired16(v,t,now,l,dest){\n var elapsed=now-t.legAt;\n if(elapsed<=450)return false;\n var state=v.studyNav17;\n if(!state||state.key!==String(dest)||!state.limit16||elapsed>state.limit16)return true;\n // A real endpoint is required. Merely spending path budget is not progress.\n return !(state.lastHop&&state.lastHop.equals(l))&&\n        !(state.arrivedAt16>=t.legAt&&now-state.arrivedAt16-(state.idle16||0)-quota16(state,now)<=140);\n}\n\nfunction studyWalk17(v,dest){"
+  ],
+  [
+    "if(state.lastHop.equals(l)){state.progress=age;state.retry=0}",
+    "if(state.lastHop.equals(l)){state.arrivedAt16=age;state.idle16=0;state.progress=age;state.retry=0}"
+  ],
+  [
+    "if(state.lastHop){\n  if(state.lastHop.equals(l))",
+    "resumeTrail16(state,age);\n if(state.lastHop){\n  if(state.lastHop.equals(l))"
+  ],
+  [
+    "state.wait14=true;state.progress=Math.min(age,state.progress+3);v.next=age+3;return true",
+    "state.wait14=true;state.queuedAt16=age;v.next=age+3;return true"
+  ],
+  [
+    "state.wait14=true;state.progress=Math.min(age,state.progress+4);v.next=age+4;return true",
+    "state.wait14=true;state.queuedAt16=age;v.next=age+4;return true"
+  ],
+  [
+    "if(!state.plan){qaReport(v,'study_changed',key);return studyStop16(v,false)}",
+    "if(!state.plan){qaReport(v,'study_changed',key);return studyStop16(v,false)}\n  allowTrail16(state,state.plan);"
+  ],
+  [
+    "if(age-t.legAt>450){qaReport(v,'study_deadline',node.name);return studyStop16(v,false)}",
+    "if(legExpired16(v,t,age,b.getLocation(),dest)){qaReport(v,'study_deadline',node.name);return studyStop16(v,false)}\n if(age-t.legAt>450&&!v.studyNav17.extended16){v.studyNav17.extended16=true;qaReport(v,'study_detour',node.name)}"
+  ],
+  [
+    "function studyStop16(v,success){var t=v.studyTrip16,r=v.r11;if(!t)return false;var interrupted14=lw14Enabled()&&!success&&LW14Journey.interrupted(v,t);",
+    "// A native death ends one outing. Keeping the old destination after respawn\n// would train the route memory on the wrong origin and restart the same risk.\nfunction deathCount16(r){\n return r&&r.events?Number(r.events.deaths)||0:0;\n}\nfunction endAfterDeath16(v,t){\n if(!t||t!==v.studyTrip16||t.deaths16===undefined||deathCount16(v.r11)<=t.deaths16)return false;\n // This is intentionally per actor. Keep other residents' routes independent.\n v.studyDenied16=v.studyDenied16||{};\n v.studyDenied16[t.target]=Math.max(v.studyDenied16[t.target]||0,age+1000);\n if(v.charmTrip14){v.charmTrip14=null;v.charmRetry14=Math.max(v.charmRetry14||0,age+300)}\n if(v.outing14)lw14Cancel(v);\n qaReport(v,'route_interrupted_death',t.target);\n return studyStop16(v,false,true);\n}\n\nfunction studyStop16(v,success,respawn16){var t=v.studyTrip16,r=v.r11;if(!t)return false;var interrupted14=!success&&(respawn16===true||lw14Enabled()&&LW14Journey.interrupted(v,t));"
+  ],
+  [
+    "v.studyTrip16={s:s,route:route,i:0,at:age,legAt:age,target:",
+    "v.studyTrip16={s:s,route:route,i:0,at:age,legAt:age,deaths16:deathCount16(r),target:"
+  ],
+  [
+    "function studyPulse16(v){var t=v.studyTrip16,b=v.b;if(!t)return false;",
+    "function studyPulse16(v){var t=v.studyTrip16,b=v.b;if(!t)return false;if(endAfterDeath16(v,t))return true;"
+  ]
+]

@@ -1,0 +1,91 @@
+{
+  "content/global/skill/construction/BuildRoomDialogue.class": [
+    {
+      "after": "D1FE1664D3DF9C12536599B1488C53C76063E96CF7E766011ECB7955C6718690",
+      "before": "99EAC600AF917F570F4E841739C946796D52325E8E1777D9523DE2C79D7F0460",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "content/global/skill/construction/BuildingUtils.class": [
+    {
+      "after": "C0FE2D52278452D7574DF50B1F78D4F36DB699CE73056C0C3CD41D4D70570396",
+      "before": "EB569E27B0FF7D940B12C5DE0463BF08F7317436B34C56AA0334BD1DF23EB4AE",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "content/global/skill/construction/HouseManager.class": [
+    {
+      "after": "74AB1CE41D10BE729D19AA6E9647B70940B558B126B6104583309A4896DCD736",
+      "before": "E217208D386BE3A763C39E0103AEADBE21863B0C423D4C46FFC33727C878BE19",
+      "module": "../options25/patch.py"
+    },
+    {
+      "after": "12C70618CCA325C008805AE9CEC38877EF6EA4AFA390B63BBA30E1D0C6A7C2A5",
+      "before": "74AB1CE41D10BE729D19AA6E9647B70940B558B126B6104583309A4896DCD736",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "content/global/skill/construction/HouseRoomChecks.class": [
+    {
+      "after": "5A3C8974795F961FCE70B4CEF4D45B22B6F4E4992A5E7A767808C897F73F582F",
+      "before": "BF0431EA46DF8713F7C11F2B8D0E3192F149125B374A774DFDB10824DC1ED26F",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "content/global/skill/construction/HouseZone.class": [
+    {
+      "after": "2A0819389BCF0A39BEA003A739BE76F12C0CD1532AFEA36656F6B40C3CE54721",
+      "before": "C011711282944418BA2353CAB41B2DB85A900D07A1802B028F0F80E5BB09C8CA",
+      "module": "../options25/patch.py"
+    }
+  ],
+  "content/global/skill/construction/RemovalDialogue.class": [
+    {
+      "after": "AEC8FC99F4A34ED901884249B54A195231D8A2C79866D2CDFB54D439BF272B43",
+      "before": "BD8AF521F1C85D37D066E2A5CB12AAA0AE4A0977D05920759EEB45E55FB502C5",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "content/global/skill/construction/Room.class": [
+    {
+      "after": "1730F74E6EB3218449311EC577364F0F19EAD4E6BBC185885DB587B5601A6D12",
+      "before": "365A72016B1CF1D9C5E13C07BFCE23909B08AC6432990990E0531FE4B6FDD096",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "content/global/skill/construction/decoration/StaircasePlugin$BuildDialogue.class": [
+    {
+      "after": "01DACBC980AE18969A586B3A14EA751CD48D4C0A04B4AB06FF881DA3FEA858E0",
+      "before": "5E0AA4F95F9E0AD984FD220CBF9CCB003639934BD97FE8546A20365B8F8A5D9E",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "content/global/skill/construction/decoration/StaircasePlugin.class": [
+    {
+      "after": "4FE23D3FB9550CB1040B7F45CC955C7FE635F8EB7DFB698561523842C6B79F1E",
+      "before": "AB5771E475B388587FB41CB34DA037F75593B61E72AE816810ACE7E450898838",
+      "module": "../basement25/navigation25.py"
+    }
+  ],
+  "core/game/system/command/sets/LocalEconomy.class": [
+    {
+      "after": "10C432F4185E6257024A70AEBBEB957B1243A6C79C0B40E23B0DFF0D945F2B66",
+      "before": "3DAD915218C12898C95EFB8363D0FAEE1FEDB1C9AD97B68FA7679F4A839E0013",
+      "module": "World25.js"
+    }
+  ],
+  "core/game/world/update/MarketSpeech25.class": [
+    {
+      "after": "8C69DEE1BCE784B8A4EA9EBA34BC81FFFE0419ABD29901EBFEEB576CCB89B147",
+      "before": null,
+      "module": "../house25/speech.py"
+    }
+  ],
+  "core/game/world/update/UpdateMasks.class": [
+    {
+      "after": "8546A3F23E8182D325A1331FD8D5150EB99F8ADF723AD4377CCE764ED6884692",
+      "before": "2795DC0FC0C5E63C35B5215DBB8A955F44469C5DC32640BAD72593DF26D9DEDF",
+      "module": "../house25/speech.py"
+    }
+  ]
+}

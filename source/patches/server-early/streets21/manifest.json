@@ -1,0 +1,95 @@
+{
+  "base": "046FFD26F02FEE6D76360CD9AFE9F1130D15CED214E03F8FEA241FE6356B00E0",
+  "files": [
+    {
+      "path": "content/region/fremennik/rellekka/handlers/RellekkaZone.class",
+      "original": "C625B92F00CD8D22765EB545655FC75D391FB64BB3B8973C074FC370F68BAA68",
+      "patched": "A94FCD2C6265F76FD6838207C304DDE8FE4EC49FF3DEA1FE58EC46F712493583",
+      "file": "change0.bin"
+    },
+    {
+      "path": "core/game/system/command/sets/LocalEconomy.class",
+      "original": "B72C9E0F4C938C5110A991FD4796ED954856AFE77CA9061557A4F2DAA79B1DBB",
+      "patched": "0AA0428F2A978139161161FFC6161CB0749DDEC683583E306CBA89F03B8D3CE1",
+      "file": "change1.bin"
+    },
+    {
+      "path": "core/net/packet/PacketProcessor.class",
+      "original": "014464ED0A7BBE8A6F53954C3485CD0AB530F0128F45211FE244A2CFEAE6E441",
+      "patched": "400629244D1F48A96FCAD6F0FD9B76FD632C2C6DC2CD203F81159B8B1D4AF8DF",
+      "file": "change2.bin"
+    },
+    {
+      "path": "content/global/bots/CannonballSmelter.class",
+      "original": "EE85F596F6FB08A0984BD0A445BBEEAEA06BEDDBDB4CD8A4666A0FB11B5710B7",
+      "patched": "1B43D9F96CED1AE1A1BE84949D7E3C13E25DA7A078A501755E2D34ECA04D4A04",
+      "file": "change3.bin"
+    },
+    {
+      "path": "content/global/bots/VarrockSmither$tick$1.class",
+      "original": "23E6B654684C263B820B9C6139757F85A32DDE5D1039FA023CAAEC1C5D3E72E1",
+      "patched": "B38F91D032D4DFC0F60E07E4AD981E67CC1D3B2A301CBF990747A50BEABED499",
+      "file": "change4.bin"
+    },
+    {
+      "path": "content/global/bots/VarrockSmither.class",
+      "original": "8547AC2CE12A042C2F9A8814672AF7A8CF51F6DCCB8B896819B64CA905AA234E",
+      "patched": "EF015BCD4FBCE65710B2FF9FC74D84A8EE6B1826ECCE61972F323B1ED0A07046",
+      "file": "change5.bin"
+    },
+    {
+      "path": "core/game/node/entity/impl/WalkingQueue.class",
+      "original": "7253206DC2E8814E56E7FDD8CD2287FE7AEC858EDEB3B69304752624570F2060",
+      "patched": "3A35837348EA62D528AC168DA40E0D6137F39069AA31529D031564CE5C9A0B28",
+      "file": "change6.bin"
+    },
+    {
+      "path": "core/game/global/action/DoorActionHandler$1.class",
+      "original": "4EAFB5299926A3EF5F1973C07DCC3B629CDE2E17D15830CD49D1D56A90938972",
+      "patched": "88D9A716ADB1648AE45392ACA5A95BE48A2EFC334A207309F3F06B0D6849CF1B",
+      "file": "change7.bin"
+    },
+    {
+      "path": "core/game/global/action/DoorActionHandler$2.class",
+      "original": "16B409F819A3D5682CC9163977609E2B98017652B774CBB0982E5E47BB1DA316",
+      "patched": "12F2EC0C4B9A46B9BA19BF386ED1FD359F62781701598D4EC7B0C5D80F9C22D4",
+      "file": "change8.bin"
+    },
+    {
+      "path": "content/global/skill/agility/AgilityHandler.class",
+      "original": "C683B57E778514C771EBA6ACA1784329DF7A8CF27B8FFD3FA927575842B09937",
+      "patched": "3C8661521F19BFA0A254A7792896E85CEFFDB05DAFC855A42FC4B41D4FC8514A",
+      "file": "change9.bin"
+    },
+    {
+      "path": "core/game/shops/Shop.class",
+      "original": "9E5819959B2ADB48994128F28F11991B0A5007D3660AED17078BFF05A2348C3B",
+      "patched": "25D4C1BF21481C61A32A27B42B15BF7A37AF4749E67FDE1C915EE311868A5270",
+      "file": "change10.bin"
+    },
+    {
+      "path": "core/game/bots/ScriptAPI.class",
+      "original": "A0E1888F979BBECDDEF03FC4BBD9DCD7138697EC226F16216E75D5788D866781",
+      "patched": "542D6BEDCEEFA856F98098211CE719B804946DB349B608350B6990E366E22F69",
+      "file": "change11.bin"
+    },
+    {
+      "path": "content/global/skill/agility/shortcuts/StileShortcut$defineListeners$1.class",
+      "original": "A6BF228EB31D7C99F16CBF1DA8679ABA52C40DCBA3394D55126BB9BBD026368A",
+      "patched": "25F775B19AF6E98763731D1748D8D6E0B79656BF9D5B28DA978C897956EDA8CD",
+      "file": "change12.bin"
+    },
+    {
+      "path": "content/global/skill/agility/shortcuts/StileShortcut$defineListeners$1$1.class",
+      "original": "4BCC45C4B3DFFFA1BBFDEAA897B6BE5622C7598A641BC2F89975FB709DBDBA0B",
+      "patched": "6E2D01D1CBABB831BC3771AF2C32FA67ED6C88D5BEA5CADBC6DE01CCDD6A8406",
+      "file": "change13.bin"
+    },
+    {
+      "path": "content/minigame/pyramidplunder/PyramidPlunderMinigame$defineListeners$1$1.class",
+      "original": "6D3F06E202C86C1B99122F08B93FB7884CE3AD4CECEBF505759956A775F60A56",
+      "patched": "6E9693A63294BCAFE3B4273585BB78B3067414F77654214833EB731D7BA575BD",
+      "file": "change14.bin"
+    }
+  ]
+}

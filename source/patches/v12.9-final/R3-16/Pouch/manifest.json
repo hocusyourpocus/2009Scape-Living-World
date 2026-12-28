@@ -1,0 +1,36 @@
+{
+  "client_input": "6f85f5056b8b3dff5ac4bfdcc58037d2ecc4af6406883e58a929f4b024b9d521",
+  "client_output": "798097c3a9cb85c695c72f460c6884cf024b66b6764c1e7ae772998558da9691",
+  "files": 3995,
+  "edits": {
+    "rt4/Purse16$Panel$1.class": {
+      "before": "53374aec631c51a17927233995ecfdc1345bca653625f6962da75385af1c3c39",
+      "after": "b40c00725d530b6340e5b43f9e6b1fcffdfe3ca94a099ca4f109b90e38c89a63"
+    },
+    "rt4/Purse16$Panel.class": {
+      "before": "fc2a0fd0426c4c2648189c6e72b5bc0794f81bab84920dee8d08cd5821eae816",
+      "after": "229d50d905a82246ce524990482d1d27eef9811cef5f91501d42f276b2466de7"
+    },
+    "rt4/Purse16$Session.class": {
+      "before": "5da9f1e6bfa3594844bc29e384d1b4fb6ac966b2c5a55dd33353488fb03e917e",
+      "after": "0739e19c793425d4f86530778a8b2b35d407f59fdca725d42902d66e8c0d5636"
+    },
+    "rt4/Purse16$Transfer.class": {
+      "before": "b9595b40ab563c1d7e1530edc6a192e797f9f6e5a0c86df9e8db7c24551afebe",
+      "after": "37554367acabf90ab27c1041cb783ce3c9e01f25fd05027e5040bcc92b01bdbd"
+    },
+    "rt4/Purse16$WindowUI$1.class": {
+      "before": "b293d8cabdffccaa7b7ffb1dadb884e5159ee57ebb10e53ad983bec7d021183c",
+      "after": "28ca49ce1e7f9c2178e21fe9acb3b028f9370e76c195aff34cd29f0cd08b1107"
+    },
+    "rt4/Purse16$WindowUI.class": {
+      "before": "13c9f6c1a086ecd0d14cf7ec8bfdebe30cf893e53bfa03fc99ee91efdfbaaf64",
+      "after": "1850c9c1335aaa5d2f34dc46c1c1f87dfb66277c4cf8babdaa1d2253787fd434"
+    },
+    "rt4/Purse16.class": {
+      "before": "d762e5a9e1d69d7e5dd5eb7f1849ed173d7f30e9c38f15bf53dcb8cb0334ea33",
+      "after": "6c043165765a6c12f6f66b28f1b6d1c27c8c61dea427b93460035537ef922c99"
+    }
+  },
+  "source": "83c0208007abe2a1eb28854b8f0de80655b9b3279c9d8a29cbd965892e74fee1"
+}

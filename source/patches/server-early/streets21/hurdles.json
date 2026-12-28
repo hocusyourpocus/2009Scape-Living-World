@@ -1,0 +1,17 @@
+[
+  {
+    "path": "content/global/skill/agility/shortcuts/StileShortcut$defineListeners$1.class",
+    "before": "A6BF228EB31D7C99F16CBF1DA8679ABA52C40DCBA3394D55126BB9BBD026368A",
+    "after": "25F775B19AF6E98763731D1748D8D6E0B79656BF9D5B28DA978C897956EDA8CD"
+  },
+  {
+    "path": "content/global/skill/agility/shortcuts/StileShortcut$defineListeners$1$1.class",
+    "before": "4BCC45C4B3DFFFA1BBFDEAA897B6BE5622C7598A641BC2F89975FB709DBDBA0B",
+    "after": "6E2D01D1CBABB831BC3771AF2C32FA67ED6C88D5BEA5CADBC6DE01CCDD6A8406"
+  },
+  {
+    "path": "content/minigame/pyramidplunder/PyramidPlunderMinigame$defineListeners$1$1.class",
+    "before": "6D3F06E202C86C1B99122F08B93FB7884CE3AD4CECEBF505759956A775F60A56",
+    "after": "6E9693A63294BCAFE3B4273585BB78B3067414F77654214833EB731D7BA575BD"
+  }
+]

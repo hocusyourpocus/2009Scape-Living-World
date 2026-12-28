@@ -1,0 +1,14 @@
+{
+  "baseClient": "50aade191e72dc2b5b6d29cf67e2d6f0ab6d4c2bafd02644c939b57df665d260",
+  "client": "a5cd7ebcee69014d45a0ce272560da76a6015c856bef09cad04c033402bcba62",
+  "orderedBaseCatalog": "7b8d7356c6f4a2f247589feb77964894c533b887ea4aa7dae4abf3fe4a281f5c",
+  "orderedClientCatalog": "451933dd40ceb2e8b3211a1172a936154728db056fb726aa5ebd590f38efd4d8",
+  "changedEntries": [
+    "rt4/V4Map.class"
+  ],
+  "unchangedEntries": 3994,
+  "totalEntries": 3995,
+  "unchangedOrder": true,
+  "classSHA256": "21606e61706aea2b345366ebb1911adb00c96672674d2743ffe9fdb94d64d438",
+  "sourceSHA256": "5aaa7a8746c32ca1fd3da6184b44e246b681ca750374d99b23dad07bfb45eb3a"
+}

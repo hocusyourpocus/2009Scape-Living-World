@@ -1,0 +1,1 @@
+for(let n of process.argv.slice(2)){let [f,k]=n.split(':');for(let m of require('./read')(f).methods)if(new RegExp(k,'i').test(m.name))console.log(m.name,m.sig.replace(/L[^;]*\//g,'').replace(/;/g,' '))}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "level",
+    "input": "shop15-level.bin",
+    "path": "content/global/skill/construction/decoration/study/LecternPlugin$TeleTabButton.class",
+    "sha": "15ee63b0b486730253eacabf7aeb7b59c141ab5086f2c0f0ccb44bcc0dd977c3"
+  },
+  {
+    "id": "trowel",
+    "input": "shop15-trowel.bin",
+    "path": "content/global/skill/construction/decoration/workshop/ToolsPlugin$ToolDialogue.class",
+    "sha": "4f2108e90be61f67226e67d538835b40044bb4f4b0f8a20cb4e8b0b1d8226b42"
+  },
+  {
+    "id": "cat",
+    "input": "shop15-cat.bin",
+    "path": "content/global/skill/construction/decoration/workshop/ClockmakersBenchPlugin$ClockmakerBenchDialogue.class",
+    "sha": "c5cc602ad01518c33647c967542c6a3201ac074bd39d15e6f3be97e4db5e79f2"
+  },
+  {
+    "id": "repairs",
+    "input": "shop15-repairs.bin",
+    "path": "content/global/skill/construction/decoration/workshop/ArmourStand$RepairDialogue.class",
+    "sha": "a27e77866d7939e509ad73ad80a060dcd16a87a2c90362cbec52a8190b14cd47"
+  }
+]

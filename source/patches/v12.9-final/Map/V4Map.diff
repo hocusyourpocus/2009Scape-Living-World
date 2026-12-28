@@ -1,0 +1,286 @@
+--- original/rt4/V4Map.java
++++ repaired/rt4/V4Map.java
+@@ -83,6 +83,9 @@
+     static Layer local;
+     static int left, top, width, height, cx, cz, scale, px, pz, plane, floor, mode;
+     static int baseX, baseZ, nativeZoom;
++    // Exact on-map landing for the closest visible, server-recorded exit.
++    // This is a temporary preview anchor, never a guessed 6400-tile offset.
++    static int surfaceX=-1, surfaceZ=-1, previewScale=4;
+     static boolean browsingSurface, follow, instance;
+     static Object scene, minimap;
+     static long frame;
+@@ -99,6 +102,7 @@
+ 
+     static void forgetExploration() {
+         Arrays.fill(explored,null);
++        surfaceX=surfaceZ=-1;browsingSurface=false;
+         anchored=false;
+         visited.clear();
+         surfaceMarks.clear();
+@@ -106,6 +110,7 @@
+ 
+     static void clearView() {
+         frame = 0; mode = NONE; local = null; scene = null; minimap = null;
++        surfaceX=surfaceZ=-1;
+         surfaceMarks.clear();
+         browsingSurface = false; follow = true; layout = 0;
+     }
+@@ -192,7 +197,47 @@
+         if (d == null) return;
+         int t = kind(d.ops);
+         if(c!=null && c.type!=t) c=null;
+-        if (t > 0) layer.marks.add(new Mark(wx,wz,t,c));
++        if(t<=0)return;
++        // Several objects may share a tile. Prefer a known destination over
++        // a generic option, and never stack identical symbols.
++        for(int i=layer.marks.size()-1;i>=0;i--){
++            Mark old=layer.marks.get(i);
++            if(old.x!=wx || old.z!=wz)break;
++            if(old.type==t){
++                if(c!=null && (old.link==null || old.link.evidence<c.evidence))
++                    layer.marks.set(i,new Mark(wx,wz,t,c));
++                return;
++            }
++        }
++        layer.marks.add(new Mark(wx,wz,t,c));
++    }
++
++    static void markSlot(Layer layer,long key,int x,int z,int p,boolean open) {
++        if(key==0)return;
++        if(open){
++            // A ladder hole may have no floor primitive. Keep that tile blank.
++            // Only a registered, visible source next to real terrain gets a pin.
++            if(instance)return;
++            int id=(int)(key>>>32)&0x7fffffff;
++            Connection c=links.get(((long)point(layer.x+x,layer.z+z,p)<<32)|id);
++            if(c==null || c.evidence!=2)return;
++            boolean adjacent=false;
++            for(int i=x-1;i<=x+1&&!adjacent;i++)for(int j=z-1;j<=z+1;j++){
++                Tile a=SceneGraph.tiles[p][i][j];
++                if(a!=null && (SceneGraph.renderFlags[p][i][j]&24)==0 && (a.plainTile!=null || a.shapedTile!=null)){
++                    adjacent=true;break;
++                }
++            }
++            if(!adjacent)return;
++        }
++        mark(layer,key,x,z,p);
++    }
++    static void collect(Layer layer,int p,int x,int z,boolean open) {
++        Tile tile=SceneGraph.tiles[p][x][z];
++        if(tile.sceneryLen>0)markSlot(layer,SceneGraph.getSceneryKey(p,x,z),x,z,p,open);
++        if(tile.wall!=null)markSlot(layer,SceneGraph.getWallKey(p,x,z),x,z,p,open);
++        if(tile.wallDecor!=null)markSlot(layer,SceneGraph.getWallDecorKey(p,x,z),x,z,p,open);
++        if(tile.groundDecor!=null)markSlot(layer,SceneGraph.getGroundDecorKey(p,x,z),x,z,p,open);
+     }
+ 
+     /** Use the client's real minimap tile colours and visibility mask. No entity or item scan. */
+@@ -211,14 +256,16 @@
+             // Require an actual floor primitive. A placeholder tile is not a floor.
+             if (colour == 0) {
+                 Tile tile = SceneGraph.tiles[p][x][z];
+-                if (tile.plainTile == null && tile.shapedTile == null) continue;
++                if (tile.plainTile == null && tile.shapedTile == null) {
++                    collect(layer,p,x,z,true);
++                    continue;
++                }
+                 colour = 0x82765b;
+             }
+             long wall = SceneGraph.getWallKey(p, x, z);
+             layer.image.pixels[x + (103 - z) * 104] = wall != 0 ? 0x483c34 : colour;
+             drawn++;
+-            mark(layer, SceneGraph.getSceneryKey(p, x, z), x, z, p);
+-            mark(layer, wall, x, z, p);
++            collect(layer,p,x,z,false);
+         }
+         return drawn > 0 ? layer : null;
+     }
+@@ -287,19 +334,31 @@
+             int lx=x-baseX,lz=z-baseZ;
+             if(lx<=0 || lx>102 || lz<=0 || lz>102 || (SceneGraph.renderFlags[0][lx][lz]&24)!=0
+                     || SceneGraph.tiles[0][lx][lz]==null || (x==2884 && z==3397)) continue;
+-            long key=SceneGraph.getSceneryKey(0,lx,lz);
+-            if(key==0 || ((int)(key>>>32)&0x7fffffff)!=c.id) continue;
++            if(!matches(SceneGraph.getSceneryKey(0,lx,lz),c.id)
++               && !matches(SceneGraph.getWallKey(0,lx,lz),c.id)
++               && !matches(SceneGraph.getWallDecorKey(0,lx,lz),c.id)
++               && !matches(SceneGraph.getGroundDecorKey(0,lx,lz),c.id))continue;
+             surfaceMarks.add(new Mark(x,z,c.type,c));
+         }
+     }
++
++    static boolean matches(long key,int id){return key!=0 && ((int)(key>>>32)&0x7fffffff)==id;}
+ 
+     // The engine can recycle the outer tile array on a house rebuild. Check visible
+     // tile identities and hidden flags each frame for dynamic scenes.
+     static int dynamicLayout(int p) {
+         if (SceneGraph.tiles == null || p < 0 || p >= SceneGraph.tiles.length) return 0;
+         int hash = 1;
+-        for (int x = 1; x <= 102; x++) for (int z = 1; z <= 102; z++)
+-            hash = 31 * hash + System.identityHashCode(SceneGraph.tiles[p][x][z]) + SceneGraph.renderFlags[p][x][z];
++        for (int x = 1; x <= 102; x++) for (int z = 1; z <= 102; z++) {
++            Tile tile=SceneGraph.tiles[p][x][z];
++            hash = 31 * hash + System.identityHashCode(tile) + SceneGraph.renderFlags[p][x][z];
++            if(tile==null)continue;
++            // Doors and ladders can change in place while the map is open.
++            if(tile.wall!=null)hash=31*hash+Long.hashCode(tile.wall.key);
++            if(tile.wallDecor!=null)hash=31*hash+Long.hashCode(tile.wallDecor.key);
++            if(tile.groundDecor!=null)hash=31*hash+Long.hashCode(tile.groundDecor.key);
++            if(tile.sceneryLen>0)hash=31*hash+Long.hashCode(SceneGraph.getSceneryKey(p,x,z));
++        }
+         return hash;
+     }
+ 
+@@ -332,6 +391,10 @@
+     }
+ 
+     static void zoom(int direction) {
++        if(mode==LOCAL && browsingSurface){
++            previewScale=bound(previewScale+direction,2,8);
++            return;
++        }
+         if (mode == NATIVE) {
+             int idx = Arrays.binarySearch(NATIVE_ZOOM, WorldMap.getTargetZoom());
+             if (idx >= 0) WorldMap.setTargetZoom(NATIVE_ZOOM[bound(idx + direction, 0, NATIVE_ZOOM.length - 1)]);
+@@ -364,13 +427,14 @@
+         switch (id) {
+             case 2: return 62;
+             case 3: return mode == TAVERLEY ? 72 : 27;
++            case 5: return 72;
+             default: return 27;
+         }
+     }
+ 
+     static int controls() {
+         if (mode == TAVERLEY) return 4;
+-        return mode == LOCAL && !instance ? 5 : 3;
++        return mode == LOCAL && !instance ? (surfaceX>=0 && floor==plane ? 6 : 5) : 3;
+     }
+ 
+     static int buttonX(int id) {
+@@ -417,10 +481,22 @@
+         } else if (id == 3 && mode == TAVERLEY) {
+             if (browsingSurface) centre();
+             else { browsingSurface = true; follow = false; cx = 2884; cz = 3397; }
++        } else if (id==5 && mode==LOCAL && !instance && surfaceX>=0){
++            if(browsingSurface)centre();
++            else {browsingSurface=true;follow=false;cx=surfaceX;cz=surfaceZ;previewScale=4;}
+         } else if (id == 3 || id == 4) {
++            if(browsingSurface)centre();
+             int next = bound(floor + (id == 3 ? -1 : 1), 0, 3);
+-            if (floor != next) { local = null; floor = next; follow = floor == plane; }
++            if (floor != next) { local = null;surfaceX=surfaceZ=-1;floor = next; follow = floor == plane; }
+         } else if (y >= top + 33 && y < top + height - 22 && current() != null) {
++            if(mode==LOCAL && browsingSurface){
++                int targetX=cx+Math.round((x-midX())/(float)previewScale);
++                int targetZ=cz-Math.round((y-midY())/(float)previewScale);
++                if(WorldMap.currentMap!=null && MapCoverage.containing(targetX,targetZ)==WorldMap.currentMap){
++                    cx=targetX;cz=targetZ;
++                }
++                return true;
++            }
+             Layer view = current();
+             cx = bound(cx + Math.round((x - midX()) / (float)scale), view.x, view.x + view.w - 1);
+             cz = bound(cz - Math.round((y - midY()) / (float)scale), view.z, view.z + view.h - 1);
+@@ -461,7 +537,8 @@
+         Map nativeMap = dynamic || newPlane != 0 ? null : MapCoverage.containing(newX, newZ);
+         int next = nativeMap != null && WorldMap.currentMap != null ? NATIVE
+             : !dynamic && taverley(newX, newZ, newPlane) ? TAVERLEY : LOCAL;
+-        int hash = next==LOCAL || next==NATIVE ? dynamicLayout(newPlane) : 0;
++        int inspect=next==LOCAL&&mode==LOCAL&&!dynamic&&newPlane==plane?floor:newPlane;
++        int hash = next==LOCAL || next==NATIVE ? dynamicLayout(inspect) : 0;
+         boolean rebuilt = baseX != Camera.originX || baseZ != Camera.originZ || scene != SceneGraph.tiles
+                 || minimap != MiniMap.sprite || layout != hash;
+         boolean change = next != mode || plane != newPlane || instance != dynamic
+@@ -475,7 +552,7 @@
+             if(visited.size()>=1024) visited.clear();
+             visited.add(point(px,pz,plane));
+         }
+-        if (change || rebuilt) local = null;
++        if (change || rebuilt) {local = null;surfaceX=surfaceZ=-1;}
+         if (change) centre();
+         if (follow) { cx = px; cz = pz; }
+         instance = dynamic; layout = hash; baseX = Camera.originX; baseZ = Camera.originZ;
+@@ -501,8 +578,47 @@
+             return;
+         }
+         if (scale == 0) scale = stored("map.localZoom", 3, 1, 10);
+-        if (mode == LOCAL && local == null) local = readLocal(floor);
++        if (mode == LOCAL) {
++            if(local==null) local=readLocal(floor);
++            if(!instance && local!=null && floor==plane && surfaceX<0
++                    && WorldMap.currentMap!=null && WorldMap.loadPercentage==100)
++                findSurfaceExit(local);
++            if(browsingSurface && (instance || surfaceX<0 || WorldMap.loadPercentage!=100 ||
++                    WorldMap.currentMap==null || MapCoverage.containing(surfaceX,surfaceZ)!=WorldMap.currentMap))centre();
++        }
+         paint(current());
++    }
++
++    /** Link a live, confirmed exit to its actual server landing. Never infer a
++     * destination from a nearby ladder, a differently numbered floor or a name. */
++    static void findSurfaceExit(Layer layer) {
++        int best=Integer.MAX_VALUE;
++        for(Mark m:layer.marks){
++            Connection c=m.link;
++            if(c==null || c.evidence!=2 || c.destination>>>28!=0 || (c.source>>>28)!=plane)continue;
++            if(m.x<=baseX || m.z<=baseZ || m.x>baseX+102 || m.z>baseZ+102)continue;
++            int x=(c.destination>>>14)&16383,z=c.destination&16383;
++            if(Math.abs(m.x-x)<104 && Math.abs(m.z-z)<104)continue;
++            if(MapCoverage.containing(x,z)!=WorldMap.currentMap)continue;
++            int dx=px-m.x,dz=pz-m.z,dist=dx*dx+dz*dz;
++            if(dist<best){best=dist;surfaceX=x;surfaceZ=z;}
++        }
++    }
++
++    /** Preview the installed native surface without moving its own zoom or centre. */
++    static void paintExit() {
++        int oldX=WorldMap.anInt435,oldZ=WorldMap.anInt919;
++        float oldScale=WorldMap.zoom;
++        try {
++            WorldMap.anInt435=cx-WorldMap.originX;
++            WorldMap.anInt919=WorldMap.originZ+WorldMap.length-cz-1;
++            WorldMap.zoom=previewScale*2f;
++            WorldMap.method2225(left,top,height,width);
++            clip();
++            if(WorldMapSafety.allow(width,height))nativePoint(surfaceX,surfaceZ,"Exit to surface");
++        } finally {
++            WorldMap.anInt435=oldX;WorldMap.anInt919=oldZ;WorldMap.zoom=oldScale;
++        }
+     }
+ 
+     static int nativeX(int x) {
+@@ -577,7 +693,9 @@
+         clip();
+         box(left, top, width, height, DARK);
+         Mark selected = null;
+-        if (layer == null) text("Local area - no terrain on this floor", midX(), midY(), GOLD);
++        boolean preview=mode==LOCAL && browsingSurface;
++        if(preview)paintExit();
++        else if (layer == null) text("Local area - no terrain on this floor", midX(), midY(), GOLD);
+         else {
+             layer.sprite().renderResized(sx(layer.x) - scale / 2, sy(layer.z + layer.h - 1) - scale / 2,
+                 layer.w * scale, layer.h * scale);
+@@ -591,7 +709,7 @@
+         }
+         box(left, top, width, 34, 0x2f291f);
+         box(left, top + 33, width, 1, BRASS);
+-        String[] labels = {"-", "+", "Centre", mode == TAVERLEY ? (browsingSurface ? "Dungeon" : "Surface") : "F-", "F+"};
++        String[] labels = {"-", "+", "Centre", mode == TAVERLEY ? (browsingSurface ? "Dungeon" : "Surface") : "F-", "F+",preview?"Return":"Surface"};
+         for (int i = 0; i < controls(); i++) {
+             int x = buttonX(i), w = buttonWidth(i);
+             box(x, top + 7, w, 21, i == buttonAt(Mouse.lastMouseX, Mouse.lastMouseY) ? 0x695033 : 0x493b2a);
+@@ -599,11 +717,11 @@
+             text(labels[i], x + w / 2, top + 22, GOLD);
+         }
+         String title = mode == TAVERLEY ? (browsingSurface ? "Taverley - surface" : "Taverley Dungeon - floor 0")
+-            : (instance ? "Local area - instance" : "Local area") + " - floor " + floor;
++            : preview ? "Surface exit" : (instance ? "Local area - instance" : surfaceX>=0 ? "Dungeon map" : "Local area") + " - floor " + floor;
+         if (width > 390) text(title, (buttonX(controls()) + left + width) / 2, top + 22, IVORY);
+         int line = top + height - 22;
+         box(left, line, width, 22, 0x2f291f); box(left, line, width, 1, BRASS);
+-        String footer = width <= 390 ? title : (mode == TAVERLEY ? "Local area" :
++        String footer = width <= 390 ? title : (preview ? "Surface exit" : mode == TAVERLEY ? "Local area" :
+             layer!=null && layer.remembered ? "Previously seen" :
+             layer!=null && (layer.w>104 || layer.h>104) ? "Explored tiles" : "Loaded tiles only")
+             + "   /   Click to pan   /   Scroll to zoom   /   Right-click to centre";

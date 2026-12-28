@@ -1,0 +1,224 @@
+{
+  "version": "Client Cumulative V3",
+  "base_client_sha256": "e128317d419f8fea353f04cda7ecc291d78ab9e88e9125e369b783d0af1b31d8",
+  "core": {
+    "META-INF/MANIFEST.MF": "d4f38d945da1ebf6233f153a8dbdc0539d17a16fa095462204f903bbe508f0c4",
+    "livingworld/ClientDiagnostics.class": "6599c41e1a98c963281b4fce3addc5000963b3c01081eafbfe9660237e05bfea",
+    "livingworld/ClientLauncher.class": "67462344e996b603241e0e58c062405e053cf6906c806e97f3f6e9f3cee4575b",
+    "livingworld/ClientTiming.class": "34488ed072e5115345be876db3bd7e2143fb05eff085b008d8dab0d6895e9d35",
+    "livingworld/DisplaySupport.class": "cc1532ff3b4d1b7f5369a17370f4e21769258d67721897ba724861bc8564f205",
+    "livingworld/GraphicsCheck.class": "a61476054667255864a50272612df746a36e16a58872bfc00e53c71bc47d8832",
+    "livingworld/LaunchSettings.class": "517ecb69f3cf0fb87cbefdf48eb3f3a39ec271f7a8266850f583e3461f44e145",
+    "livingworld/LocalPrices.class": "d9a8bef95998e6fcd6e3aad8125c14669ebfa059b6b2e3219d389a4b7b4c26da",
+    "livingworld/LocalStatus.class": "4164e342639df68e9b2d2a183a53efcff4833eb1eec0258a1aaafe9dff711d82",
+    "livingworld/MenuSafety.class": "f1eb2609b9159890b999e66a1563b2bd82107d74503f3f5ae0444d840d2a054c",
+    "plugin/Plugin.class": "8b16816b0dc7d62961bebbf5e9eb6187ad68098323513185bebff97849c1acc3",
+    "plugin/PluginInfo.class": "c3d4ce25fa58e5eab37e7fd9f9d1ce234ec69d779771c2d68bd9b5e4a5521887",
+    "plugin/PluginRepository$1.class": "9abe720c78472cb8d038acddea4c8403cbbef6050d03bc2b8c5fbca55730220d",
+    "plugin/PluginRepository$Listeners.class": "b24c7faac43de3d7d9c271ba499a8f4424d3848e87f3edc90e0563b1e07badb3",
+    "plugin/PluginRepository$SafeInput.class": "4782e0d47452733e11e497da31978daf430cd634b52ede1097471c5191294524",
+    "plugin/PluginRepository$StorageMap.class": "68d2076f95b4bcda733df7f138cec77bd5e03d00a85880674502cf31571b71b8",
+    "plugin/PluginRepository.class": "0e0670aa1d58d3bc034199048fd9803495fa0128c08481aa8a16baafdc6a0e6d",
+    "rt4/Cheat.class": "d1a55b0bc046f458ec4645a1d89fbe766806f4fc3ad9db90de96435a3231aa5e",
+    "rt4/ConnectionSettings.class": "54eec227dd4716cee680e0ed3d10ad6b36ce7f3bde4990fc3ffefa32069057bc",
+    "rt4/CreateManager.class": "a53f9749b7e7f81ee9e9eb147a1159e9bc845c93ee78a59de7a727f34b7b19c7",
+    "rt4/Cs1ScriptRunner.class": "c9c184fb8d7bc569151c735ea54653efd84b31cb203b5e228ef9779edd68c41c",
+    "rt4/GameShell.class": "7efda349faaf66627c50f276b41dc00961c09e79126c426f6bfbc165ed57de5c",
+    "rt4/GlobalJsonConfig.class": "dfc6c115ede3ee56ee715b58ee30d184db25eff4d6de857b62bd623fea73c63c",
+    "rt4/LoginManager.class": "bca5df7ff84660608831055b13500c93df2e0636fee13211ac14a0f7470d595b",
+    "rt4/MapCoverage.class": "3c424ec7fdd4bf8f73718a27a2ea1572b1eacc8095602eadeaf21fd99dca4582",
+    "rt4/MapList.class": "86025f17a31ce9a1384821189dcf3ff334b41afe9cd1d5c7b2ab1f9a59d7ca9a",
+    "rt4/TracingException.class": "4701a0ed45c7f09cfbf4c140422372e4f9882b1df6740e7e924bafeac9a10003",
+    "rt4/WorldList.class": "ff07b39ae9073f950b2d5683a21fbc7be294bdaffd17e23fd8abf5380eb19761",
+    "rt4/WorldMap.class": "b691c319175123cace82ce246e43597c0fe9894284cf2c5b5abbc60b9097e9fe",
+    "rt4/WorldMapSafety$Target.class": "2b9af8c9950ed9bc1c8a37295721b072fee53ae94c5700b87bacf38584fdc3f7",
+    "rt4/WorldMapSafety.class": "f75c9e70cfa8b555dfc4688e53fd64496ec0f669211c8051847f4971533d9f8a",
+    "rt4/client.class": "d1150687b2a59f895eac54a3a960dbd0fe1d767a297f7889ec6962e1ee191a19"
+  },
+  "plugins": {
+    "LoginTimer/plugin.class": {
+      "original": "67fc9ce8f446a06843df956c71655045a4dcc511d9524b07111c6721645715bc",
+      "patched": "ac256a509ef6a33f179b5ec5e2deafc2565c658dddd43918344abc6d5ebc268d"
+    },
+    "MiniMenuQOL/plugin.class": {
+      "original": "046879fd4a547f54c10c7f8a989d6df140b3174f63defcf37a0d9c41213c603f",
+      "patched": "dacbf1d3429a430ff53be59315c64666ab918ad277d9e38a659aa94288352c4d"
+    },
+    "RememberMyLogin/plugin.class": {
+      "original": "a8873430fc3cb8dae4e09a44a2863e6baa46b4d712c2d8515dff00d6b0f29b48",
+      "patched": "7b1ba6c4969682b4068a385b27b74e446f28709c29238e5cd4f09a74cc60a066"
+    },
+    "XPDropPlugin/plugin.class": {
+      "original": "651fb17d671becff69ae9a91b1a6d345085451b548256103ed6c169f690c7bec",
+      "patched": "daf6c790eb3a55e1f7adfccca11a12d6261ada5486dab495cb2b997c4eba9a4f"
+    }
+  },
+  "original_core": {
+    "META-INF/MANIFEST.MF": "c55c03b20253886af3d008b81edbfa29d31f54822dee6141c2443600ab78c42a",
+    "plugin/Plugin.class": "23026d74d61d1ccbdbad45206579633a91c2f43e526010a06f2cfa5aa7fe4812",
+    "plugin/PluginInfo.class": "cf805fb1c97a0089d1b2e972c20d81fa39dff573a03bd39fdb4b0a790efa0211",
+    "plugin/PluginRepository.class": "84c83df999617d79e39d48bacaf487fb965006f420545d9c7ad64cefe8f0f76a",
+    "rt4/Cheat.class": "c5d2ac808803d4bce8743d2eaca7791ab288555c6cd89fe66c2bc54724fbd87b",
+    "rt4/CreateManager.class": "8bc38708273adc3e5cfb07ef3932c85b9972d645b1df87e4f60d97dca25db8d8",
+    "rt4/Cs1ScriptRunner.class": "7a32dd56cf3e1382473f3e5f9c67e607b29e15b37b5f85af35fd631b81eafc98",
+    "rt4/GameShell.class": "b112f093eb944739d15c83e8bdc98d8f164d3f66876d9bed61030897a439bf39",
+    "rt4/GlobalJsonConfig.class": "931bd54e9c54ae74d643e46507d96738807e54278cc0a936de0e40af6f3b4c77",
+    "rt4/LoginManager.class": "a4d281edcb1af715917c9f078b6564ccb3ed67d1cf8a34fffcfaeb4de638eb90",
+    "rt4/MapList.class": "2a92d8ba603c3d44df9669b5d0f651ddd3e30463927bc28c30565d3864d4fe9f",
+    "rt4/TracingException.class": "9cb70b7063230511b510f225537093dc74a50d0d9bd04af5678617abc8c2ee38",
+    "rt4/WorldList.class": "ef9954c1b92813ab15f6de462078e9ce699cef5e89a1f9fa3d5b061406efb835",
+    "rt4/WorldMap.class": "78ca7040ab724343b31c7df1c27ca66521999fcf8ccc2a92f00c2019feb5f52f",
+    "rt4/client.class": "42f008c31e20de3e4b64e5a92f4c56575a77e1a12fc0ee40a4dffc340946da86"
+  },
+  "previous_v1": {
+    "version": "Client Stability V1",
+    "base_client_sha256": "e128317d419f8fea353f04cda7ecc291d78ab9e88e9125e369b783d0af1b31d8",
+    "core": {
+      "livingworld/ClientTiming.class": "34488ed072e5115345be876db3bd7e2143fb05eff085b008d8dab0d6895e9d35",
+      "livingworld/MenuSafety.class": "f1eb2609b9159890b999e66a1563b2bd82107d74503f3f5ae0444d840d2a054c",
+      "plugin/Plugin.class": "8b16816b0dc7d62961bebbf5e9eb6187ad68098323513185bebff97849c1acc3",
+      "plugin/PluginInfo.class": "c3d4ce25fa58e5eab37e7fd9f9d1ce234ec69d779771c2d68bd9b5e4a5521887",
+      "plugin/PluginRepository$1.class": "9abe720c78472cb8d038acddea4c8403cbbef6050d03bc2b8c5fbca55730220d",
+      "plugin/PluginRepository$Listeners.class": "287bafcf2872475db5315b217748ad3133844f7a3f74a9aa8d90841cb9c500a8",
+      "plugin/PluginRepository$SafeInput.class": "be869ee1ef7717e9adea2747657a211972316ca5975a44d9a3ae1ff103397677",
+      "plugin/PluginRepository$StorageMap.class": "0dc396f628141855446dbade4ae5e67636ca6cd7f5ae4a080b6180512e424c85",
+      "plugin/PluginRepository.class": "f67d250f489ea533da50f468f7346f9a3ec494c3dd09a06c7dbc82ecfb03b97b",
+      "rt4/GameShell.class": "2690668d4d6cf2c1cd0a4fe269fbfa2c1c7d118b098f0b2c0f6e24bf46fbad8f",
+      "rt4/GlobalJsonConfig.class": "7786c46529d0abbf9442b23c2fa9603d78cf6ac20a65658aeb82b22e21c73270",
+      "rt4/WorldList.class": "ff07b39ae9073f950b2d5683a21fbc7be294bdaffd17e23fd8abf5380eb19761",
+      "rt4/client.class": "f456e94d8464bf0fdb23fd470babae608babb7a30ad2786914a3e368edab9431"
+    },
+    "plugins": {
+      "LoginTimer/plugin.class": {
+        "original": "67fc9ce8f446a06843df956c71655045a4dcc511d9524b07111c6721645715bc",
+        "patched": "ac256a509ef6a33f179b5ec5e2deafc2565c658dddd43918344abc6d5ebc268d"
+      },
+      "MiniMenuQOL/plugin.class": {
+        "original": "046879fd4a547f54c10c7f8a989d6df140b3174f63defcf37a0d9c41213c603f",
+        "patched": "dacbf1d3429a430ff53be59315c64666ab918ad277d9e38a659aa94288352c4d"
+      },
+      "RememberMyLogin/plugin.class": {
+        "original": "a8873430fc3cb8dae4e09a44a2863e6baa46b4d712c2d8515dff00d6b0f29b48",
+        "patched": "7b1ba6c4969682b4068a385b27b74e446f28709c29238e5cd4f09a74cc60a066"
+      },
+      "XPDropPlugin/plugin.class": {
+        "original": "651fb17d671becff69ae9a91b1a6d345085451b548256103ed6c169f690c7bec",
+        "patched": "daf6c790eb3a55e1f7adfccca11a12d6261ada5486dab495cb2b997c4eba9a4f"
+      }
+    },
+    "original_core": {
+      "plugin/Plugin.class": "23026d74d61d1ccbdbad45206579633a91c2f43e526010a06f2cfa5aa7fe4812",
+      "plugin/PluginInfo.class": "cf805fb1c97a0089d1b2e972c20d81fa39dff573a03bd39fdb4b0a790efa0211",
+      "plugin/PluginRepository.class": "84c83df999617d79e39d48bacaf487fb965006f420545d9c7ad64cefe8f0f76a",
+      "rt4/GameShell.class": "b112f093eb944739d15c83e8bdc98d8f164d3f66876d9bed61030897a439bf39",
+      "rt4/GlobalJsonConfig.class": "931bd54e9c54ae74d643e46507d96738807e54278cc0a936de0e40af6f3b4c77",
+      "rt4/WorldList.class": "ef9954c1b92813ab15f6de462078e9ce699cef5e89a1f9fa3d5b061406efb835",
+      "rt4/client.class": "42f008c31e20de3e4b64e5a92f4c56575a77e1a12fc0ee40a4dffc340946da86"
+    }
+  },
+  "previous_v2": {
+    "version": "Client Cumulative V2",
+    "base_client_sha256": "e128317d419f8fea353f04cda7ecc291d78ab9e88e9125e369b783d0af1b31d8",
+    "core": {
+      "livingworld/ClientDiagnostics.class": "4d0b3531a985b74088c3572abf1e0a9b406dab6a2ff92c5a832d167e3cb31836",
+      "livingworld/ClientTiming.class": "34488ed072e5115345be876db3bd7e2143fb05eff085b008d8dab0d6895e9d35",
+      "livingworld/DisplaySupport.class": "cc1532ff3b4d1b7f5369a17370f4e21769258d67721897ba724861bc8564f205",
+      "livingworld/LocalPrices.class": "d9a8bef95998e6fcd6e3aad8125c14669ebfa059b6b2e3219d389a4b7b4c26da",
+      "livingworld/MenuSafety.class": "f1eb2609b9159890b999e66a1563b2bd82107d74503f3f5ae0444d840d2a054c",
+      "plugin/Plugin.class": "8b16816b0dc7d62961bebbf5e9eb6187ad68098323513185bebff97849c1acc3",
+      "plugin/PluginInfo.class": "c3d4ce25fa58e5eab37e7fd9f9d1ce234ec69d779771c2d68bd9b5e4a5521887",
+      "plugin/PluginRepository$1.class": "9abe720c78472cb8d038acddea4c8403cbbef6050d03bc2b8c5fbca55730220d",
+      "plugin/PluginRepository$Listeners.class": "b24c7faac43de3d7d9c271ba499a8f4424d3848e87f3edc90e0563b1e07badb3",
+      "plugin/PluginRepository$SafeInput.class": "4782e0d47452733e11e497da31978daf430cd634b52ede1097471c5191294524",
+      "plugin/PluginRepository$StorageMap.class": "68d2076f95b4bcda733df7f138cec77bd5e03d00a85880674502cf31571b71b8",
+      "plugin/PluginRepository.class": "0e0670aa1d58d3bc034199048fd9803495fa0128c08481aa8a16baafdc6a0e6d",
+      "rt4/Cheat.class": "d1a55b0bc046f458ec4645a1d89fbe766806f4fc3ad9db90de96435a3231aa5e",
+      "rt4/Cs1ScriptRunner.class": "c9c184fb8d7bc569151c735ea54653efd84b31cb203b5e228ef9779edd68c41c",
+      "rt4/GameShell.class": "3c1996afef9fcec26534281a201c565fcb3938dea4106defa38601b28066d3ec",
+      "rt4/GlobalJsonConfig.class": "733c63ac0f174e602c1ca7165d7b9f981a6ca60c944c99623acb83d57c373cf0",
+      "rt4/TracingException.class": "4701a0ed45c7f09cfbf4c140422372e4f9882b1df6740e7e924bafeac9a10003",
+      "rt4/WorldList.class": "ff07b39ae9073f950b2d5683a21fbc7be294bdaffd17e23fd8abf5380eb19761",
+      "rt4/WorldMap.class": "b691c319175123cace82ce246e43597c0fe9894284cf2c5b5abbc60b9097e9fe",
+      "rt4/WorldMapSafety$Target.class": "2b9af8c9950ed9bc1c8a37295721b072fee53ae94c5700b87bacf38584fdc3f7",
+      "rt4/WorldMapSafety.class": "f75c9e70cfa8b555dfc4688e53fd64496ec0f669211c8051847f4971533d9f8a",
+      "rt4/client.class": "f456e94d8464bf0fdb23fd470babae608babb7a30ad2786914a3e368edab9431"
+    },
+    "plugins": {
+      "LoginTimer/plugin.class": {
+        "original": "67fc9ce8f446a06843df956c71655045a4dcc511d9524b07111c6721645715bc",
+        "patched": "ac256a509ef6a33f179b5ec5e2deafc2565c658dddd43918344abc6d5ebc268d"
+      },
+      "MiniMenuQOL/plugin.class": {
+        "original": "046879fd4a547f54c10c7f8a989d6df140b3174f63defcf37a0d9c41213c603f",
+        "patched": "dacbf1d3429a430ff53be59315c64666ab918ad277d9e38a659aa94288352c4d"
+      },
+      "RememberMyLogin/plugin.class": {
+        "original": "a8873430fc3cb8dae4e09a44a2863e6baa46b4d712c2d8515dff00d6b0f29b48",
+        "patched": "7b1ba6c4969682b4068a385b27b74e446f28709c29238e5cd4f09a74cc60a066"
+      },
+      "XPDropPlugin/plugin.class": {
+        "original": "651fb17d671becff69ae9a91b1a6d345085451b548256103ed6c169f690c7bec",
+        "patched": "daf6c790eb3a55e1f7adfccca11a12d6261ada5486dab495cb2b997c4eba9a4f"
+      }
+    },
+    "original_core": {
+      "plugin/Plugin.class": "23026d74d61d1ccbdbad45206579633a91c2f43e526010a06f2cfa5aa7fe4812",
+      "plugin/PluginInfo.class": "cf805fb1c97a0089d1b2e972c20d81fa39dff573a03bd39fdb4b0a790efa0211",
+      "plugin/PluginRepository.class": "84c83df999617d79e39d48bacaf487fb965006f420545d9c7ad64cefe8f0f76a",
+      "rt4/Cheat.class": "c5d2ac808803d4bce8743d2eaca7791ab288555c6cd89fe66c2bc54724fbd87b",
+      "rt4/Cs1ScriptRunner.class": "7a32dd56cf3e1382473f3e5f9c67e607b29e15b37b5f85af35fd631b81eafc98",
+      "rt4/GameShell.class": "b112f093eb944739d15c83e8bdc98d8f164d3f66876d9bed61030897a439bf39",
+      "rt4/GlobalJsonConfig.class": "931bd54e9c54ae74d643e46507d96738807e54278cc0a936de0e40af6f3b4c77",
+      "rt4/TracingException.class": "9cb70b7063230511b510f225537093dc74a50d0d9bd04af5678617abc8c2ee38",
+      "rt4/WorldList.class": "ef9954c1b92813ab15f6de462078e9ce699cef5e89a1f9fa3d5b061406efb835",
+      "rt4/WorldMap.class": "78ca7040ab724343b31c7df1c27ca66521999fcf8ccc2a92f00c2019feb5f52f",
+      "rt4/client.class": "42f008c31e20de3e4b64e5a92f4c56575a77e1a12fc0ee40a4dffc340946da86"
+    },
+    "previous_v1": {
+      "version": "Client Stability V1",
+      "base_client_sha256": "e128317d419f8fea353f04cda7ecc291d78ab9e88e9125e369b783d0af1b31d8",
+      "core": {
+        "livingworld/ClientTiming.class": "34488ed072e5115345be876db3bd7e2143fb05eff085b008d8dab0d6895e9d35",
+        "livingworld/MenuSafety.class": "f1eb2609b9159890b999e66a1563b2bd82107d74503f3f5ae0444d840d2a054c",
+        "plugin/Plugin.class": "8b16816b0dc7d62961bebbf5e9eb6187ad68098323513185bebff97849c1acc3",
+        "plugin/PluginInfo.class": "c3d4ce25fa58e5eab37e7fd9f9d1ce234ec69d779771c2d68bd9b5e4a5521887",
+        "plugin/PluginRepository$1.class": "9abe720c78472cb8d038acddea4c8403cbbef6050d03bc2b8c5fbca55730220d",
+        "plugin/PluginRepository$Listeners.class": "287bafcf2872475db5315b217748ad3133844f7a3f74a9aa8d90841cb9c500a8",
+        "plugin/PluginRepository$SafeInput.class": "be869ee1ef7717e9adea2747657a211972316ca5975a44d9a3ae1ff103397677",
+        "plugin/PluginRepository$StorageMap.class": "0dc396f628141855446dbade4ae5e67636ca6cd7f5ae4a080b6180512e424c85",
+        "plugin/PluginRepository.class": "f67d250f489ea533da50f468f7346f9a3ec494c3dd09a06c7dbc82ecfb03b97b",
+        "rt4/GameShell.class": "2690668d4d6cf2c1cd0a4fe269fbfa2c1c7d118b098f0b2c0f6e24bf46fbad8f",
+        "rt4/GlobalJsonConfig.class": "7786c46529d0abbf9442b23c2fa9603d78cf6ac20a65658aeb82b22e21c73270",
+        "rt4/WorldList.class": "ff07b39ae9073f950b2d5683a21fbc7be294bdaffd17e23fd8abf5380eb19761",
+        "rt4/client.class": "f456e94d8464bf0fdb23fd470babae608babb7a30ad2786914a3e368edab9431"
+      },
+      "plugins": {
+        "LoginTimer/plugin.class": {
+          "original": "67fc9ce8f446a06843df956c71655045a4dcc511d9524b07111c6721645715bc",
+          "patched": "ac256a509ef6a33f179b5ec5e2deafc2565c658dddd43918344abc6d5ebc268d"
+        },
+        "MiniMenuQOL/plugin.class": {
+          "original": "046879fd4a547f54c10c7f8a989d6df140b3174f63defcf37a0d9c41213c603f",
+          "patched": "dacbf1d3429a430ff53be59315c64666ab918ad277d9e38a659aa94288352c4d"
+        },
+        "RememberMyLogin/plugin.class": {
+          "original": "a8873430fc3cb8dae4e09a44a2863e6baa46b4d712c2d8515dff00d6b0f29b48",
+          "patched": "7b1ba6c4969682b4068a385b27b74e446f28709c29238e5cd4f09a74cc60a066"
+        },
+        "XPDropPlugin/plugin.class": {
+          "original": "651fb17d671becff69ae9a91b1a6d345085451b548256103ed6c169f690c7bec",
+          "patched": "daf6c790eb3a55e1f7adfccca11a12d6261ada5486dab495cb2b997c4eba9a4f"
+        }
+      },
+      "original_core": {
+        "plugin/Plugin.class": "23026d74d61d1ccbdbad45206579633a91c2f43e526010a06f2cfa5aa7fe4812",
+        "plugin/PluginInfo.class": "cf805fb1c97a0089d1b2e972c20d81fa39dff573a03bd39fdb4b0a790efa0211",
+        "plugin/PluginRepository.class": "84c83df999617d79e39d48bacaf487fb965006f420545d9c7ad64cefe8f0f76a",
+        "rt4/GameShell.class": "b112f093eb944739d15c83e8bdc98d8f164d3f66876d9bed61030897a439bf39",
+        "rt4/GlobalJsonConfig.class": "931bd54e9c54ae74d643e46507d96738807e54278cc0a936de0e40af6f3b4c77",
+        "rt4/WorldList.class": "ef9954c1b92813ab15f6de462078e9ce699cef5e89a1f9fa3d5b061406efb835",
+        "rt4/client.class": "42f008c31e20de3e4b64e5a92f4c56575a77e1a12fc0ee40a4dffc340946da86"
+      }
+    }
+  }
+}

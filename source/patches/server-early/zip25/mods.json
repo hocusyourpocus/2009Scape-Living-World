@@ -1,0 +1,5 @@
+[
+  "../house25/speech.py",
+  "../options25/patch.py",
+  "../basement25/navigation25.py"
+]

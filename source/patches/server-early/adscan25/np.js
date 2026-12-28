@@ -1,0 +1,2 @@
+const path=require('path'),dir=path.join(process.env.USERPROFILE,'2009scape/singleplayer/game/data/configs/'),list=require(dir+'npc_configs.json'),ns=require(dir+'npc_spawns.json');
+let defs=Object.fromEntries(list.map(r=>[r.id,r]));for(let n of ns){let d=defs[n.npc_id];if(d&&(/banker|bank guard|banker|^bank|emerald benedict|emerald bened.*|rchiv|niaz|jackle|fadl|desert bank|quick-bank|^blandebir|^cornelius|^odovacar|^tarquin/i.test(d.name)||/quick-bank/i.test(JSON.stringify(d)))) console.log(d.id,d.name,n.loc_data.slice(0,2000))};console.log(defs[494]);

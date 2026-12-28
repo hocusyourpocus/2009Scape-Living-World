@@ -1,0 +1,35 @@
+$ErrorActionPreference='Stop'
+$sp=Join-Path $HOME '2009scape\singleplayer'
+$live='BA1EC23D1CB7EC8A78E6A2E70BAC0960AA1E393FBDE69E06CA6892D66E8332D2'
+if((Get-FileHash "$sp/game/server.jar").Hash -ne $live){throw 'live version changed'}
+function Invoke-CheckedScript([string]$File,[string]$ExtraArg){
+ if($ExtraArg){node $File $ExtraArg}else{node $File}
+ if($LASTEXITCODE){throw "$File validation failed"}
+}
+Push-Location ../econ/qa16
+try{
+ foreach($f in 'build15Export.js','furn15Export.js'){Invoke-CheckedScript $f}
+ $rings=Import-Csv ring15Results.csv
+ if($rings.Count -ne 60 -or ($rings|Where-Object {$_.Entry -ne 'true' -or $_.Return -ne 'true'})){throw 'ring'}
+}finally{Pop-Location}
+Push-Location ../econ/qa16Light;try{Invoke-CheckedScript 'shop15Summary.js'}finally{Pop-Location}
+Invoke-CheckedScript 'guides.js'
+Invoke-CheckedScript 'checks.js'
+Invoke-CheckedScript 'checkGuides.js'
+$zip='Release/2009Scape-AllInOne-V8.zip'
+Compress-Archive -LiteralPath AllInOne -DestinationPath $zip -Force
+Expand-Archive -LiteralPath $zip -DestinationPath CheckFinal -Force
+$source=@(Get-ChildItem AllInOne -Recurse -File)
+$dest=@(Get-ChildItem CheckFinal -Recurse -File)
+if($source.Count -ne $dest.Count){throw 'File count mismatch'}
+foreach($f in $source){
+ $rel=$f.FullName.Substring((Get-Location).Path.Length+1)
+ if((Get-FileHash -LiteralPath $f.FullName).Hash -ne (Get-FileHash -LiteralPath "CheckFinal\$rel").Hash){throw $rel}
+}
+Write-Host 'Checked archive files' $source.Count
+Invoke-CheckedScript 'checkGuides.js' 'CheckFinal/AllInOne/'
+& ./testInstall.ps1 -Patch 'CheckFinal\AllInOne'
+& ./afterPlay.ps1 -Patch 'CheckFinal\AllInOne' -GameDir clean16
+if((Get-FileHash "$sp/game/server.jar").Hash -ne $live){throw 'live version changed'}
+Write-Host 'Release verified' (Get-Item $zip).Length (Get-FileHash $zip).Hash
+

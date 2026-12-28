@@ -1,0 +1,5 @@
+bag.add(new Item(4043));bag.add(new Item(1265))
+command('castlewars 2');advance(5);var mm=inspect();mm.scores[0]=2;mm.t=991;bag.add(new Item(4043));bag.add(new Item(1265));advance(14)
+home();clean();assert(bag.getAmount(4043)===1&&bag.getAmount(1265)===1&&bag.getAmount(4067)===2,'cleanup or reward');print('PASS payout')
+command('castlewars 2');advance(4);var mm=inspect();mm.scores[1]=1;mm.t=994;advance(10);home();clean();assert(bag.getAmount(4067)===2,'loss')
+command('castlewars 2');advance(4);var mm=inspect();mm.t=994;advance(10);home();clean();assert(bag.getAmount(4067)===3,'draw');print('PASS results')
