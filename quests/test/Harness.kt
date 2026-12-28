@@ -78,6 +78,7 @@ class T(val name: String) {
     fun hasNot(id: Int) = ok(p.inventory.getAmount(id) == 0, "not carrying ${getItemName(id)}")
     fun give(id: Int, n: Int = 1) { ok(p.inventory.add(Item(id, n)), "test gave $n x ${getItemName(id)}") }
     fun clearInv() = p.inventory.clear()
+    fun clearInvExcept(vararg keep: Int) { for (i in p.inventory.toArray().filterNotNull()) if (i.id !in keep) p.inventory.remove(i) }
     suspend fun tele(x: Int, y: Int, z: Int = 0) { note("-- moved by test to $x,$y,$z"); close(); p.pulseManager.clear(); p.walkingQueue.reset(); p.properties.teleportLocation = Location.create(x, y, z); wait(3); ok(p.location == Location.create(x, y, z), "arrived ${p.location}") }
     suspend fun walk(x: Int, y: Int, max: Int = 60) { PacketProcessor.enqueue(Packet.WorldspaceWalk(p, x, y, true)); until("walk to $x,$y from ${p.location}", max) { p.location.x == x && p.location.y == y } }
     fun at(x: Int, y: Int, z: Int = 0, d: Int = 0) = ok(p.location.z == z && p.location.withinDistance(Location.create(x, y, z), d), "at $x,$y,$z (is ${p.location})")
@@ -87,7 +88,11 @@ class T(val name: String) {
     fun idle() = !p.pulseManager.hasPulseRunning() && !p.locks.isMovementLocked && !p.locks.isInteractionLocked && !p.walkingQueue.isMoving
     fun findNpc(id: Int): NPC = Repository.npcs.filterNotNull().filter { (it.id == id || it.getShownNPC(p).id == id) && it.location.z == p.location.z && it.location.withinDistance(p.location, 25) && it.isActive }.minByOrNull { it.location.getDistance(p.location) } ?: throw Fail("no npc $id near ${p.location}")
     private fun optIndex(n: Node, opt: String): Int = n.interaction.options.indexOfFirst { it != null && it.name.equals(opt, true) }.also { if (it < 0) throw Fail("no option $opt on $n: ${n.interaction.options.map { o -> o?.name }}") }
-    suspend fun npc(id: Int, opt: String = "Talk-to") { val n = findNpc(id); note("> $opt ${n.name}"); PacketProcessor.enqueue(Packet.NpcAction(p, optIndex(n.getShownNPC(p), opt), n.index)); settle() }
+    suspend fun npc(id: Int, opt: String = "Talk-to") {
+        // People wander, and one that steps behind a wall has to be clicked again, as a player would.
+        for (tries in 1..4) { synchronized(msgs) { msgs.removeAll { it.contains("I can't reach that") } }; click(id, opt); if (isTalking() || synchronized(msgs) { msgs.none { it.contains("I can't reach that") } }) return; wait(6) }
+    }
+    private suspend fun click(id: Int, opt: String) { val n = findNpc(id); note("> $opt ${n.name}"); PacketProcessor.enqueue(Packet.NpcAction(p, optIndex(n.getShownNPC(p), opt), n.index)); settle() }
     /** Clicks scenery and waits for the player to arrive and act. */
     suspend fun obj(id: Int, x: Int, y: Int, opt: String) {
         val o = RegionManager.getObject(p.location.z, x, y, id) ?: RegionManager.getObject(p.location.z, x, y) ?: throw Fail("no object $id at $x,$y,${p.location.z}")
@@ -199,7 +204,7 @@ object Main {
                 val c = list!!.next(); cur = c; began = System.currentTimeMillis()
                 val tt = T(c.quest.key); t = tt
                 val body: suspend T.() -> Unit = {
-                    login("lwq" + c.quest.key.take(8)); if (!c.legacy) p.questRepository.questList[Legacy.INDEX] = 2 else p.questRepository.questList[Legacy.INDEX] = 1
+                    login("lwq" + c.quest.key.take(8)); if (!c.legacy && System.getProperty("lwq.legacy") == null) p.questRepository.questList[Legacy.INDEX] = 2 else p.questRepository.questList[Legacy.INDEX] = 1
                     p.location = Location.create(3222, 3218, 0); max(); 
                     for (r in c.quest.requirements) grant(this, r)
                     p.questRepository.syncPoints()

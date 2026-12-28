@@ -13,7 +13,7 @@ object TWanted : QuestTest(Wanted) {
                 obj(11716, 2965, 3338, "Open")
             obj(11729, 2954, 3338, "Climb-up"); wait(4)
             obj(11729, 2960, 3338, "Climb-up"); wait(4)
-            npc(608)
+            note("Amik at ${findNpc(608).location} me ${p.location}"); npc(608)
         }
         suspend fun park() {
             close()

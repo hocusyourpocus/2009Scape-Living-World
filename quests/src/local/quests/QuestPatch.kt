@@ -25,6 +25,7 @@ class QuestLogin : LoginListener {
     override fun login(player: Player) {
         if (player.isArtificial) return
         Legacy.login(player)
+        if (QuestPatch.all.count { it.restore(player) } > 0) player.questRepository.syncPoints()
         QuestPatch.all.forEach { it.onLogin(player) }
     }
 }

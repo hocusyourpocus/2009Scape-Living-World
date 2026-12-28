@@ -149,3 +149,20 @@ fun Player.played(q: content.data.Quests): Int = when (val k = core.game.node.en
     is local.quest.AutoCompletedQuest -> 0
     else -> k.getStage(this)
 }
+/** Opens the skill chooser used by lamps and books. The choice is refused below [min]. */
+fun pickSkill(p: Player, min: Int, chosen: (Int) -> Unit): Boolean {
+    p.setAttribute("caller") { s: Int, x: Player ->
+        if (getStatLevel(x, s) < min) x.sendMessage("You need at least level $min in ${Skills.SKILL_NAME[s]} for this.") else chosen(s)
+    }
+    openInterface(p, 134)
+    return true
+}
+/** An experience lamp: rubbing it spends it on one skill. */
+fun lamp(on: Hooks, id: Int, xp: Int, min: Int, opt: String = "rub") = on.item(id, opt = opt) { p, _ ->
+    pickSkill(p, min) { s -> if (p.take(id)) rewardXP(p, s, xp.toDouble()) }
+}
+private val CATS = (761..779).toSet() + setOf(3503, 3504, 3505, 8214, 8216, 8217)
+/** The character id of the cat or kitten following this player, or null. */
+fun Player.cat(): Int? = familiarManager.familiar?.id?.takeIf { it in CATS }
+/** True when the player can understand cats. */
+fun Player.catspeak() = wearing(4677) || wearing(6544)

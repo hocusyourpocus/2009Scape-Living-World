@@ -23,5 +23,7 @@ object Catalogue {
         Wanted,
         BetweenARock,
         TrollRomance,
+        TailOfTwoCats,
+        MeetingHistory,
     )
 }

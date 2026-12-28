@@ -42,11 +42,22 @@ abstract class LwQuest(q: Quests, points: Int, vararg val buttons: Int) :
     fun to(p: Player, stage: Int) {
         if (stage <= at(p)) return
         p.questRepository.questList[index] = stage
+        flag(p, KEPT, stage)
         p.questRepository.syncronizeTab(p)
         onStage(p, stage)
     }
     open fun onStage(p: Player, stage: Int) {}
     open fun onLogin(p: Player) {}
+    /**
+     * Older game versions drop these quests' stages when they save, but keep saved attributes.
+     * The second copy brings progress back after a character has been played on an older version.
+     */
+    fun restore(p: Player): Boolean {
+        val kept = flag(p, KEPT)
+        if (kept <= at(p)) { if (at(p) > kept) flag(p, KEPT, at(p)); return false }
+        p.questRepository.questList[index] = kept
+        return true
+    }
     fun begun(p: Player) = at(p) in 1..99
     fun done(p: Player) = at(p) >= 100
     fun flag(p: Player, name: String): Int = getAttribute(p, "/save:lwq:$key:$name", 0)
@@ -129,6 +140,7 @@ abstract class LwQuest(q: Quests, points: Int, vararg val buttons: Int) :
         if (done(p)) return
         val counted = getStage(p) >= 100
         p.questRepository.questList[index] = 100
+        flag(p, KEPT, 100)
         if (!counted) p.questRepository.incrementPoints(questPoints)
         p.questRepository.syncronizeTab(p)
         for (i in 0..17) if (i != 9 && i != 3 && i != 6) p.packetDispatch.sendString("", REWARD_COMPONENT, i)
@@ -162,6 +174,8 @@ class Reward(val p: Player) {
         if (icon < 0) icon = id
     }
 }
+
+private const val KEPT = "played-stage"
 
 /** Separates characters that predate the patch from new ones. */
 object Legacy {
