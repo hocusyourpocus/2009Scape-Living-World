@@ -1,7 +1,8 @@
 # Virus scan results
 
-The files attached to Living World releases were scanned on 28 December 2026 (UTC). Results for [Game 12.11](#game-1211) and [Game 12.10](#game-1210) come first, followed by the six earlier releases.
+The files attached to Living World releases were scanned on 28 December 2026 (UTC). Results for [Game 12.12](#game-1212), [12.11](#game-1211) and [12.10](#game-1210) come first, followed by the six earlier releases.
 
+- **Game 12.12:** no VirusTotal engine flagged any of the six files. Microsoft Defender on a Windows PC found nothing.
 - **Game 12.11:** no VirusTotal engine flagged any of the six files. Microsoft Defender on a Windows PC found nothing.
 - **Game 12.10:** 6 of 57 VirusTotal engines flagged the 0.2.10 setup EXE. None flagged the game update.
 - **Earlier releases, ClamAV:** no detections in any of the 44 files.
@@ -25,6 +26,21 @@ The setup EXEs are unsigned, so Windows may show an unknown publisher warning. Y
 ## VirusTotal results
 
 Each link opens the public report. Counts cover the engines that gave a verdict. Engines that timed out, failed or don't support the file type are left out. Reports can change when files are scanned again.
+
+### Game 12.12
+
+These are all the files in the [12.12 release](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/tag/lw-game-12.12). It has no setup EXE.
+
+| File | What it is | Flagged by | SHA-256 |
+| --- | --- | --- | --- |
+| [payload.zip](https://www.virustotal.com/gui/file/44d4f2b57fac1f5eb95daf364a3f0b06cefd76b45bdec8fc6d19b2e3eb09873c) | The game update | 0 of 51 | `44d4f2b57fac1f5eb95daf364a3f0b06cefd76b45bdec8fc6d19b2e3eb09873c` |
+| [Living-World-Fast-Forward-12.12.cmd](https://www.virustotal.com/gui/file/06ccfd450c7e01b4a9fffe5b6c3577bb38dc80b479e81cf335d40ce932316428) | Optional fast-forward tool | 0 of 60 | `06ccfd450c7e01b4a9fffe5b6c3577bb38dc80b479e81cf335d40ce932316428` |
+| [Living-World-12.12-Game-Sources.zip](https://www.virustotal.com/gui/file/110d46515db5da236d0d95be7849657c243e9f04568e560cee73b86701e4166e) | Source files | 0 of 61 | `110d46515db5da236d0d95be7849657c243e9f04568e560cee73b86701e4166e` |
+| [manifest.json](https://www.virustotal.com/gui/file/f1744bbaa3ad5ba47c55d4d033d49d9c2b939ea015677903adb096556a885ec4) | Update details | 0 of 60 | `f1744bbaa3ad5ba47c55d4d033d49d9c2b939ea015677903adb096556a885ec4` |
+| [manifest.sig](https://www.virustotal.com/gui/file/cccac3c22961d75f13bd658df37a053a1f6d8bf5b687ea6ec7efcb499486ba08) | Signature | 0 of 61 | `cccac3c22961d75f13bd658df37a053a1f6d8bf5b687ea6ec7efcb499486ba08` |
+| [SHA256SUMS.txt](https://www.virustotal.com/gui/file/ee861835e94fc566b9139d765a14a744daa75bf1c6f93826ef887fd66a709f1b) | Checksums | 0 of 61 | `ee861835e94fc566b9139d765a14a744daa75bf1c6f93826ef887fd66a709f1b` |
+
+Microsoft Defender on a Windows PC also found nothing in these files before they were published.
 
 ### Game 12.11
 
