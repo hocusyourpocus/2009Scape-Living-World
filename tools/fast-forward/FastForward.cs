@@ -28,10 +28,12 @@ public sealed class RunRecord
 public sealed class FastForward
 {
     const string Jar = "server.jar", Db = @"data\eco\grandexchange.db";
-    const string Expected = "BEDD1D9A68E221811314A80C0CDF31A8E24AA270BF0573EB3040BBC12390A442";
+    // The game release and server file this build supports. Change both together.
+    public const string Game = "12.12";
+    const string Expected = "8526214D20B9ECECE27A2661F41284EDBABC3C63C62D087157FCEAA0947D4871";
     const string CloseGame = "Close Living World and its launcher. Wait for the server to finish saving, then retry.";
     const string Changed = "World files changed. Stopped to protect later progress.";
-    const string Retry = "Start this world in 12.10 and exit normally before trying again.";
+    const string Retry = "Start this world in " + Game + " and exit normally before trying again.";
     private readonly string data, archive, undo;
     private readonly JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 16777216 };
     private static readonly StringComparer Same = StringComparer.OrdinalIgnoreCase;
@@ -192,7 +194,7 @@ public sealed class FastForward
             var selection = Worlds().Where(w => Same.Equals(w.id, choice.id) && Same.Equals(w.path, choice.path)).ToArray();
             Require(selection.Length == 1 && selection[0].name == choice.name, "World selection changed. Reopen the tool.");
             var world = selection[0];
-            Require(world.releaseVersion == "12.10", "This tool needs Game 12.10. Check the selected world in the launcher.");
+            Require(world.releaseVersion == Game, "This tool needs Game " + Game + ". Check the selected world in the launcher.");
             string root = Path.Combine(data, "worlds"), folder = Path.GetFullPath(world.path).TrimEnd('\\');
             Guid guid;
             Require(Same.Equals(Path.GetDirectoryName(folder), root) && Guid.TryParseExact(Path.GetFileName(folder), "D", out guid),
@@ -207,7 +209,7 @@ public sealed class FastForward
             using (var server = Lock(Path.Combine(folder, Jar)))
             using (var database = Lock(db))
             {
-                Require(Hash(server) == Expected, "This server does not match the official 12.10 release. Check for updates.");
+                Require(Hash(server) == Expected, "This server does not match the official " + Game + " release. Check for updates.");
                 Directory.CreateDirectory(archive);
                 Ordinary(archive);
                 var drive = new DriveInfo(Path.GetPathRoot(archive));

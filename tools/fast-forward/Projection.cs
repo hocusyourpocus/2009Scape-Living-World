@@ -14,8 +14,8 @@ using System.Web.Script.Serialization;
 [assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 [assembly: AssemblyTitle("Living World Fast-Forward")]
 [assembly: AssemblyProduct("Living World")]
-[assembly: AssemblyVersion("12.10.1.0")]
-[assembly: AssemblyFileVersion("12.10.1.0")]
+[assembly: AssemblyVersion("12.12.0.0")]
+[assembly: AssemblyFileVersion("12.12.0.0")]
 
 internal static class Projection
 {
@@ -32,7 +32,7 @@ internal static class Projection
         return Text(typeof(Projection).Assembly.GetManifestResourceStream(name));
     }
 
-    // The line ranges below apply only to the SHA-256 pinned 12.10 release.
+    // The line ranges below apply only to the SHA-256 pinned 12.12 release.
     private static string Modules(Stream server)
     {
         using (var zip = new ZipArchive(server, ZipArchiveMode.Read, true))

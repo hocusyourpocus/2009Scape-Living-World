@@ -26,11 +26,11 @@ public sealed class WorldDB : IDisposable {
         Check(sqlite3_open_v2(Z(path),out db,2,IntPtr.Zero));
         Run("PRAGMA trusted_schema=OFF");
         if(Get("PRAGMA journal_mode")!="delete") throw new Exception("Close the game normally before advancing this world.");
-        if(Get("SELECT count(*) FROM sqlite_master WHERE name='hybrid_profiles_v1'")!="0") throw new Exception("Unmerged profiles. Start this world in 12.10 and quit normally before trying again.");
+        if(Get("SELECT count(*) FROM sqlite_master WHERE name IN ('hybrid_profiles_v1','hybrid_base_v2')")!="0") throw new Exception("Unmerged profiles. Start this world in "+FastForward.Game+" and quit normally before trying again.");
         if(Get("PRAGMA integrity_check")!="ok") throw new Exception("Integrity check failed.");
         if(Get("SELECT count(*) FROM sqlite_master WHERE type='trigger'")!="0")throw new Exception("Unexpected database triggers.");
         if(Get("SELECT count(*) FROM hybrid_world_v2 WHERE id=1")!="1") throw new Exception("No saved hybrid world. Start the game and save it first.");
-        if(Get("SELECT substr(state,1,10) FROM hybrid_world_v2 WHERE id=1")=="LW-ROWS-1:") throw new Exception("Interrupted save. Start this world in 12.10 and quit normally before trying again.");
+        if(Get("SELECT substr(state,1,8) FROM hybrid_world_v2 WHERE id=1")=="LW-ROWS-") throw new Exception("Interrupted save. Start this world in "+FastForward.Game+" and quit normally before trying again.");
         if(Get("SELECT count(*) FROM (SELECT item_id FROM bot_offers GROUP BY item_id HAVING count(*)<>1)")!="0") throw new Exception("Duplicate stock entries.");
         if(Get("SELECT count(*) FROM bot_offers WHERE typeof(item_id)<>'integer' OR typeof(amount)<>'integer' OR item_id<=0 OR amount<0 OR amount>2147483647")!="0")throw new Exception("Invalid stock.");
         } catch { Dispose(); throw; }

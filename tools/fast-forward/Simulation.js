@@ -1,4 +1,4 @@
-// Bot progress. Session-level projection for Living World 12.10.
+// Bot progress. Session-level projection for Living World 12.12.
 var floor=Math.floor, min=Math.min,max=Math.max,abs=Math.abs,round=Math.round,DAY=86400,CAP=100000000000000;
 function ok(x,msg){if(!x)throw Error(msg)}
 function nat(v,lim){return typeof v==='number'&&v>=0&&v<=lim&&floor(v)===v}
@@ -10,7 +10,7 @@ function questAllows20(){return true} // initResident19 completes implemented qu
 function canPick20(r,k,t){return r.levels[k]<99}
 var S=JSON.parse(inputState),last=S,age=0,dayIndex=0,start=S.seconds,duration=elapsedHours*3600,stop=start+duration,baseDay=floor(start/DAY);
 var knobs=S.settings, profiles=S.ai11&&S.ai11.profiles, town=S.town, workers=S.workers, residents=[], workforce=[];
-ok(S.v===2&&profiles&&S.ai11.version===12.2&&Array.isArray(town)&&Array.isArray(workers)&&workers.length===40&&knobs,'Expected a Living World 12.10 save. Start and close this world normally first.');
+ok(S.v===2&&profiles&&S.ai11.version===12.2&&Array.isArray(town)&&Array.isArray(workers)&&workers.length===40&&knobs,'Expected a Living World 12.12 save. Start and close this world normally first.');
 ok(nat(elapsedHours,555555)&&elapsedHours>0&&nat(start,2000000000-duration)&&start%6===0&&nat(S.cycles,2000000000)&&nat(S.gp,CAP)&&nat(S.buyers,CAP)&&nat(knobs.worldTarget,20000)&&knobs.worldTarget>0,'Check the world clock, treasury and population target. Use a shorter duration if this world is near the clock limit.');
 ok(S.items&&S.ledger&&S.intake13&&S.ai11.migrationDone&&nat(xpRate,1000000) && xpRate>=1,'Unrecognized world settings.');
 ok(knobs.cognitive13===1&&knobs.population13===1,'This simulator requires the standard cognitive and population features enabled.');
