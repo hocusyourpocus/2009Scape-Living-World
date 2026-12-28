@@ -35,7 +35,7 @@ Run the installer once if upgrading from 0.2.7. See [installation and recovery](
 | Document | Contents |
 | --- | --- |
 | [Gameplay and server history](docs/GAMEPLAY-HISTORY.md) | Castle Wars, Living World, Wild Frontier, economy, quests, housing, skills, native activity work and experiments |
-| [Client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) | Source audit, client stability V1–V3, launcher 0.1–0.2.8, installation and branding fixes |
+| [Client and launcher history](docs/CLIENT-AND-LAUNCHER-HISTORY.md) | Source audit, client V1–V4 R3, launcher 0.1–0.2.9, installation and branding fixes |
 | [Bug fixes, testing and outstanding issues](docs/TESTING-AND-KNOWN-ISSUES.md) | Reported defects, issue-by-issue status, headless and live validation, remaining release gates |
 
 Evidence comes from historical patch readmes, release validation reports, isolated native server/client tests, owner gameplay feedback and the [Testing repository](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing/issues?q=is%3Aissue). The history records significant changes rather than every internal edit, individual test or intermediate prototype. Some early version details survive only in cumulative releases.
@@ -73,6 +73,6 @@ Version numbers refer to their own release streams. For example, Castle Wars V7,
 
 ## Where to go next
 
-Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for the Windows installer. The installer already includes the earlier fixes. Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
+Use the [installation guide](docs/INSTALLATION.md) and [Releases](https://github.com/hocusyourpocus/2009Scape-Living-World/releases) for the Windows installer. The V10.10 maintenance fixes are not in the current installer. See [known issues](docs/TESTING-AND-KNOWN-ISSUES.md#1-github-issue-inventory). Refer to [Testing](https://github.com/hocusyourpocus/2009Scape-Living-World-Testing) for current reports and requests, and to the [contribution guide](CONTRIBUTING.md) for feedback.
 
 Living World retains applicable upstream attribution and licensing notices. No original game/cache archive, player account, save data, private log or release credentials are included in this history.
