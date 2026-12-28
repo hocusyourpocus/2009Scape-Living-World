@@ -16,3 +16,5 @@ Build and check: `Build.sh JAVA_11_HOME BASE_CLIENT_JAR GAME_ROOT NEW_OUTPUT_FOL
 Known limits: places not in `names.txt` are titled "Dungeon map" or "Area map"; places reached by rope, boat or conversation, such as the mole lair, have no Surface button; markers show an object from the game files even if a quest hides it; parts joined only by a ladder or a wide gap are separate maps; one square (59, 155) is unreadable and 17 have no wall outlines.
 
 Windows play-test: compile `windows/WinCheck.java` against the new client into `windows/tool`, put `client.jar` and a finished `maptester.json` beside `Run.ps1`, then `Run.ps1 TEST_WORLD JAVA_11_HOME`. It works on a copy.
+
+Two builds are not byte-identical: the client paints ground with a small random tint, so a few chart colours shift by one step (8 of 255). Shapes, names and ways out are the same. Ship the exact `client.jar` that was tested.
