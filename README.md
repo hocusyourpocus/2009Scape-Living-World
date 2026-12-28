@@ -29,15 +29,11 @@ The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit 
 
 [**Download Living-World-Fast-Forward.exe**](https://github.com/hocusyourpocus/2009Scape-Living-World/raw/refs/heads/main/tools/Living-World-Fast-Forward.exe) · [Source, build steps and test results](tools/fast-forward/README.md)
 
-**Each tool works with one game version** and refuses the others:
+**This version works with Game 12.12 only** and refuses other versions. Update older worlds to 12.12 in the launcher first. If you downloaded the EXE for 12.10, download it again.
 
-- **12.12 worlds:** use [Living-World-Fast-Forward-12.12.cmd](https://github.com/hocusyourpocus/2009Scape-Living-World/releases/download/lw-game-12.12/Living-World-Fast-Forward-12.12.cmd). Close the game and launcher, double-click it and follow the questions in its window. It makes a backup and includes an undo.
-- **12.11 worlds:** update to 12.12 first.
-- **12.10 worlds:** use the EXE above and the steps below.
+The EXE is an optional Windows x64 app that advances **one local Game 12.12 world**. It runs separately from the launcher and automatic updates. No script, installation or administrator access is needed.
 
-The EXE is an optional Windows x64 app that advances **one local Game 12.10 world**. It runs separately from the launcher and automatic updates. No script, installation or administrator access is needed.
-
-1. Play the updated world once. Close the game and launcher and wait for the server to finish saving. After a crash, start the world in 12.10 and exit normally first.
+1. Play the updated world once. Close the game and launcher and wait for the server to finish saving. After a crash, start the world in 12.12 and exit normally first.
 2. Double-click the EXE, select your world and enter the time to add. Use positive whole units. A number alone means days.
 
    | Example | Time added |
@@ -55,7 +51,7 @@ The tool verifies a complete backup and simulates play sessions on a copy. It us
 
 **Undo before playing again.** In the dated folder under `%USERPROFILE%\Living World Backups`, double-click `Undo-Fast-Forward.exe`. It refuses to overwrite later progress. See `Restore.txt` for manual recovery. A full restore rolls back any later play.
 
-The optional EXE is unsigned. Its SHA-256 is `701fe1b1f8c2c0cb5cfbb1cd1ee8817251a2464199f49b5cce74cec7b0d3499e`.
+The optional EXE is unsigned, and [2 of 69 VirusTotal engines flagged it](docs/VIRUS-SCANS.md#fast-forward-exe-for-1212). Its SHA-256 is `210cfed8ecf8a06bb596da81d99de83c55f2e50a45ddedef27f08747b95df8ce`.
 
 ## Release highlights
 
