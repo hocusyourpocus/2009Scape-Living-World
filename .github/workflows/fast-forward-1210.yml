@@ -1,0 +1,101 @@
+name: Replace the 12.10 fast-forward download
+on:
+  push:
+    branches: ['release/fast-forward-12.10']
+    paths: ['.github/workflows/fast-forward-1210.yml']
+permissions: {}
+concurrency: fast-forward-1210
+jobs:
+  publish:
+    if: github.repository == 'hocusyourpocus/2009Scape-Living-World'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - name: Verify, attach and check the tested Windows tool
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import hashlib, io, json, os, subprocess, zipfile
+          from pathlib import Path
+
+          repo = 'hocusyourpocus/2009Scape-Living-World'
+          release = 'repos/' + repo + '/releases'
+          tag = 'lw-game-12.10'
+          commit = '8e2c4fea55ec138a126aebb2818d2279833cf0d0'
+          base = 'https://github.com/' + repo
+          url = base + '/releases/download/' + tag + '/'
+          cmd = 'Living-World-Fast-Forward-12.10.cmd'
+          exe = 'Living-World-Fast-Forward.exe'
+          sums = 'SHA256SUMS.txt'
+          new = 'SHA256SUMS-ff-new.txt'
+          prior = 'SHA256SUMS-ff-prior.txt'
+          expected = '701fe1b1f8c2c0cb5cfbb1cd1ee8817251a2464199f49b5cce74cec7b0d3499e'
+          old = '8ef2351e4b7740be63a695cc4f537f815e2bd438fee436a645e0f8c42ea3016f'
+          original = '1dea914066de3be1f7be769c7d12152426d9661eece140efcfef71c7aece2da4'
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          def get(url):
+              return subprocess.check_output(['curl','-fsSL','--retry','4','--max-time','60',url],
+                  env={k:v for k,v in os.environ.items() if k != 'GH_TOKEN'})
+          def api(path, method='GET', **fields):
+              args = ['gh','api',release + '/' + str(path),'-X',method]
+              if fields:
+                  args.extend(['--input','-'])
+              raw = subprocess.check_output(args, input=json.dumps(fields).encode() if fields else None)
+              return json.loads(raw) if raw else None
+          def read():
+              r = api('tags/' + tag)
+              assert r['id'] == 500479939 and not r['draft'] and not r['prerelease']
+              return r, {a['name']:a for a in r['assets']}
+          def upload(name, content):
+              Path(name).write_bytes(content)
+              subprocess.run(['gh','release','upload',tag,name,'--repo',repo],check=True)
+              info = read()[1][name]
+              assert info['state'] == 'uploaded' and info['digest'] == 'sha256:' + sha(content)
+              assert get(url + name) == content
+              return 'assets/' + str(info['id'])
+          r, assets = read()
+          assert not any(name in assets for name in [exe,new,prior])
+          assert assets[cmd]['digest']=='sha256:'+old and assets[sums]['digest']=='sha256:'+original
+          assert assets[cmd]['id']==956838809 and assets[sums]['id']==956843259
+          line = 'Use [' + cmd + '](' + url + cmd + ') with 12.10 worlds.'
+          assert r['body'].count(line) == 1
+          replacement = 'Download [' + exe + '](' + url + exe + ') for 12.10 worlds. This unsigned Windows x64 app replaces the batch download. [Instructions, source and test results](' + base + '/tree/' + commit + '/tools/fast-forward).'
+          body = r['body'].replace(line, replacement).replace('the game file or the fast-forward tool (28 December 2026).', 'the game file or the original fast-forward script (28 December 2026). Microsoft Defender also found no threats in the replacement fast-forward EXE on that date.')
+          package = get('https://raw.githubusercontent.com/' + repo + '/' + commit + '/tools/' + exe)
+          assert sha(package)==expected and package[:2]==b'MZ'
+          current = get(url + sums)
+          assert sha(current)==original and current.count((old+'  '+cmd).encode())==1
+          revised = current.replace((old+'  '+cmd).encode(), (expected+'  '+exe).encode())
+          assert sha(revised)=='e6549183a111cb978d87f4412edf8aedee4e2cf8c8a1c6b408629156c7966ffb'
+          assert api('latest')['id'] == r['id']
+          source = get(url + 'Living-World-12.10-Game-Sources.zip')
+          assert sha(source)=='dbff974e3f17a0face9ed8390d35ec78a172af11460c3083f133006623cb6793'
+          with zipfile.ZipFile(io.BytesIO(source)) as z:
+              assert any(sha(z.read(n))==old for n in z.namelist() if n.endswith('Living-World-Fast-Forward.cmd'))
+          print('Checked the original script in the retained source archive, the original checksums and the tested EXE.')
+          upload(exe, package)
+          next_id = upload(new, revised)
+          prior_id = 'assets/956843259'
+          assert read()[0]['body']==r['body']
+          api(prior_id,'PATCH',name=prior)
+          try:
+              api(next_id,'PATCH',name=sums)
+          except Exception:
+              if sums not in read()[1]:
+                  api(prior_id,'PATCH',name=sums)
+              raise
+          assert read()[1][sums]['digest']=='sha256:'+sha(revised)
+          api(r['id'],'PATCH',body=body)
+          edited, now = read()
+          assert edited['body']==body and now[exe]['digest']=='sha256:'+expected
+          assert now[cmd]['id']==956838809 and now[prior]['id']==956843259
+          assert all(now[k]['id']==a['id'] and now[k]['digest']==a['digest'] for k,a in assets.items() if k not in [cmd,sums])
+          api('assets/956838809','DELETE')
+          api(prior_id,'DELETE')
+          final, files = read()
+          assert set(files)==(set(assets)-{cmd}) | {exe}
+          print('Verified public EXE and release checksums', expected, sha(revised))
