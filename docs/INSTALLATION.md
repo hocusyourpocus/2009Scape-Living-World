@@ -17,6 +17,8 @@ Open PowerShell in the download folder and run the following command.
 
 The expected SHA-256 for this version is `ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe`. If it differs, discard the download and fetch a fresh copy from the release page.
 
+Your antivirus may flag the EXE even when the hash matches. We believe this is a false positive, and Microsoft has been asked to review it. [Read the scan results and reasons](VIRUS-SCANS.md#why-we-believe-these-are-false-positives) before you decide whether to run it.
+
 ## Upgrade an existing launcher
 
 Log out and quit. Wait for the local server to finish saving. Keep a separate backup of the whole world, including your settings and saves.

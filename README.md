@@ -14,6 +14,12 @@ Living World is a single-player project built from the 2009Scape community proje
 - **On Launcher 0.2.8**, log out, quit and back up your world. Open the launcher online with **Stable** selected. If needed, choose **Updates → Update selected**. Reopen the desktop shortcut for the new launcher. The game update replaces the client and server together.
 - **On older launchers**, run the new EXE once. [Read the upgrade guide](docs/INSTALLATION.md#upgrade-an-existing-launcher) for paused, imported or modified worlds. Keep your existing installation and saves.
 
+### If your antivirus flags the installer
+
+Some antivirus products, including Microsoft Defender's engine on VirusTotal, flag the 0.2.9 setup EXE. **We believe this is a false positive.** The [VirusTotal report](https://www.virustotal.com/gui/file/ce07ebb43dcc4b95515735f5a5ade7d7a25606933272f2986ffa6c9f42577bfe) showed 7 of 70 engines flagging it on 28 December 2026, mostly with generic or machine-learning verdicts. The installer is unsigned, and rebuilding it from the published source gave an identical file.
+
+We reported it to Microsoft as incorrectly detected on 28 December 2026 (UTC) and are waiting for a reply. [See the full results and the checks behind this](docs/VIRUS-SCANS.md#why-we-believe-these-are-false-positives). If you are not comfortable running the file, please don't turn off your antivirus to install it.
+
 ## Change the world bot count
 
 1. With the game stopped, select your private world in **Single Player** and open **World Settings**. Check **enable bots**. For an ordinary local character, also check **i want to cheat**. This grants access to other administrator commands, so use it only in a private offline world.
