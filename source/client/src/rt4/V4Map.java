@@ -25,6 +25,8 @@ public final class V4Map {
     static final long TIMEOUT = 420_000_000L;
     static final int NONE = 0, NATIVE = 1, TAVERLEY = 2, LOCAL = 3, UNAVAILABLE = 4;
     static final int MAX_BYTES = 240000;
+    /** Evidence for a surface exit worked out from the server's ladder rule at build time. */
+    static final int EXIT = 3;
     static int point(int x,int z,int p) { return (p<<28) | (x<<14) | z; }
     static final class Connection {
         final int source, id, type, evidence, destination;
@@ -60,6 +62,7 @@ public final class V4Map {
         GlSprite texture;
         int context;
         boolean remembered;
+        boolean whole;
         Layer(int x, int z, int w, int h) {
             this.x = x; this.z = z; this.w = w; this.h = h;
             image = new SoftwareSprite(w, h);
@@ -88,12 +91,14 @@ public final class V4Map {
     static int surfaceX=-1, surfaceZ=-1, previewScale=4;
     static boolean browsingSurface, follow, instance;
     static Object scene, minimap;
+    static Map surfaceFailed;
     static long frame;
     static int layout;
     private V4Map() {}
 
     public static void reset() {
         clearView();
+        V4Dungeons.reset();
         forgetExploration();
         scale = 0; nativeZoom = 0;
         // Generated data is immutable. Release any textures owned by the last GL context.
@@ -543,6 +548,7 @@ public final class V4Map {
                 || minimap != MiniMap.sprite || layout != hash;
         boolean change = next != mode || plane != newPlane || instance != dynamic
                 || Math.abs(px - newX) > 16 || Math.abs(pz - newZ) > 16 || (dynamic && rebuilt);
+        boolean emerged = next == NATIVE && mode == LOCAL;
         px = newX; pz = newZ; plane = newPlane; mode = next;
         if(dynamic) {
             if(anchored || !visited.isEmpty()) forgetExploration();
@@ -559,6 +565,11 @@ public final class V4Map {
         scene = SceneGraph.tiles; minimap = MiniMap.sprite;
         if (mode == NATIVE) {
             if(change || rebuilt) refreshSurfaceMarks();
+            if(emerged && WorldMap.loadPercentage==100) {
+                // The surface was loaded for an exit preview while underground.
+                WorldMap.anInt435=px-WorldMap.originX;
+                WorldMap.anInt919=WorldMap.originZ+WorldMap.length-pz-1;
+            }
             WorldMap.method2225(left, top, height, width);
             if (WorldMap.loadPercentage == 100 && WorldMapSafety.allow(width, height)) {
                 int z = WorldMap.getTargetZoom();
@@ -579,7 +590,16 @@ public final class V4Map {
         }
         if (scale == 0) scale = stored("map.localZoom", 3, 1, 10);
         if (mode == LOCAL) {
+            if(!instance) {
+                Layer area=V4Dungeons.view(px,pz,plane,floor);
+                if(area!=null) local=area;
+                else if(local!=null && local.whole) local=null;
+            }
             if(local==null) local=readLocal(floor);
+            if(local!=null && local.whole) {
+                loadSurface();
+                if(!browsingSurface) surfaceX=surfaceZ=-1; // Follow the nearest exit.
+            }
             if(!instance && local!=null && floor==plane && surfaceX<0
                     && WorldMap.currentMap!=null && WorldMap.loadPercentage==100)
                 findSurfaceExit(local);
@@ -589,14 +609,21 @@ public final class V4Map {
         paint(current());
     }
 
+    /** Load the surface in the usual small steps so an exit can be previewed. */
+    static void loadSurface() {
+        if(WorldMap.currentMap==null || WorldMap.loadPercentage>=100 || surfaceFailed==WorldMap.currentMap)return;
+        try { WorldMap.load(); }
+        catch(RuntimeException bad) { surfaceFailed=WorldMap.currentMap; }
+    }
+
     /** Link a live, confirmed exit to its actual server landing. Never infer a
      * destination from a nearby ladder, a differently numbered floor or a name. */
     static void findSurfaceExit(Layer layer) {
         int best=Integer.MAX_VALUE;
         for(Mark m:layer.marks){
             Connection c=m.link;
-            if(c==null || c.evidence!=2 || c.destination>>>28!=0 || (c.source>>>28)!=plane)continue;
-            if(m.x<=baseX || m.z<=baseZ || m.x>baseX+102 || m.z>baseZ+102)continue;
+            if(c==null || (c.evidence!=2 && c.evidence!=EXIT) || c.destination>>>28!=0 || (c.source>>>28)!=plane)continue;
+            if(!layer.whole && (m.x<=baseX || m.z<=baseZ || m.x>baseX+102 || m.z>baseZ+102))continue;
             int x=(c.destination>>>14)&16383,z=c.destination&16383;
             if(Math.abs(m.x-x)<104 && Math.abs(m.z-z)<104)continue;
             if(MapCoverage.containing(x,z)!=WorldMap.currentMap)continue;
@@ -717,11 +744,12 @@ public final class V4Map {
             text(labels[i], x + w / 2, top + 22, GOLD);
         }
         String title = mode == TAVERLEY ? (browsingSurface ? "Taverley - surface" : "Taverley Dungeon - floor 0")
-            : preview ? "Surface exit" : (instance ? "Local area - instance" : surfaceX>=0 ? "Dungeon map" : "Local area") + " - floor " + floor;
+            : preview ? "Surface exit" : (instance ? "Local area - instance" : surfaceX>=0 ? "Dungeon map" : layer!=null && layer.whole ? "Area map" : "Local area") + " - floor " + floor;
         if (width > 390) text(title, (buttonX(controls()) + left + width) / 2, top + 22, IVORY);
         int line = top + height - 22;
         box(left, line, width, 22, 0x2f291f); box(left, line, width, 1, BRASS);
         String footer = width <= 390 ? title : (preview ? "Surface exit" : mode == TAVERLEY ? "Local area" :
+            layer!=null && layer.whole ? "Whole area" :
             layer!=null && layer.remembered ? "Previously seen" :
             layer!=null && (layer.w>104 || layer.h>104) ? "Explored tiles" : "Loaded tiles only")
             + "   /   Click to pan   /   Scroll to zoom   /   Right-click to centre";
