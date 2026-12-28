@@ -49,4 +49,10 @@ object TMountain : QuestTest(MountainDaughter) {
 object Tests { val all: List<QuestTest> = listOf(
     TMountain, TElid,
     TOlafsQuest,
+    TDeviousMinds,
+    TThroneOfMiscellania,
+    TShadesOfMortton,
+    THorrorFromTheDeep,
+    THauntedMine,
+    TInSearchOfTheMyreque,
 ) }

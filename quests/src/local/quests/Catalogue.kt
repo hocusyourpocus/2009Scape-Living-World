@@ -8,5 +8,11 @@ object Catalogue {
         MountainDaughter,
         SpiritsOfTheElid,
         OlafsQuest,
+        DeviousMinds,
+        ThroneOfMiscellania,
+        ShadesOfMortton,
+        HorrorFromTheDeep,
+        HauntedMine,
+        InSearchOfTheMyreque,
     )
 }
