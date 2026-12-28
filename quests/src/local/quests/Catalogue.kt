@@ -6,5 +6,7 @@ import local.quests.content.*
 object Catalogue {
     val quests: List<LwQuest> = listOf(
         MountainDaughter,
+        SpiritsOfTheElid,
+        OlafsQuest,
     )
 }

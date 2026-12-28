@@ -46,4 +46,7 @@ object TMountain : QuestTest(MountainDaughter) {
         tele(2761, 3657); obj(5847, 2760, 3658, "Climb-over"); wait(3); at(2761, 3660)
     }
 }
-object Tests { val all: List<QuestTest> = listOf(TMountain) }
+object Tests { val all: List<QuestTest> = listOf(
+    TMountain, TElid,
+    TOlafsQuest,
+) }

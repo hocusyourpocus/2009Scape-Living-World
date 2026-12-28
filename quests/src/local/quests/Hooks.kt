@@ -111,6 +111,8 @@ class Hooks {
     /** Where the player stands to use something that cannot be walked right up to. */
     fun reach(vararg ids: Int, type: IntType = IntType.SCENERY, at: (Player, Node) -> Location) {
         for (id in ids) InteractionListeners.addDestOverride(type.ordinal, id) { e, n -> if (e is Player) at(e, n) else n.location }
+        // Using an item on something looks its position up under a separate name.
+        InteractionListeners.addDestOverrides(type.ordinal, ids, arrayOf("use")) { e, n -> if (e is Player) at(e, n) else n.location }
     }
 }
 

@@ -113,6 +113,8 @@ class T(val name: String) {
         val g = GroundItemManager.getItems().filter { it.id == id && it.location.z == p.location.z && it.location.withinDistance(p.location, 20) }.minByOrNull { it.location.getDistance(p.location) } ?: throw Fail("no ${getItemName(id)} on the ground near ${p.location}")
         take(id, g.location.x, g.location.y); has(id)
     }
+    /** Casts a modern spell on an item lying on the ground. */
+    suspend fun castGround(spell: Int, id: Int, x: Int, y: Int) { note("> cast spell $spell on ${getItemName(id)}"); PacketProcessor.enqueue(Packet.ComponentGroundItemAction(p, 192, spell, -1, id, x, y)); settle(); wait(6) }
     suspend fun settle() { wait(1); until("action at ${p.location} (talking=${isTalking()})", 80) { isTalking() || idle() || p.interfaceManager.isOpened }; wait(1) }
     suspend fun button(iface: Int, child: Int, slot: Int = -1, item: Int = -1, op: Int = 155) { PacketProcessor.enqueue(Packet.IfAction(p, op, 0, iface, child, slot, item)); wait(2) }
     suspend fun type(v: Any) { PacketProcessor.enqueue(Packet.InputPromptResponse(p, v)); wait(2) }
