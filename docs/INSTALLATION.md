@@ -43,6 +43,8 @@ For launcher recovery, close all sessions and open the prior version’s install
 
 The command accepts 0–1800. The launcher cap accepts 0–500. The lower limit applies. Minigame participants count toward the same population. Schedules affect arrivals, and lowering the target lets current sessions finish. Use `::worldbots 0` to stop new arrivals. You can turn **i want to cheat** back off after the change saves.
 
+Large worlds need more memory than the default. Check [Memory and population limits](MEMORY-AND-POPULATION.md) before you fast-forward or open a world with more than about 11,000 residents.
+
 See [In-game commands](COMMANDS.md) for examples, aliases and required permissions.
 
 ## Remember HD or SD
