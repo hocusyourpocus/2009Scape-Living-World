@@ -117,7 +117,7 @@ object TTaiBwoWannaiTrio : QuestTest(TaiBwoWannaiTrio) {
         talk(1162,1)
         finished(k)
         has(995,2000)
-        ok(p.questRepository.points == points + 2,"two quest points")
+        points(points, 2)
         down()
         walk(2783,3057)
         suspend fun visit(x: Int,y: Int,id: Int,skill: Int) {

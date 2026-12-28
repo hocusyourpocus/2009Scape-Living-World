@@ -74,7 +74,7 @@ object TWanted : QuestTest(Wanted) {
         tele(2996, 3372); castle(); say(); finished(k)
         hasNot(6636); has(7937, 20)
         ok(p.skills.getExperience(Skills.SLAYER) >= xp + 5000, "Slayer reward")
-        ok(p.questRepository.points == qp + 1, "one quest point")
+        points(qp, 1)
         wait(2); said("Novice")
         obj(11731, 2960, 3339, "Climb-down"); wait(4)
         obj(11731, 2955, 3338, "Climb-down"); wait(4)

@@ -197,7 +197,7 @@ object TGardenOfTranquillity : QuestTest(GardenOfTranquillity) {
         val points = p.questRepository.points
         talk(648, 1,2,2)
         finished(k)
-        ok(p.questRepository.points == points + 2, "two quest points")
+        points(points, 2)
         ok(p.skills.getExperience(Skills.FARMING) >= xp + 5000, "Farming reward")
         has(6470)
         has(5283)

@@ -101,7 +101,7 @@ object TBetweenARock : QuestTest(BetweenARock) {
         val points = p.questRepository.points
         val xp = ids(Skills.MINING, Skills.SMITHING, Skills.DEFENCE).associateWith { p.skills.getExperience(it) }
         talk(1837); finished(k)
-        ok(p.questRepository.points == points+2, "two quest points")
+        points(points, 2)
         for ((s, old) in xp) ok(p.skills.getExperience(s) >= old+5000, "reward for skill $s")
         has(1275)
         ok(p.wearing(4567), "kept helmet")

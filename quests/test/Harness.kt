@@ -72,6 +72,9 @@ class T(val name: String) {
     suspend fun wait(n: Int) { var k = n; until("wait", n + 2) { k-- <= 0 } }
     suspend fun until(what: String, ticks: Int = 60, c: () -> Boolean) = suspendCoroutine<Unit> { until = c; left = ticks; timeout = what; next = it }
     fun ok(c: Boolean, what: String) { checks++; note((if (c) "PASS " else "FAIL ") + what); if (!c) throw Fail(what) }
+    /** Playing as someone who already had every quest: they keep their points and are let in everywhere. */
+    val oldHand get() = Legacy.is_(p)
+    fun points(before: Int, n: Int) = ok(p.questRepository.points == before + if (oldHand) 0 else n, if (oldHand) "no points counted twice" else "$n quest points")
     fun q(k: LwQuest) = k.at(p)
     fun stage(k: LwQuest, s: Int) = ok(k.at(p) == s, "${k.key} stage is $s (was ${k.at(p)})")
     fun has(id: Int, n: Int = 1) = ok(p.inventory.getAmount(id) >= n, "carrying $n x ${getItemName(id)}")
@@ -109,7 +112,13 @@ class T(val name: String) {
     fun slot(id: Int) = p.inventory.getSlot(Item(id)).also { if (it < 0) throw Fail("test does not hold ${getItemName(id)}") }
     suspend fun use(item: Int, objId: Int, x: Int, y: Int) { val o = RegionManager.getObject(p.location.z, x, y, objId) ?: RegionManager.getObject(p.location.z, x, y) ?: throw Fail("no object $objId at $x,$y"); note("> use ${getItemName(item)} on ${o.getChild(p).name}"); PacketProcessor.enqueue(Packet.UseWithScenery(p, item, slot(item), o.id, x, y)); settle() }
     suspend fun use(item: Int, objId: Int) { val o = findObj(objId); use(item, o.id, o.location.x, o.location.y) }
-    suspend fun useNpc(item: Int, id: Int) { val n = findNpc(id); note("> use ${getItemName(item)} on ${n.name}"); PacketProcessor.enqueue(Packet.UseWithNpc(p, item, n.index, 149, slot(item))); settle() }
+    suspend fun useNpc(item: Int, id: Int) {
+        for (tries in 1..4) {
+            synchronized(msgs) { msgs.removeAll { it.contains("I can't reach that") } }
+            val n = findNpc(id); note("> use ${getItemName(item)} on ${n.name}"); PacketProcessor.enqueue(Packet.UseWithNpc(p, item, n.index, 149, slot(item))); settle()
+            if (synchronized(msgs) { msgs.none { it.contains("I can't reach that") } }) return; wait(6)
+        }
+    }
     suspend fun mix(a: Int, b: Int) { note("> use ${getItemName(a)} on ${getItemName(b)}"); val sb = if (a == b) p.inventory.toArray().indexOfLast { it?.id == b } else slot(b); PacketProcessor.enqueue(Packet.UseWithItem(p, a, b, slot(a), sb, 149, 149, 0, 0)); settle() }
     suspend fun item(id: Int, opt: String) { val i = p.inventory.get(slot(id)); note("> $opt ${i.name}"); PacketProcessor.enqueue(Packet.ItemAction(p, optIndex(i, opt), id, slot(id), 149, 0)); settle() }
     suspend fun equip(id: Int) { val i = p.inventory.get(slot(id)); val o = i.interaction.options.first { it != null && it.name.lowercase() in listOf("wield", "wear", "equip") }.name; item(id, o); ok(inEquipment(p, id), "wearing ${i.name}") }

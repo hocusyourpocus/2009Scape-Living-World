@@ -14,12 +14,13 @@ object TMeetingHistory : QuestTest(MeetingHistory) {
         item(13591, "Rub"); said("nothing with you"); at(2590, 3370)
         tele(2437, 3346); talk(2932, 1); hasNot(995); ok(!p.wearing(1277), "belongings banked"); has(13591)
         tele(2590, 3370); item(13591, "Rub"); wait(5); at(3288, 5282); hasNot(13569)
-        talk(8015); talk(8018); talk(8016); talk(8004); stage(k, 20); npc(8017, "Interact"); say(1)
+        suspend fun door(x: Int, y: Int) { if (core.game.world.map.RegionManager.getObject(0, x, y)?.id == 38124) { obj(38124, x, y, "Open"); wait(2) } }
+        talk(8015); door(3290, 5284); talk(8018); talk(8016); talk(8004); stage(k, 20); npc(8017, "Interact"); say(1)
         obj(38144, 3271, 5280, "Pass"); say()
         item(13591, "Rub"); wait(5); at(2590, 3370)
         tele(2437, 3346); talk(2932); stage(k, 30)
         tele(2590, 3370); item(13591, "Rub"); say(1); wait(5); at(3288, 5282)
-        suspend fun go(n: Int) { item(13591, "Rub"); say(n); wait(5); if (n == 1) at(3288, 5282) else if (n == 2) at(3352, 5218) }
+        suspend fun go(n: Int) { item(13591, "Rub"); say(n); wait(5); if (n == 1) { at(3288, 5282); door(3290, 5284) } else if (n == 2) { at(3352, 5218); door(3354, 5220) } }
         // Jack
         talk(8015); go(2); talk(8002, 1); talk(8002, 2, 2); talk(8002, 2, 1, 2, 3, 2, 3, 1, 1, 3); ok(k.flag(p, "jack") == 2, "Jack believes"); talk(8003, 2)
         obj(38152, 3349, 5212, "Inspect"); say(); said("dead")

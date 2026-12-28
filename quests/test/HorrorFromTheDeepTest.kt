@@ -17,7 +17,7 @@ object THorrorFromTheDeep : QuestTest(HorrorFromTheDeep) {
         give(1539,60)
         for (id in ids(2347,1939,590,1775,554,555,556,557,1277,882)) give(id)
         tele(2509,3635)
-        obj(4577,"Walk-through"); say(); stage(k,0)
+        obj(4577,"Walk-through"); if (oldHand) { wait(3); tele(2509,3635) } else say(); stage(k,0)
         talk(1336,1,1,1); stage(k,0)
         BarcrawlManager.getInstance(p).bars.fill(true)
         talk(1336,1,1,1,3); stage(k,10)
@@ -90,7 +90,7 @@ object THorrorFromTheDeep : QuestTest(HorrorFromTheDeep) {
         note("Mother dealt damage during colour cycle: $hurt")
         kill(maxTicks=300)
         finished(k); has(3849)
-        ok(p.questRepository.points == qp+2,"two points")
+        points(qp, 2)
         skills.forEachIndexed { i,s -> ok(p.skills.getExperience(s)-before[i] >= 4662,"reward for $s") }
         obj(4412,"Climb"); wait(3); at(2510,3644)
         obj(4568,"Climb-up"); wait(3)

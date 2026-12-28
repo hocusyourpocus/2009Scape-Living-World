@@ -88,7 +88,7 @@ object TElementalWorkshopTwo : QuestTest(ElementalWorkshopTwo) {
         val smith = p.skills.getExperience(SMITHING)
         val craft = p.skills.getExperience(CRAFTING)
         use(9728, 3402); finished(k); has(9733); hasNot(9728)
-        ok(p.questRepository.points == points + 1, "one quest point")
+        points(points, 1)
         ok(p.skills.getExperience(SMITHING) >= smith + 7530, "smithing and quest XP")
         ok(p.skills.getExperience(CRAFTING) >= craft + 7500, "crafting XP")
     }

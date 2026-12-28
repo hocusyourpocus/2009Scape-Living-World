@@ -94,7 +94,7 @@ object TDeviousMinds : QuestTest(DeviousMinds) {
         val before = rewards.keys.associateWith { p.skills.getExperience(it) }
         talk(2290, 1)
         finished(k)
-        ok(p.questRepository.points == points + 1, "one quest point")
+        points(points, 1)
         for ((skill, xp) in rewards) {
             val gain = p.skills.getExperience(skill) - before.getValue(skill)
             ok(gain == xp * p.skills.experienceMultiplier, "skill $skill gained $gain for $xp base XP")

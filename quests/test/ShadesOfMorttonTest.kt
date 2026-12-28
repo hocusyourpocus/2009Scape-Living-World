@@ -103,7 +103,7 @@ object TShadesOfMortton : QuestTest(ShadesOfMortton) {
         val herb = xp(Skills.HERBLORE)
         val craft = xp(Skills.CRAFTING)
         useNpc(3417, 1251); say(); finished(k)
-        ok(p.questRepository.points == points + 3, "three quest points")
+        points(points, 3)
         ok(xp(Skills.HERBLORE) >= herb + 2000, "Herblore reward")
         ok(xp(Skills.CRAFTING) >= craft + 2000, "Crafting reward")
         enter(3494, 3289); walk(3493, 3289)

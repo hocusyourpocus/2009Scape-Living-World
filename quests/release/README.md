@@ -26,12 +26,12 @@ The output hash may differ with another Python/zlib; the contents will not. A la
 Simulated players sending real client packets to the real server, on disposable copies of the combined build:
 - All 18 quests played start to finish, each with a save and reload. Wanted! failed twice and Between a Rock once because a
   wandering NPC was out of reach of the test's click. The test now clicks again, as a player would. Both then passed.
+- All 18 again as an established character, who already has every quest: all finish, and no quest points are counted twice.
 - Upgrade and rollback: V12.9, this build, V12.9, this build, with an established and a new character.
 - A 100 second start of the real server with and without the quests: same messages, no new errors. No bot activity was
   recorded in either run, so this does not test busy bots.
 
-Not tested: the graphical client, a long run with active bots, and the 18 quests played by an established character
-from start to finish (only starting, finishing and saving were checked for those).
+Not tested: the graphical client, and a long run with active bots.
 
 ## Saves
 New fields: quest list entries 20000 and up (played stage), 29999 (marks new or established), and attributes `/save:lwq:<quest>:<name>`.

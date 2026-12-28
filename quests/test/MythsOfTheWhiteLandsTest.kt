@@ -129,7 +129,7 @@ object TMythsOfTheWhiteLands : QuestTest(MythsOfTheWhiteLands) {
         button(134,2)
         hasNot(4447)
         ok(p.skills.getExperience(Skills.ATTACK) > attack,"lamp awarded Attack XP")
-        ok(p.questRepository.points == points+1,"one quest point")
+        points(points, 1)
         relog()
         talk(7969,2)
         has(995,5000)

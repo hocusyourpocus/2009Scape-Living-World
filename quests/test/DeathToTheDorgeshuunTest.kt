@@ -127,7 +127,7 @@ object TDeathToTheDorgeshuun : QuestTest(DeathToTheDorgeshuun) {
         val thief=p.skills.getExperience(Skills.THIEVING)
         val range=p.skills.getExperience(Skills.RANGE)
         obj(15748,"Squeeze-through"); say(); finished(k)
-        ok(p.questRepository.points==qp+1,"one quest point")
+        points(qp, 1)
         ok(p.skills.getExperience(Skills.THIEVING)>=thief+2000,"Thieving reward")
         ok(p.skills.getExperience(Skills.RANGE)>=range+2000,"Ranged reward")
         at(3313,9612)

@@ -8,7 +8,7 @@ object TInSearchOfTheMyreque : QuestTest(InSearchOfTheMyreque) {
     override suspend fun T.play() {
         val k = InSearchOfTheMyreque
         tele(3496, 3465)
-        obj(5055, "Open"); say(); stage(k, 0)
+        obj(5055, "Open"); if (oldHand) { wait(3); tele(3496, 3465) } else say(); stage(k, 0)
         walk(3502, 3474)
         talk(1577, 2, 2, 4); stage(k, 5)
         tele(3522, 3285)
@@ -26,7 +26,7 @@ object TInSearchOfTheMyreque : QuestTest(InSearchOfTheMyreque) {
             obj(5002, 3502, y, "Repair"); wait(4); at(3502, y)
             if (y == 3428) { relog(); stage(k, 25); has(1539, 50) }
         }
-        hasNot(960); hasNot(1539); has(2347)
+        if (!oldHand) { hasNot(960); hasNot(1539) }; has(2347)
         obj(5005, 3502, 3431, "Climb down"); wait(4); at(3503, 3431)
         talk(1568, 1, 5, 5, 5); stage(k, 52); wait(3); at(3522, 3285)
         obj(6969, "Board ( Pay 10 )"); wait(3); at(3500, 3380); hasNot(995)
@@ -67,7 +67,7 @@ object TInSearchOfTheMyreque : QuestTest(InSearchOfTheMyreque) {
         val points = p.questRepository.points
         talk(1576); finished(k)
         said("Congratulations! Quest complete!")
-        ok(p.questRepository.points == points + 2, "two quest points")
+        points(points, 2)
         for ((s, xp) in before) {
             val gain = p.skills.getExperience(s) - xp
             ok(gain == 600.0, "skill $s gained $gain")

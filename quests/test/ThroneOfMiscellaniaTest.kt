@@ -147,7 +147,7 @@ object TThroneOfMiscellania : QuestTest(ThroneOfMiscellania) {
         finished(k)
         hasNot(3896)
         hasNot(3898)
-        ok(p.questRepository.points == before + 1, "one quest point")
+        points(before, 1)
         ok(k.flag(p, "coffer") == 10000, "starting treasury")
         talk(1375, 1)
         has(995, 10000)

@@ -115,7 +115,7 @@ object THauntedMine : QuestTest(HauntedMine) {
         val qp = p.questRepository.points
         obj(4926, 2787, 4428, "Cut")
         has(4082)
-        ok(p.questRepository.points == qp + 2, "two quest points")
+        points(qp, 2)
         ok(p.skills.getExperience(Skills.STRENGTH) == xp + 22000, "22000 Strength XP")
         finished(k)
         mix(4082, 1759)

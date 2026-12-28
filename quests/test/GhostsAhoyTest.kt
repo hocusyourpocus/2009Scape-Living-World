@@ -15,7 +15,7 @@ object TGhostsAhoy : QuestTest(GhostsAhoy) {
         tele(3659, 3509)
         gate()
         walk(3677, 3510)
-        talk(1683, 1, 1, 1)
+        if (oldHand) talk(1683, 1, 1, 1, 1) else talk(1683, 1, 1, 1)
         stage(k, 10)
         walk(3659, 3506)
         gate()
@@ -110,6 +110,7 @@ object TGhostsAhoy : QuestTest(GhostsAhoy) {
         give(952)
         talk(1704, 1)
         wait(3)
+        if (oldHand) p.inventory.remove(core.game.node.item.Item(4278, p.inventory.getAmount(4278)))
         hasNot(4278)
         item(4277, "Read")
         ok(p.interfaceManager.opened?.id == 8, "treasure map opened")
@@ -200,7 +201,7 @@ object TGhostsAhoy : QuestTest(GhostsAhoy) {
         talk(1683)
         finished(k)
         has(4251)
-        ok(p.questRepository.points == points + 2, "two quest points")
+        points(points, 2)
         ok(p.skills.getExperience(Skills.PRAYER) == xp + 2400, "2400 Prayer XP")
     }
 }

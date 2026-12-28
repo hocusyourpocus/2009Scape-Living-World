@@ -18,7 +18,7 @@ object TOlafsQuest : QuestTest(OlafsQuest) {
         stage(k, 10)
         walk(2748, 3733)
         item(952, "Dig")
-        say()
+        if (oldHand) { wait(3); tele(2748, 3733) } else say()
         at(2748, 3733)
         obj(18137, 2748, 3734, "Chop down")
         has(11035)
@@ -104,7 +104,7 @@ object TOlafsQuest : QuestTest(OlafsQuest) {
         has(995, 20000)
         has(1603, 4)
         has(11036)
-        ok(p.questRepository.points == points + 1, "one quest point")
+        points(points, 1)
         ok(p.skills.getExperience(Skills.DEFENCE) - xp == 12000.0, "12000 Defence XP")
     }
 }
